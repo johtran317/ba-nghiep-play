@@ -1,0 +1,82 @@
+{
+ "file": "chudu_wilt_cells.webp",
+ "px_per_css": 2,
+ "note": "texture 2x; draw at w/2 x h/2 css; pivot is fraction of the cell (x,y), 1.0 y = bottom; W3 is pre-darkened x0.6 in the texture",
+ "cells": {
+  "chudu_wilt.w1": {
+   "x": 0,
+   "y": 0,
+   "w": 334,
+   "h": 292,
+   "css_w": 168,
+   "css_h": 146,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchor": "bottom",
+   "darken": 1.0,
+   "src_box": [
+    9,
+    8,
+    481,
+    421
+   ],
+   "src_size": [
+    490,
+    430
+   ],
+   "edge_px_in_border": 0
+  },
+  "chudu_wilt.w2": {
+   "x": 342,
+   "y": 0,
+   "w": 300,
+   "h": 167,
+   "css_w": 150,
+   "css_h": 84,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchor": "bottom",
+   "darken": 1.0,
+   "src_box": [
+    8,
+    9,
+    431,
+    245
+   ],
+   "src_size": [
+    440,
+    254
+   ],
+   "edge_px_in_border": 0
+  },
+  "chudu_wilt.w3": {
+   "x": 650,
+   "y": 0,
+   "w": 231,
+   "h": 96,
+   "css_w": 117,
+   "css_h": 48,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "anchor": "bottom",
+   "darken": 0.6,
+   "src_box": [
+    9,
+    9,
+    338,
+    146
+   ],
+   "src_size": [
+    346,
+    155
+   ],
+   "edge_px_in_border": 0
+  }
+ }
+}

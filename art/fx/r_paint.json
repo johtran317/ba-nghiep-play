@@ -6,15 +6,15 @@
  "tint_mask_file": "art/fx/r_paint_tm.webp",
  "size": [
   2048,
-  2048
+  2626
  ],
  "tm_size": [
   2048,
-  368
+  2626
  ],
- "free_from_y": 411,
+ "free_from_y": 2630,
  "units": "1 atlas px = 0.5 css: draw every cell at scale 0.5 on a 1x canvas (sizes are baked). Pivot = anchor in rect px. Props face right (0 deg); rotate with the path tangent, mirror for the enemy side (never flip vertically). Straight alpha.",
- "note": "R tier painted kit: R1 Thuong, R7 Muc + Doc (Decision 547 pilot) + R2 Dao, R3 Tho, R4 Tien + Hoa, R5 Thuy, R6 Phong, R8 Loi + Luoi, R9 Y and Hua Chu SR axe (ART-CUTS-B). R limits (u4-hero-complete 3.2): head <= 0.35 S, impact <= 0.8 S, mark <= 0.6 S, S = 70 css.",
+ "note": "R tier painted kit: R1 Thuong, R7 Muc + Doc (Decision 547 pilot) + R2 Dao, R3 Tho, R4 Tien + Hoa, R5 Thuy, R6 Phong, R8 Loi + Luoi, R9 Y and Hua Chu SR axe (ART-CUTS-B). R limits (u4-hero-complete 3.2): head <= 0.35 S, impact <= 0.8 S, mark <= 0.6 S, S = 70 css. | SK-P2-B2-CUT r1034: atlas grown below y 2048 (cells moved, see p2_b2_r1034).",
  "families": {
   "r1": {
    "seq": {
@@ -359,78 +359,183 @@
   },
   "r7.dried": {
    "r": [
-    246,
-    75,
+    1493,
+    2050,
     84,
     27
    ],
    "anchor": [
-    42.4,
-    17.5
+    42,
+    13
    ],
-   "role": "mark",
-   "k": 0.36522,
-   "warm_fixed": 0
+   "role": "dried",
+   "px_per_css": 3.0,
+   "css": [
+    28.0,
+    9.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1493,
+     2050,
+     84,
+     27
+    ],
+    "anchor": [
+     42,
+     13
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     28.0,
+     9.0
+    ]
+   }
   },
   "r7.gourd": {
    "r": [
-    573,
-    0,
+    1581,
+    2050,
     61,
     52
    ],
    "anchor": [
-    28.5,
-    26.0
+    30,
+    26
    ],
-   "role": "prop",
-   "k": 0.34,
-   "warm_fixed": 0
+   "role": "gourd",
+   "px_per_css": 3.0,
+   "css": [
+    20.33,
+    17.33
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1581,
+     2050,
+     61,
+     52
+    ],
+    "anchor": [
+     30,
+     26
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     20.33,
+     17.33
+    ]
+   }
   },
   "r7.fog1": {
    "r": [
-    99,
-    0,
+    1646,
+    2050,
     86,
     71
    ],
    "anchor": [
-    41.5,
-    53.0
+    43,
+    35
    ],
    "role": "fog",
-   "k": 0.38095,
-   "warm_fixed": 0
+   "px_per_css": 3.0,
+   "css": [
+    28.67,
+    23.67
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1646,
+     2050,
+     86,
+     71
+    ],
+    "anchor": [
+     43,
+     35
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     28.67,
+     23.67
+    ]
+   }
   },
   "r7.fog2": {
    "r": [
-    188,
-    0,
+    1736,
+    2050,
     111,
     71
    ],
    "anchor": [
-    55.2,
-    51.8
+    55,
+    35
    ],
    "role": "fog",
-   "k": 0.38095,
-   "warm_fixed": 0
+   "px_per_css": 3.0,
+   "css": [
+    37.0,
+    23.67
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1736,
+     2050,
+     111,
+     71
+    ],
+    "anchor": [
+     55,
+     35
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     37.0,
+     23.67
+    ]
+   }
   },
   "r7.fog3": {
    "r": [
-    939,
-    0,
+    1851,
+    2050,
     112,
     45
    ],
    "anchor": [
-    56.4,
-    25.1
+    56,
+    22
    ],
    "role": "fog",
-   "k": 0.38095,
-   "warm_fixed": 0
+   "px_per_css": 3.0,
+   "css": [
+    37.33,
+    15.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1851,
+     2050,
+     112,
+     45
+    ],
+    "anchor": [
+     56,
+     22
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     37.33,
+     15.0
+    ]
+   }
   },
   "r2.crescent1": {
    "r": [
@@ -979,7 +1084,28 @@
    "tint_pct": 17.2,
    "pivot_rule": "com",
    "warm_fixed": 0,
-   "pink_clamped": 0
+   "pink_clamped": 0,
+   "hi": {
+    "r": [
+     0,
+     1330,
+     210,
+     41
+    ],
+    "anchor": [
+     101.2,
+     20.3
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     70.0,
+     13.67
+    ],
+    "k": 0.67308,
+    "tint_px": 0,
+    "tint_pct": 0.0,
+    "pink_clamped": 0
+   }
   },
   "r4.streak": {
    "r": [
@@ -1546,7 +1672,28 @@
    "tint_pct": 65.4,
    "pivot_rule": "ground",
    "warm_fixed": 573,
-   "pink_clamped": 0
+   "pink_clamped": 0,
+   "hi": {
+    "r": [
+     213,
+     1330,
+     145,
+     138
+    ],
+    "anchor": [
+     72.0,
+     93.0
+    ],
+    "px_per_css": 3.92,
+    "css": [
+     36.99,
+     35.2
+    ],
+    "k": 0.99947,
+    "tint_px": 9718,
+    "tint_pct": 68.0,
+    "pink_clamped": 0
+   }
   },
   "r6.whirl2": {
    "r": [
@@ -1566,7 +1713,28 @@
    "tint_pct": 70.7,
    "pivot_rule": "ground",
    "warm_fixed": 597,
-   "pink_clamped": 0
+   "pink_clamped": 0,
+   "hi": {
+    "r": [
+     361,
+     1330,
+     158,
+     141
+    ],
+    "anchor": [
+     77.0,
+     96.9
+    ],
+    "px_per_css": 3.92,
+    "css": [
+     40.31,
+     35.97
+    ],
+    "k": 0.99947,
+    "tint_px": 11163,
+    "tint_pct": 73.5,
+    "pink_clamped": 0
+   }
   },
   "r6.whirl3": {
    "r": [
@@ -1586,7 +1754,28 @@
    "tint_pct": 68.0,
    "pivot_rule": "ground",
    "warm_fixed": 583,
-   "pink_clamped": 0
+   "pink_clamped": 0,
+   "hi": {
+    "r": [
+     522,
+     1330,
+     159,
+     151
+    ],
+    "anchor": [
+     88.0,
+     107.9
+    ],
+    "px_per_css": 3.92,
+    "css": [
+     40.56,
+     38.52
+    ],
+    "k": 0.99947,
+    "tint_px": 10344,
+    "tint_pct": 70.7,
+    "pink_clamped": 0
+   }
   },
   "r6.whirl4": {
    "r": [
@@ -1606,7 +1795,28 @@
    "tint_pct": 67.2,
    "pivot_rule": "ground",
    "warm_fixed": 554,
-   "pink_clamped": 0
+   "pink_clamped": 0,
+   "hi": {
+    "r": [
+     684,
+     1330,
+     145,
+     137
+    ],
+    "anchor": [
+     73.0,
+     93.0
+    ],
+    "px_per_css": 3.92,
+    "css": [
+     36.99,
+     34.95
+    ],
+    "k": 0.99947,
+    "tint_px": 10027,
+    "tint_pct": 68.9,
+    "pink_clamped": 0
+   }
   },
   "r6.burst1": {
    "r": [
@@ -1871,39 +2081,75 @@
   },
   "r8.bolt3": {
    "r": [
-    776,
-    110,
+    1258,
+    2172,
     62,
     86
    ],
    "anchor": [
-    35.3,
-    62.1
+    31,
+    43
    ],
    "role": "bolt",
-   "k": 0.5045,
-   "S_wide": 0.443,
-   "pivot_rule": "ground",
-   "warm_fixed": 0,
-   "pink_clamped": 0
+   "px_per_css": 3.0,
+   "css": [
+    20.67,
+    28.67
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1258,
+     2172,
+     62,
+     86
+    ],
+    "anchor": [
+     31,
+     43
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     20.67,
+     28.67
+    ]
+   }
   },
   "r8.scorch": {
    "r": [
-    1407,
-    339,
+    974,
+    2172,
     70,
     28
    ],
    "anchor": [
-    34.9,
-    17.1
+    35,
+    14
    ],
    "role": "scorch",
-   "k": 0.2509,
-   "S_wide": 0.5,
-   "pivot_rule": "ground",
-   "warm_fixed": 0,
-   "pink_clamped": 0
+   "px_per_css": 3.0,
+   "css": [
+    23.33,
+    9.33
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     974,
+     2172,
+     70,
+     28
+    ],
+    "anchor": [
+     35,
+     14
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     23.33,
+     9.33
+    ]
+   }
   },
   "r8.net1": {
    "r": [
@@ -1961,143 +2207,291 @@
   },
   "r8.netmark": {
    "r": [
-    1042,
-    339,
+    886,
+    2172,
     84,
     32
    ],
    "anchor": [
-    41.9,
-    15.6
+    42,
+    16
    ],
    "role": "netmark",
-   "k": 0.28866,
-   "S_wide": 0.6,
-   "pivot_rule": "ground",
-   "warm_fixed": 0,
-   "pink_clamped": 3
+   "px_per_css": 3.0,
+   "css": [
+    28.0,
+    10.67
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     886,
+     2172,
+     84,
+     32
+    ],
+    "anchor": [
+     42,
+     16
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     28.0,
+     10.67
+    ]
+   }
   },
   "r8.dust1": {
    "r": [
-    87,
-    339,
+    1108,
+    2172,
     58,
     42
    ],
    "anchor": [
-    30.2,
-    22.0
+    29,
+    21
    ],
    "role": "dust",
-   "k": 0.32432,
-   "S_wide": 0.414,
-   "pivot_rule": "ground",
-   "warm_fixed": 126,
-   "pink_clamped": 0
+   "px_per_css": 3.001,
+   "css": [
+    19.33,
+    14.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1108,
+     2172,
+     58,
+     42
+    ],
+    "anchor": [
+     29,
+     21
+    ],
+    "px_per_css": 3.001,
+    "css": [
+     19.33,
+     14.0
+    ]
+   }
   },
   "r8.dust2": {
    "r": [
-    717,
-    339,
+    1170,
+    2172,
     84,
     33
    ],
    "anchor": [
-    33.0,
-    19.1
+    42,
+    16
    ],
    "role": "dust",
-   "k": 0.32432,
-   "S_wide": 0.6,
-   "pivot_rule": "ground",
-   "warm_fixed": 79,
-   "pink_clamped": 0
+   "px_per_css": 3.0,
+   "css": [
+    28.0,
+    11.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1170,
+     2172,
+     84,
+     33
+    ],
+    "anchor": [
+     42,
+     16
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     28.0,
+     11.0
+    ]
+   }
   },
   "r8.weights1": {
    "r": [
-    127,
-    384,
+    804,
+    2172,
     18,
     17
    ],
    "anchor": [
-    10.2,
-    9.3
+    9,
+    8
    ],
    "role": "weights",
-   "k": 0.32432,
-   "S_wide": 0.129,
-   "warm_fixed": 0,
-   "pink_clamped": 0
+   "px_per_css": 3.0,
+   "css": [
+    6.0,
+    5.67
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     804,
+     2172,
+     18,
+     17
+    ],
+    "anchor": [
+     9,
+     8
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     6.0,
+     5.67
+    ]
+   }
   },
   "r8.weights2": {
    "r": [
-    362,
-    384,
+    826,
+    2172,
     21,
     12
    ],
    "anchor": [
-    12.7,
-    5.8
+    10,
+    6
    ],
    "role": "weights",
-   "k": 0.32432,
-   "S_wide": 0.15,
-   "warm_fixed": 0,
-   "pink_clamped": 0
+   "px_per_css": 3.0,
+   "css": [
+    7.0,
+    4.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     826,
+     2172,
+     21,
+     12
+    ],
+    "anchor": [
+     10,
+     6
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     7.0,
+     4.0
+    ]
+   }
   },
   "r8.weights3": {
    "r": [
-    50,
-    384,
+    851,
+    2172,
     13,
     19
    ],
    "anchor": [
-    6.9,
-    11.9
+    6,
+    9
    ],
    "role": "weights",
-   "k": 0.32432,
-   "S_wide": 0.093,
-   "warm_fixed": 0,
-   "pink_clamped": 0
+   "px_per_css": 3.002,
+   "css": [
+    4.33,
+    6.33
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     851,
+     2172,
+     13,
+     19
+    ],
+    "anchor": [
+     6,
+     9
+    ],
+    "px_per_css": 3.002,
+    "css": [
+     4.33,
+     6.33
+    ]
+   }
   },
   "r8.weights4": {
    "r": [
-    66,
-    384,
+    868,
+    2172,
     14,
     19
    ],
    "anchor": [
-    6.6,
-    11.8
+    7,
+    9
    ],
    "role": "weights",
-   "k": 0.32432,
-   "S_wide": 0.1,
-   "warm_fixed": 0,
-   "pink_clamped": 0
+   "px_per_css": 2.998,
+   "css": [
+    4.67,
+    6.33
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     868,
+     2172,
+     14,
+     19
+    ],
+    "anchor": [
+     7,
+     9
+    ],
+    "px_per_css": 2.998,
+    "css": [
+     4.67,
+     6.33
+    ]
+   }
   },
   "r8.kick": {
    "r": [
-    1937,
-    339,
+    1048,
+    2172,
     56,
     22
    ],
    "anchor": [
-    31.0,
-    12.3
+    28,
+    11
    ],
    "role": "kick",
-   "k": 0.31638,
-   "S_wide": 0.4,
-   "pivot_rule": "ground",
-   "warm_fixed": 65,
-   "pink_clamped": 0
+   "px_per_css": 2.999,
+   "css": [
+    18.67,
+    7.33
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1048,
+     2172,
+     56,
+     22
+    ],
+    "anchor": [
+     28,
+     11
+    ],
+    "px_per_css": 2.999,
+    "css": [
+     18.67,
+     7.33
+    ]
+   }
   },
   "r9.leaf1": {
    "r": [
@@ -2714,6 +3108,1424 @@
    "pivot_rule": "ground",
    "warm_fixed": 309,
    "pink_clamped": 0
+  },
+  "r1.dash_glint": {
+   "r": [
+    0,
+    411,
+    216,
+    72
+   ],
+   "anchor": [
+    108.0,
+    36.0
+   ],
+   "role": "dash",
+   "px_per_css": 3,
+   "css": [
+    72.0,
+    24.0
+   ],
+   "draw_css": [
+    54,
+    18
+   ],
+   "sizes_css": null
+  },
+  "r1.dash_afterimage": {
+   "r": [
+    0,
+    485,
+    56,
+    54
+   ],
+   "anchor": [
+    28.0,
+    27.0
+   ],
+   "role": "dash",
+   "px_per_css": 3,
+   "css": [
+    18.7,
+    18.0
+   ],
+   "draw_css": null,
+   "sizes_css": [
+    10,
+    13,
+    16
+   ]
+  },
+  "r1.slashx": {
+   "r": [
+    0,
+    547,
+    216,
+    216
+   ],
+   "anchor": [
+    108.0,
+    108.0
+   ],
+   "role": "slashx",
+   "px_per_css": 3,
+   "css": [
+    72,
+    72
+   ],
+   "draw_css": [
+    68,
+    68
+   ]
+  },
+  "lx.ignite": {
+   "role": "firecol_ignite",
+   "anchor": [
+    126.0,
+    435
+   ],
+   "css": [
+    84.0,
+    145.33333333333334
+   ],
+   "r": [
+    0,
+    769,
+    252,
+    436
+   ],
+   "px_per_css": 3
+  },
+  "lx.peak": {
+   "role": "firecol_peak",
+   "anchor": [
+    126.0,
+    435
+   ],
+   "css": [
+    84.0,
+    145.33333333333334
+   ],
+   "r": [
+    256,
+    769,
+    252,
+    436
+   ],
+   "px_per_css": 3
+  },
+  "lx.down": {
+   "role": "firecol_down",
+   "anchor": [
+    126.0,
+    435
+   ],
+   "css": [
+    84.0,
+    145.33333333333334
+   ],
+   "r": [
+    512,
+    769,
+    252,
+    436
+   ],
+   "px_per_css": 3
+  },
+  "lx.beacon": {
+   "role": "beacon",
+   "anchor": [
+    42.5,
+    254
+   ],
+   "bowl_anchor": [
+    42.5,
+    33.0
+   ],
+   "css": [
+    28.666666666666668,
+    85.0
+   ],
+   "draw_css_h": 85,
+   "r": [
+    768,
+    769,
+    86,
+    255
+   ],
+   "px_per_css": 3
+  },
+  "lx.fuse": {
+   "role": "fusespark",
+   "anchor": [
+    85.0,
+    23.0
+   ],
+   "css": [
+    36.0,
+    16.333333333333332
+   ],
+   "r": [
+    858,
+    769,
+    108,
+    49
+   ],
+   "px_per_css": 3
+  },
+  "lx.scorch": {
+   "role": "scorch",
+   "anchor": [
+    168.0,
+    72.5
+   ],
+   "css": [
+    112.0,
+    48.333333333333336
+   ],
+   "r": [
+    858,
+    822,
+    336,
+    145
+   ],
+   "px_per_css": 3
+  },
+  "ssr.banner": {
+   "role": "banner",
+   "anchor": [
+    313.0,
+    69.0
+   ],
+   "css": [
+    208.66666666666666,
+    46.0
+   ],
+   "draw_css_h": 46,
+   "slices_x": [
+    187,
+    485
+   ],
+   "name_box_px": [
+    187,
+    14,
+    485,
+    90
+   ],
+   "r": [
+    858,
+    971,
+    626,
+    138
+   ],
+   "px_per_css": 3
+  },
+  "r1.crescent": {
+   "role": "crescent_body",
+   "anchor": [
+    153.1,
+    56.3
+   ],
+   "css": [
+    51.0,
+    38.33
+   ],
+   "r": [
+    0,
+    1211,
+    153,
+    115
+   ],
+   "px_per_css": 3
+  },
+  "r1.crescent_core": {
+   "role": "crescent_core",
+   "anchor": [
+    153.1,
+    56.3
+   ],
+   "css": [
+    51.0,
+    38.33
+   ],
+   "r": [
+    157,
+    1211,
+    153,
+    115
+   ],
+   "px_per_css": 3
+  },
+  "r3_boulder_f1": {
+   "r": [
+    0,
+    1489,
+    117,
+    117
+   ],
+   "anchor": [
+    59,
+    57
+   ],
+   "role": "boulder",
+   "px_per_css": 3,
+   "css": [
+    39.0,
+    39.0
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "hi": {
+    "r": [
+     0,
+     1489,
+     117,
+     117
+    ],
+    "anchor": [
+     59,
+     57
+    ],
+    "px_per_css": 3,
+    "css": [
+     39.0,
+     39.0
+    ]
+   }
+  },
+  "r3_boulder_f2": {
+   "r": [
+    121,
+    1489,
+    117,
+    117
+   ],
+   "anchor": [
+    59,
+    57
+   ],
+   "role": "boulder",
+   "px_per_css": 3,
+   "css": [
+    39.0,
+    39.0
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "hi": {
+    "r": [
+     121,
+     1489,
+     117,
+     117
+    ],
+    "anchor": [
+     59,
+     57
+    ],
+    "px_per_css": 3,
+    "css": [
+     39.0,
+     39.0
+    ]
+   }
+  },
+  "r3_boulder_f3": {
+   "r": [
+    242,
+    1489,
+    117,
+    117
+   ],
+   "anchor": [
+    59,
+    57
+   ],
+   "role": "boulder",
+   "px_per_css": 3,
+   "css": [
+    39.0,
+    39.0
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "hi": {
+    "r": [
+     242,
+     1489,
+     117,
+     117
+    ],
+    "anchor": [
+     59,
+     57
+    ],
+    "px_per_css": 3,
+    "css": [
+     39.0,
+     39.0
+    ]
+   }
+  },
+  "r4_firehead_f1": {
+   "r": [
+    363,
+    1489,
+    145,
+    73
+   ],
+   "anchor": [
+    141,
+    36
+   ],
+   "role": "firehead",
+   "px_per_css": 3,
+   "css": [
+    48.33,
+    24.33
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "hi": {
+    "r": [
+     363,
+     1489,
+     145,
+     73
+    ],
+    "anchor": [
+     141,
+     36
+    ],
+    "px_per_css": 3,
+    "css": [
+     48.33,
+     24.33
+    ]
+   }
+  },
+  "r4_firehead_f2": {
+   "r": [
+    512,
+    1489,
+    145,
+    73
+   ],
+   "anchor": [
+    141,
+    36
+   ],
+   "role": "firehead",
+   "px_per_css": 3,
+   "css": [
+    48.33,
+    24.33
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "hi": {
+    "r": [
+     512,
+     1489,
+     145,
+     73
+    ],
+    "anchor": [
+     141,
+     36
+    ],
+    "px_per_css": 3,
+    "css": [
+     48.33,
+     24.33
+    ]
+   }
+  },
+  "r4_firehead_f3": {
+   "r": [
+    661,
+    1489,
+    145,
+    73
+   ],
+   "anchor": [
+    141,
+    36
+   ],
+   "role": "firehead",
+   "px_per_css": 3,
+   "css": [
+    48.33,
+    24.33
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "hi": {
+    "r": [
+     661,
+     1489,
+     145,
+     73
+    ],
+    "anchor": [
+     141,
+     36
+    ],
+    "px_per_css": 3,
+    "css": [
+     48.33,
+     24.33
+    ]
+   }
+  },
+  "r3_trail_f1": {
+   "r": [
+    810,
+    1489,
+    154,
+    68
+   ],
+   "anchor": [
+    150,
+    36
+   ],
+   "role": "trail",
+   "px_per_css": 3,
+   "css": [
+    51.33,
+    22.67
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "tint_px": 1798,
+   "tint_pct": 34.8,
+   "hi": {
+    "r": [
+     810,
+     1489,
+     154,
+     68
+    ],
+    "anchor": [
+     150,
+     36
+    ],
+    "px_per_css": 3,
+    "css": [
+     51.33,
+     22.67
+    ]
+   }
+  },
+  "r3_trail_f2": {
+   "r": [
+    968,
+    1489,
+    154,
+    68
+   ],
+   "anchor": [
+    150,
+    36
+   ],
+   "role": "trail",
+   "px_per_css": 3,
+   "css": [
+    51.33,
+    22.67
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "tint_px": 1732,
+   "tint_pct": 34.1,
+   "hi": {
+    "r": [
+     968,
+     1489,
+     154,
+     68
+    ],
+    "anchor": [
+     150,
+     36
+    ],
+    "px_per_css": 3,
+    "css": [
+     51.33,
+     22.67
+    ]
+   }
+  },
+  "r4_flametrail_f1": {
+   "r": [
+    1126,
+    1489,
+    133,
+    65
+   ],
+   "anchor": [
+    129,
+    32
+   ],
+   "role": "flametrail",
+   "px_per_css": 3,
+   "css": [
+    44.33,
+    21.67
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "hi": {
+    "r": [
+     1126,
+     1489,
+     133,
+     65
+    ],
+    "anchor": [
+     129,
+     32
+    ],
+    "px_per_css": 3,
+    "css": [
+     44.33,
+     21.67
+    ]
+   }
+  },
+  "r4_flametrail_f2": {
+   "r": [
+    1263,
+    1489,
+    133,
+    65
+   ],
+   "anchor": [
+    129,
+    32
+   ],
+   "role": "flametrail",
+   "px_per_css": 3,
+   "css": [
+    44.33,
+    21.67
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "hi": {
+    "r": [
+     1263,
+     1489,
+     133,
+     65
+    ],
+    "anchor": [
+     129,
+     32
+    ],
+    "px_per_css": 3,
+    "css": [
+     44.33,
+     21.67
+    ]
+   }
+  },
+  "r4_flametrail_f3": {
+   "r": [
+    1400,
+    1489,
+    133,
+    65
+   ],
+   "anchor": [
+    129,
+    32
+   ],
+   "role": "flametrail",
+   "px_per_css": 3,
+   "css": [
+    44.33,
+    21.67
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "hi": {
+    "r": [
+     1400,
+     1489,
+     133,
+     65
+    ],
+    "anchor": [
+     129,
+     32
+    ],
+    "px_per_css": 3,
+    "css": [
+     44.33,
+     21.67
+    ]
+   }
+  },
+  "r5_ripple_f1": {
+   "r": [
+    1537,
+    1489,
+    147,
+    155
+   ],
+   "anchor": [
+    73,
+    77
+   ],
+   "role": "ripple",
+   "px_per_css": 3,
+   "css": [
+    49.0,
+    51.67
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "hi": {
+    "r": [
+     1537,
+     1489,
+     147,
+     155
+    ],
+    "anchor": [
+     73,
+     77
+    ],
+    "px_per_css": 3,
+    "css": [
+     49.0,
+     51.67
+    ]
+   }
+  },
+  "r5_ripple_f2": {
+   "r": [
+    1688,
+    1489,
+    147,
+    155
+   ],
+   "anchor": [
+    73,
+    77
+   ],
+   "role": "ripple",
+   "px_per_css": 3,
+   "css": [
+    49.0,
+    51.67
+   ],
+   "cut": "SK-P2-B1-CUT",
+   "hi": {
+    "r": [
+     1688,
+     1489,
+     147,
+     155
+    ],
+    "anchor": [
+     73,
+     77
+    ],
+    "px_per_css": 3,
+    "css": [
+     49.0,
+     51.67
+    ]
+   }
+  },
+  "r7_ink_f1": {
+   "r": [
+    0,
+    2050,
+    210,
+    118
+   ],
+   "anchor": [
+    105,
+    59
+   ],
+   "role": "ink",
+   "px_per_css": 3.0,
+   "css": [
+    70.0,
+    39.33
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     0,
+     2050,
+     210,
+     118
+    ],
+    "anchor": [
+     105,
+     59
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     70.0,
+     39.33
+    ]
+   }
+  },
+  "r7_ink_f2": {
+   "r": [
+    214,
+    2050,
+    210,
+    118
+   ],
+   "anchor": [
+    105,
+    59
+   ],
+   "role": "ink",
+   "px_per_css": 3.0,
+   "css": [
+    70.0,
+    39.33
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     214,
+     2050,
+     210,
+     118
+    ],
+    "anchor": [
+     105,
+     59
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     70.0,
+     39.33
+    ]
+   }
+  },
+  "r7_ink_f3": {
+   "r": [
+    428,
+    2050,
+    210,
+    118
+   ],
+   "anchor": [
+    105,
+    59
+   ],
+   "role": "ink",
+   "px_per_css": 3.0,
+   "css": [
+    70.0,
+    39.33
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     428,
+     2050,
+     210,
+     118
+    ],
+    "anchor": [
+     105,
+     59
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     70.0,
+     39.33
+    ]
+   }
+  },
+  "r7_splat_f1": {
+   "r": [
+    642,
+    2050,
+    133,
+    81
+   ],
+   "anchor": [
+    66,
+    40
+   ],
+   "role": "splat",
+   "px_per_css": 3.0,
+   "css": [
+    44.33,
+    27.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     642,
+     2050,
+     133,
+     81
+    ],
+    "anchor": [
+     66,
+     40
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     44.33,
+     27.0
+    ]
+   }
+  },
+  "r7_splat_f2": {
+   "r": [
+    779,
+    2050,
+    133,
+    81
+   ],
+   "anchor": [
+    66,
+    40
+   ],
+   "role": "splat",
+   "px_per_css": 3.0,
+   "css": [
+    44.33,
+    27.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     779,
+     2050,
+     133,
+     81
+    ],
+    "anchor": [
+     66,
+     40
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     44.33,
+     27.0
+    ]
+   }
+  },
+  "r7_splat_f3": {
+   "r": [
+    916,
+    2050,
+    133,
+    81
+   ],
+   "anchor": [
+    66,
+    40
+   ],
+   "role": "splat",
+   "px_per_css": 3.0,
+   "css": [
+    44.33,
+    27.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     916,
+     2050,
+     133,
+     81
+    ],
+    "anchor": [
+     66,
+     40
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     44.33,
+     27.0
+    ]
+   }
+  },
+  "r8_net_f1": {
+   "r": [
+    0,
+    2172,
+    197,
+    129
+   ],
+   "anchor": [
+    98,
+    64
+   ],
+   "role": "net",
+   "px_per_css": 3.0,
+   "css": [
+    65.67,
+    43.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     0,
+     2172,
+     197,
+     129
+    ],
+    "anchor": [
+     98,
+     64
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     65.67,
+     43.0
+    ]
+   }
+  },
+  "r8_net_f2": {
+   "r": [
+    201,
+    2172,
+    197,
+    129
+   ],
+   "anchor": [
+    98,
+    64
+   ],
+   "role": "net",
+   "px_per_css": 3.0,
+   "css": [
+    65.67,
+    43.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     201,
+     2172,
+     197,
+     129
+    ],
+    "anchor": [
+     98,
+     64
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     65.67,
+     43.0
+    ]
+   }
+  },
+  "r8_net_f3": {
+   "r": [
+    402,
+    2172,
+    197,
+    129
+   ],
+   "anchor": [
+    98,
+    64
+   ],
+   "role": "net",
+   "px_per_css": 3.0,
+   "css": [
+    65.67,
+    43.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     402,
+     2172,
+     197,
+     129
+    ],
+    "anchor": [
+     98,
+     64
+    ],
+    "px_per_css": 3.0,
+    "css": [
+     65.67,
+     43.0
+    ]
+   }
+  },
+  "r8_net_f4": {
+   "r": [
+    603,
+    2172,
+    197,
+    129
+   ],
+   "anchor": [
+    98,
+    64
+   ],
+   "role": "net",
+   "px_per_css": 3,
+   "css": [
+    65.67,
+    43.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     603,
+     2172,
+     197,
+     129
+    ],
+    "anchor": [
+     98,
+     64
+    ],
+    "px_per_css": 3,
+    "css": [
+     65.67,
+     43.0
+    ]
+   }
+  },
+  "r8_skybolt_f1": {
+   "r": [
+    0,
+    1785,
+    104,
+    237
+   ],
+   "anchor": [
+    52,
+    118
+   ],
+   "role": "skybolt",
+   "px_per_css": 3,
+   "css": [
+    34.67,
+    79.0
+   ],
+   "cut": "SK-P2-BOLTCUT",
+   "hi": {
+    "r": [
+     0,
+     1785,
+     104,
+     237
+    ],
+    "anchor": [
+     52,
+     118
+    ],
+    "px_per_css": 3,
+    "css": [
+     34.67,
+     79.0
+    ]
+   }
+  },
+  "r7_trail2_f1": {
+   "r": [
+    1053,
+    2050,
+    216,
+    117
+   ],
+   "anchor": [
+    108,
+    58
+   ],
+   "role": "trail",
+   "px_per_css": 3,
+   "css": [
+    72.0,
+    39.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1053,
+     2050,
+     216,
+     117
+    ],
+    "anchor": [
+     108,
+     58
+    ],
+    "px_per_css": 3,
+    "css": [
+     72.0,
+     39.0
+    ]
+   }
+  },
+  "r7_trail2_f2": {
+   "r": [
+    1273,
+    2050,
+    216,
+    117
+   ],
+   "anchor": [
+    108,
+    58
+   ],
+   "role": "trail",
+   "px_per_css": 3,
+   "css": [
+    72.0,
+    39.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1273,
+     2050,
+     216,
+     117
+    ],
+    "anchor": [
+     108,
+     58
+    ],
+    "px_per_css": 3,
+    "css": [
+     72.0,
+     39.0
+    ]
+   }
+  },
+  "r8_skybolt_f2": {
+   "r": [
+    1324,
+    2172,
+    104,
+    237
+   ],
+   "anchor": [
+    52,
+    118
+   ],
+   "role": "bolt",
+   "px_per_css": 3,
+   "css": [
+    34.67,
+    79.0
+   ],
+   "cut": "SK-P2-B2-CUT r1034",
+   "hi": {
+    "r": [
+     1324,
+     2172,
+     104,
+     237
+    ],
+    "anchor": [
+     52,
+     118
+    ],
+    "px_per_css": 3,
+    "css": [
+     34.67,
+     79.0
+    ]
+   }
+  },
+  "r9.bigdrop_f1": {
+   "r": [
+    0,
+    2421,
+    120,
+    81
+   ],
+   "anchor": [
+    60,
+    40
+   ],
+   "role": "bigdrop",
+   "px_per_css": 3,
+   "css": [
+    40.0,
+    27.0
+   ],
+   "cut": "SK-R9-SR-CUT r1035"
+  },
+  "r9.splash_f1": {
+   "r": [
+    124,
+    2421,
+    300,
+    201
+   ],
+   "anchor": [
+    150,
+    100
+   ],
+   "role": "splash",
+   "px_per_css": 3,
+   "css": [
+    100.0,
+    67.0
+   ],
+   "cut": "SK-R9-SR-CUT r1035"
+  },
+  "r9.splash_f2": {
+   "r": [
+    428,
+    2421,
+    300,
+    201
+   ],
+   "anchor": [
+    150,
+    100
+   ],
+   "role": "splash",
+   "px_per_css": 3,
+   "css": [
+    100.0,
+    67.0
+   ],
+   "cut": "SK-R9-SR-CUT r1035"
+  },
+  "r9.splash_f3": {
+   "r": [
+    732,
+    2421,
+    300,
+    201
+   ],
+   "anchor": [
+    150,
+    100
+   ],
+   "role": "splash",
+   "px_per_css": 3,
+   "css": [
+    100.0,
+    67.0
+   ],
+   "cut": "SK-R9-SR-CUT r1035"
+  },
+  "r9.splash_f4": {
+   "r": [
+    1036,
+    2421,
+    300,
+    201
+   ],
+   "anchor": [
+    150,
+    100
+   ],
+   "role": "splash",
+   "px_per_css": 3,
+   "css": [
+    100.0,
+    67.0
+   ],
+   "cut": "SK-R9-SR-CUT r1035"
   }
+ },
+ "r1_el": {
+  "note": "SK-R1-EL-PACK. NOT 0.5 css/px: these two cells are 3x masters, css = px/3. Normal alpha (source-over), not additive. Glint long rays horizontal, anchor = core centre; draw 54x18 css (min 48x16); flip X for leftward travel. Afterimage anchor = orb centre; 3 marks 10/13/16 css.",
+  "cells": [
+   "r1.dash_glint",
+   "r1.dash_afterimage",
+   "r1.slashx"
+  ],
+  "slashx": "SK-R1-XSLASH-PACK: r1.slashx 216x216 3x master (css = px/3, draw 0.8 S ~ 68 css), anchor = crossing glint at centre, normal alpha, dark outline; rotate around centre, mirror x on odd hits."
+ },
+ "ssr_el": {
+  "cells": [
+   "lx.ignite",
+   "lx.peak",
+   "lx.down",
+   "lx.beacon",
+   "lx.fuse",
+   "lx.scorch",
+   "ssr.banner"
+  ],
+  "note": "SK-SSR-CUT (r1028 Luc Toan SSR parts): 3x masters, css = px/3, NOT 0.5 css/px; normal alpha (source-over), dark outline kept. Fire column ignite/peak/down share ONE canvas + anchor (bottom centre of the base): swap frames at the same draw scale; peak = 1.7 S = 145 css tall. Height cap, top fade and beacon edge rule: docs/art/reviews/SK-SSR-PARTS.md r1028 picks."
+ },
+ "r1_crescent": {
+  "cells": [
+   "r1.crescent",
+   "r1.crescent_core"
+  ],
+  "note": "SK-R1-CRESCENT-CUT (r1029 take b, Decision 707): 3x masters, css = px/3, NOT 0.5 css/px; normal alpha. BOTH cells share one canvas + anchor (draw at the same x,y). Native aspect, unstretched: 0.45 tile tall x 0.60 tile long (tile = 85 css => 38.3 x 51 css); code applies x1.3 along travel, x1.0 across at draw. Travel = +x (bulge leads, tail trails left); rotate with the flight angle; anchor = arc centre front (rightmost outline point). Body r1.crescent: multiply by hero tint lightened 25 % toward white (outline stays dark under multiply). r1.crescent_core: pale inner light band, NEVER tinted, draw on top at ~0.8 alpha, no outline. RECUT (SK-R1-CRESCENT-RECUT, Decision 709 A): tail curl/hook trimmed with a soft fade, no hook in any rotation; sizes + anchor unchanged."
+ },
+ "p2_b1": {
+  "cells": [
+   "r3_boulder_f1",
+   "r3_boulder_f2",
+   "r3_boulder_f3",
+   "r4_firehead_f1",
+   "r4_firehead_f2",
+   "r4_firehead_f3",
+   "r3_trail_f1",
+   "r3_trail_f2",
+   "r4_flametrail_f1",
+   "r4_flametrail_f2",
+   "r4_flametrail_f3",
+   "r5_ripple_f1",
+   "r5_ripple_f2"
+  ],
+  "note": "SK-P2-B1-CUT (r1031/r1032, Decision 712): 3x masters, css = px/3, NOT 0.5 css/px; normal alpha. Draw each cell at scale 1/px_per_css x (wanted size / cell css), anchor in cell px. All frames of one part share one canvas + anchor (swap frames at the same x,y). Travel = +x; rotate with the path tangent, mirror for the enemy side. r3_boulder_f1-f3: 35 css round (0.5 S), anchor = rock centre (same in all 3, matched diameter) so the tumble does not jitter; untinted. r4_firehead_f1-f3: 46 css long, anchor = steel tip (same x in all frames), flame streams back (-x); put the tip on the r4.arrow tip. r3_trail_f1-f2: 49 css long (0.7 S), anchor = head end (right), attach under the boulder, tail trails -x; tint mask in r_paint_tm.webp (same rects, dust body only, tint <= 30 %). r4_flametrail_f1-f3: 42 css long (0.6 S), anchor = head end (right), attach under the firehead; untinted. r5_ripple_f1-f2: 49 css tall at 0.7 S (draw 0.5 -> 0.7 S: scale by S/0.7), anchor = arc-set centre, arcs bow to +x (travel); ground layer."
+ },
+ "p2_b2": {
+  "cells": [
+   "r7_ink_f1",
+   "r7_ink_f2",
+   "r7_ink_f3",
+   "r7_splat_f1",
+   "r7_splat_f2",
+   "r7_splat_f3",
+   "r8_net_f1",
+   "r8_net_f2",
+   "r8_net_f3",
+   "r8_net_f4"
+  ],
+  "note": "SK-P2-B2-CUT (Decision 720, round 1033, ART2 picks): 3 px/css, css = px/3, normal alpha, no tint. r7_ink_f1-f3: 0.55 S equivalent diameter (38.5 css at S=70), anchor = drop centroid (same canvas in all 3, no jitter); f1 round, f2 wobble, f3 teardrop (stretch along the motion, rot = path). r7_splat_f1-f3: 0.6 S widest (42 css), anchor = bbox centre, wet -> spread -> matte. r8_net_f1-f3: 0.9 S widest (63 css), anchor = bbox centre; f1 bundle, f2 opening, f3 open. r8_net_f4 = alias of r8_net_f3 (draped not painted yet). Draw each cell at scale 1/px_per_css x (wanted css / cell css)."
+ },
+ "p2_bolt": {
+  "cells": [
+   "r8_skybolt_f1"
+  ],
+  "note": "SK-P2-BOLTCUT (Decision 723 A): one approved sky bolt, bolt set A F1 (r1033_r8_bolt_f1_a). Painted tall ~0.45 S x 1.1 S, 3 px/css, css = px/3, normal alpha, no tint; top 10 % feathered to transparent. Anchor = cell centre. Leader frame of the TP-1 bolt; f2/f3 strokes not yet painted (v3 takes pending)."
+ },
+ "p2_b2_r1034": {
+  "cells": [
+   "r7_ink_f1",
+   "r7_ink_f2",
+   "r7_ink_f3",
+   "r7_splat_f1",
+   "r7_splat_f2",
+   "r7_splat_f3",
+   "r7_trail2_f1",
+   "r7_trail2_f2",
+   "r7.dried",
+   "r7.gourd",
+   "r7.fog1",
+   "r7.fog2",
+   "r7.fog3",
+   "r8_net_f1",
+   "r8_net_f2",
+   "r8_net_f3",
+   "r8_net_f4",
+   "r8.weights1",
+   "r8.weights2",
+   "r8.weights3",
+   "r8.weights4",
+   "r8.netmark",
+   "r8.scorch",
+   "r8.kick",
+   "r8.dust1",
+   "r8.dust2",
+   "r8.bolt3",
+   "r8_skybolt_f2"
+  ],
+  "note": "SK-P2-B2-CUT round 1034 picks (Decision 724): replaces r7_ink_f1-3, r7_splat_f1-3, r8_net_f1-4, r7.dried, r7.gourd, r7.fog1-3, r8.weights1-4 (rot/flip of one stone), r8.netmark, r8.scorch, r8.kick, r8.dust1-2, r8.bolt3; adds r7_trail2_f1-2 and r8_skybolt_f2 (bolt f2 only, Main rule). Old r8_net_f4 alias removed. Rects moved below y 2048; atlas now 2048 x newH. Canvas = old rect size; per-family scale; anchor = cell centre; no tint."
  }
 }

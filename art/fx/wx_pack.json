@@ -1,0 +1,870 @@
+{
+ "_doc": "SK-ART-BUDGET: 7 weather FX pairs packed into art/fx/wx_pack.webp (old wx_*.webp removed). Pixels unchanged; each old json rect translated by its block offset. Rects in atlas px [x,y,w,h]. Coder: read sources[id].at for the block origin, pieces/strips/props keep their old names.",
+ "atlas": "art/fx/wx_pack.webp",
+ "size": [
+  2304,
+  3390
+ ],
+ "sources": {
+  "dust": {
+   "at": [
+    1028,
+    2455
+   ],
+   "size": [
+    1024,
+    512
+   ],
+   "old_webp": "art/fx/wx_dust.webp",
+   "old_json": "art/fx/wx_dust.json",
+   "data": {
+    "artmeta": 1,
+    "id": "wx_dust",
+    "build": "V301",
+    "file": "art/fx/wx_dust.webp",
+    "size": [
+     1024,
+     512
+    ],
+    "cell": 256,
+    "bytes": 61556,
+    "note": "BN-ON1t r154 a: soft dust, master luma keyed to alpha (black floor 6), RGB un-premultiplied neutral grey-white, half master size. Tint by code (source-atop), draw on the ground layer at alpha 0.55. Cells 3 (lunge_3) and 8 (haze) were gamma-lifted 0.7 + gain so their peak matches the others. lunge_1..3 share a centre (flipbook); ground-level pieces are 2:1 flattened. trail drags to the LEFT (flip for the other side).",
+    "pieces": {
+     "lunge_1": {
+      "r": [
+       1028,
+       2455,
+       256,
+       256
+      ],
+      "content": [
+       1107,
+       2531,
+       104,
+       97
+      ]
+     },
+     "lunge_2": {
+      "r": [
+       1284,
+       2455,
+       256,
+       256
+      ],
+      "content": [
+       1329,
+       2514,
+       158,
+       132
+      ]
+     },
+     "lunge_3": {
+      "r": [
+       1540,
+       2455,
+       256,
+       256
+      ],
+      "content": [
+       1579,
+       2508,
+       166,
+       140
+      ]
+     },
+     "trail": {
+      "r": [
+       1796,
+       2455,
+       256,
+       256
+      ],
+      "content": [
+       1818,
+       2553,
+       201,
+       52
+      ]
+     },
+     "ring": {
+      "r": [
+       1028,
+       2711,
+       256,
+       256
+      ],
+      "content": [
+       1041,
+       2792,
+       227,
+       95
+      ]
+     },
+     "skid": {
+      "r": [
+       1284,
+       2711,
+       256,
+       256
+      ],
+      "content": [
+       1305,
+       2803,
+       213,
+       77
+      ]
+     },
+     "spray": {
+      "r": [
+       1540,
+       2711,
+       256,
+       256
+      ],
+      "content": [
+       1592,
+       2744,
+       166,
+       173
+      ]
+     },
+     "haze": {
+      "r": [
+       1796,
+       2711,
+       256,
+       256
+      ],
+      "content": [
+       1815,
+       2803,
+       218,
+       72
+      ]
+     }
+    }
+   }
+  },
+  "fog": {
+   "at": [
+    0,
+    1687
+   ],
+   "size": [
+    981,
+    764
+   ],
+   "old_webp": "art/fx/wx_fog.webp",
+   "old_json": "art/fx/wx_fog.json",
+   "data": {
+    "artmeta": 1,
+    "id": "wx_fog",
+    "build": "V301",
+    "job": "BN-355t2 wx_fogbanks_r132b.png",
+    "file": "art/fx/wx_fog.webp",
+    "size": [
+     981,
+     764
+    ],
+    "bytes": 220170,
+    "note": "3 strips stacked, r=[x,y,w,h] in the atlas. Master luma keyed to alpha (black floor 6), RGB un-premultiplied; half master size (scale to the widths in spec 8.3). Strips: thick, gapped, ribbon. Tint by code (globalCompositeOperation source-atop on an offscreen, or fillStyle tint) per spec 8.3.",
+    "strips": {
+     "thick": {
+      "r": [
+       0,
+       1687,
+       981,
+       314
+      ]
+     },
+     "gapped": {
+      "r": [
+       0,
+       2003,
+       954,
+       278
+      ]
+     },
+     "ribbon": {
+      "r": [
+       0,
+       2283,
+       950,
+       168
+      ]
+     }
+    }
+   }
+  },
+  "lamp": {
+   "at": [
+    985,
+    1687
+   ],
+   "size": [
+    663,
+    730
+   ],
+   "old_webp": "art/fx/wx_lamp.webp",
+   "old_json": "art/fx/wx_lamp.json",
+   "data": {
+    "artmeta": 1,
+    "id": "wx_lamp",
+    "build": "V301",
+    "file": "art/fx/wx_lamp.webp",
+    "size": [
+     663,
+     730
+    ],
+    "bytes": 108212,
+    "note": "BN-ON1t r185 b: painted lamp light pools, master luma keyed to alpha (black floor 6), neutral white; 0.375 x master. Tint warm (source-atop) and draw additively or screen. pool_l large, pool_bar = pool with the dark frame-bar shadow across the middle, pool_s small. r = [x,y,w,h] atlas px.",
+    "pieces": {
+     "pool_l": {
+      "r": [
+       985,
+       1687,
+       660,
+       224
+      ]
+     },
+     "pool_bar": {
+      "r": [
+       985,
+       1915,
+       663,
+       248
+      ]
+     },
+     "pool_s": {
+      "r": [
+       985,
+       2167,
+       369,
+       250
+      ]
+     }
+    }
+   }
+  },
+  "rain": {
+   "at": [
+    0,
+    3144
+   ],
+   "size": [
+    640,
+    246
+   ],
+   "old_webp": "art/fx/wx_rain.webp",
+   "old_json": "art/fx/wx_rain.json",
+   "data": {
+    "artmeta": 1,
+    "id": "wx_rain",
+    "build": "V301",
+    "file": "art/fx/wx_rain.webp",
+    "size": [
+     640,
+     246
+    ],
+    "bytes": 63056,
+    "note": "BN-ON1t r183 b: rain splash crowns (splash_1..3 grow, splash_side = a side-spray; bottom-centre anchor) and ripple rings (ripple_1..3 grow as concentric rings, ripple_4 = a cluster of three; centre anchor). Trimmed, half master size; r = [x,y,w,h] atlas px; anchor = ground point inside the rect. Ripples are lilac-white rings drawn flat on the ground (2:1).",
+    "pieces": {
+     "splash_1": {
+      "r": [
+       0,
+       3340,
+       68,
+       50
+      ],
+      "anchor": [
+       34,
+       49
+      ]
+     },
+     "splash_2": {
+      "r": [
+       0,
+       3254,
+       160,
+       82
+      ],
+      "anchor": [
+       80,
+       81
+      ]
+     },
+     "splash_3": {
+      "r": [
+       430,
+       3144,
+       166,
+       89
+      ],
+      "anchor": [
+       83,
+       88
+      ]
+     },
+     "splash_side": {
+      "r": [
+       333,
+       3254,
+       123,
+       64
+      ],
+      "anchor": [
+       61,
+       32
+      ]
+     },
+     "ripple_1": {
+      "r": [
+       460,
+       3254,
+       148,
+       64
+      ],
+      "anchor": [
+       74,
+       32
+      ]
+     },
+     "ripple_2": {
+      "r": [
+       164,
+       3254,
+       165,
+       72
+      ],
+      "anchor": [
+       82,
+       36
+      ]
+     },
+     "ripple_3": {
+      "r": [
+       202,
+       3144,
+       224,
+       100
+      ],
+      "anchor": [
+       112,
+       50
+      ]
+     },
+     "ripple_4": {
+      "r": [
+       0,
+       3144,
+       198,
+       106
+      ],
+      "anchor": [
+       99,
+       53
+      ]
+     }
+    }
+   }
+  },
+  "snow": {
+   "at": [
+    0,
+    0
+   ],
+   "size": [
+    1100,
+    1683
+   ],
+   "old_webp": "art/fx/wx_snow.webp",
+   "old_json": "art/fx/wx_snow.json",
+   "data": {
+    "artmeta": 1,
+    "id": "wx_snow",
+    "build": "V301",
+    "file": "art/fx/wx_snow.webp",
+    "size": [
+     1100,
+     1683
+    ],
+    "bytes": 156100,
+    "note": "BN-ON1t4 (F1, review_r3): drift sizes and places in the json only. drift_l/drift_r css = atlas px x 0.22 by x 0.165 (light), heavy pair x 0.24 by x 0.18. Each side drift: foot at y 320 css on the plains plate, play-facing edge 6 css inside rim_line. drift_far 256 x 24 css at (67, 48) on the far rim. The atlas is unchanged (BN-ON1t3 r196 pieces, half canvas). at = top-left in plate css on the plains plate (390 x 693). Near half: no drift. Earlier note (BN-ON1t3): rim-facing edge skewed to the plains rim lean, dx/dy -0.13 left, +0.13 right. Caps and patches unchanged.",
+    "rim_line": {
+     "left": [
+      [
+       75.0,
+       75
+      ],
+      [
+       61.4,
+       180
+      ],
+      [
+       45.8,
+       300
+      ],
+      [
+       30.1,
+       420
+      ],
+      [
+       4.8,
+       615
+      ]
+     ],
+     "right": [
+      [
+       315.0,
+       75
+      ],
+      [
+       328.6,
+       180
+      ],
+      [
+       344.2,
+       300
+      ],
+      [
+       359.9,
+       420
+      ],
+      [
+       385.2,
+       615
+      ]
+     ],
+     "note": "art-confirmed r3"
+    },
+    "pieces": {
+     "drift_l": {
+      "r": [
+       322,
+       0,
+       330,
+       753
+      ],
+      "side": "left",
+      "rim_facing_edge": "left",
+      "css": [
+       72.6,
+       124.2
+      ],
+      "css_per_px_x": 0.22,
+      "css_per_px_y": 0.165,
+      "at": [
+       -23.2,
+       195.8
+      ]
+     },
+     "drift_r": {
+      "r": [
+       0,
+       0,
+       318,
+       754
+      ],
+      "side": "right",
+      "rim_facing_edge": "right",
+      "css": [
+       70.0,
+       124.4
+      ],
+      "css_per_px_x": 0.22,
+      "css_per_px_y": 0.165,
+      "at": [
+       340.4,
+       195.6
+      ]
+     },
+     "drift_l_heavy": {
+      "r": [
+       0,
+       758,
+       322,
+       728
+      ],
+      "side": "left",
+      "rim_facing_edge": "left",
+      "css": [
+       77.3,
+       131.0
+      ],
+      "css_per_px_x": 0.24,
+      "css_per_px_y": 0.18,
+      "at": [
+       -27.1,
+       189.0
+      ]
+     },
+     "drift_r_heavy": {
+      "r": [
+       656,
+       0,
+       312,
+       733
+      ],
+      "side": "right",
+      "rim_facing_edge": "right",
+      "css": [
+       74.9,
+       131.9
+      ],
+      "css_per_px_x": 0.24,
+      "css_per_px_y": 0.18,
+      "at": [
+       340.1,
+       188.1
+      ]
+     },
+     "drift_far": {
+      "r": [
+       0,
+       1490,
+       652,
+       159
+      ],
+      "css": [
+       256.0,
+       24.0
+      ],
+      "at": [
+       67.0,
+       48.0
+      ]
+     },
+     "cap_bush": {
+      "r": [
+       742,
+       758,
+       212,
+       200
+      ]
+     },
+     "cap_rock": {
+      "r": [
+       510,
+       758,
+       228,
+       210
+      ]
+     },
+     "cap_pine": {
+      "r": [
+       326,
+       758,
+       180,
+       230
+      ]
+     },
+     "patches": {
+      "r": [
+       656,
+       1490,
+       198,
+       138
+      ]
+     },
+     "slush": {
+      "r": [
+       858,
+       1490,
+       210,
+       120
+      ]
+     },
+     "frost_rim": {
+      "r": [
+       0,
+       1653,
+       220,
+       30
+      ]
+     }
+    }
+   }
+  },
+  "sway": {
+   "at": [
+    0,
+    2455
+   ],
+   "size": [
+    1024,
+    685
+   ],
+   "old_webp": "art/fx/wx_sway.webp",
+   "old_json": "art/fx/wx_sway.json",
+   "data": {
+    "artmeta": 1,
+    "id": "wx_sway",
+    "build": "V301",
+    "job": "BN-355t swayprops_a (art 5/5)",
+    "file": "art/fx/wx_sway.webp",
+    "size": [
+     1024,
+     685
+    ],
+    "note": "12 props. r=[x,y,w,h] in the atlas, pivot=[x,y] inside the rect (bottom-centre of the visible base); drawn at ~0.5 of master, scale to 16-40 css tall by depth; bend = skewX at the pivot. Spec §8.3 plate prop lists: plains = grass_green; river = reeds + grass_green; flood = reeds; farmland = millet_stubble + millet; pinehills = pine + grass_green + fern; bamboo = bamboo_spray + fern; burned = burned_tuft + tamarisk; pass = pine + grass_dry; loess = grass_dry + tamarisk; desert = tamarisk + grass_dry; snow = snowy_pine + grass_dry; bosscamp = grass_dry + pennant; palace = none; terrace = pennant. Suggested only: art/designer may change.",
+    "props": {
+     "grass_green": {
+      "pivot": [
+       76.2,
+       226
+      ],
+      "size": [
+       158,
+       227
+      ],
+      "scale_of_master": 0.5,
+      "r": [
+       508,
+       2455,
+       158,
+       227
+      ]
+     },
+     "grass_dry": {
+      "pivot": [
+       89.8,
+       217
+      ],
+      "size": [
+       192,
+       218
+      ],
+      "scale_of_master": 0.5,
+      "r": [
+       603,
+       2696,
+       192,
+       218
+      ]
+     },
+     "reeds": {
+      "pivot": [
+       86.2,
+       236
+      ],
+      "size": [
+       178,
+       237
+      ],
+      "scale_of_master": 0.499,
+      "r": [
+       0,
+       2455,
+       178,
+       237
+      ]
+     },
+     "millet_stubble": {
+      "pivot": [
+       98.5,
+       198
+      ],
+      "size": [
+       214,
+       199
+      ],
+      "scale_of_master": 0.499,
+      "r": [
+       486,
+       2923,
+       214,
+       199
+      ]
+     },
+     "bamboo_spray": {
+      "pivot": [
+       24.1,
+       222
+      ],
+      "size": [
+       196,
+       223
+      ],
+      "scale_of_master": 0.499,
+      "r": [
+       0,
+       2696,
+       196,
+       223
+      ]
+     },
+     "fern": {
+      "pivot": [
+       128.8,
+       207
+      ],
+      "size": [
+       250,
+       208
+      ],
+      "scale_of_master": 0.499,
+      "r": [
+       232,
+       2923,
+       250,
+       208
+      ]
+     },
+     "pine": {
+      "pivot": [
+       80.6,
+       227
+      ],
+      "size": [
+       156,
+       228
+      ],
+      "scale_of_master": 0.5,
+      "r": [
+       348,
+       2455,
+       156,
+       228
+      ]
+     },
+     "snowy_pine": {
+      "pivot": [
+       79.0,
+       235
+      ],
+      "size": [
+       162,
+       236
+      ],
+      "scale_of_master": 0.5,
+      "r": [
+       182,
+       2455,
+       162,
+       236
+      ]
+     },
+     "tamarisk": {
+      "pivot": [
+       115.7,
+       216
+      ],
+      "size": [
+       228,
+       217
+      ],
+      "scale_of_master": 0.499,
+      "r": [
+       0,
+       2923,
+       228,
+       217
+      ]
+     },
+     "burned_tuft": {
+      "pivot": [
+       83.7,
+       220
+      ],
+      "size": [
+       178,
+       221
+      ],
+      "scale_of_master": 0.5,
+      "r": [
+       421,
+       2696,
+       178,
+       221
+      ]
+     },
+     "millet": {
+      "pivot": [
+       106.4,
+       222
+      ],
+      "size": [
+       217,
+       223
+      ],
+      "scale_of_master": 0.5,
+      "r": [
+       200,
+       2696,
+       217,
+       223
+      ]
+     },
+     "pennant": {
+      "pivot": [
+       11.7,
+       226
+      ],
+      "size": [
+       186,
+       227
+      ],
+      "scale_of_master": 0.5,
+      "r": [
+       670,
+       2455,
+       186,
+       227
+      ]
+     }
+    }
+   }
+  },
+  "wind": {
+   "at": [
+    1104,
+    0
+   ],
+   "size": [
+    924,
+    795
+   ],
+   "old_webp": "art/fx/wx_wind.webp",
+   "old_json": "art/fx/wx_wind.json",
+   "data": {
+    "artmeta": 1,
+    "id": "wx_wind",
+    "build": "V301",
+    "job": "BN-355t2 wx_windsheets_r132b.png",
+    "file": "art/fx/wx_wind.webp",
+    "size": [
+     924,
+     795
+    ],
+    "bytes": 286320,
+    "note": "3 strips stacked, r=[x,y,w,h] in the atlas. Master luma keyed to alpha (black floor 6), RGB un-premultiplied; half master size (scale to the widths in spec 8.3). Strips: puff, veil, drift. Tint by code (globalCompositeOperation source-atop on an offscreen, or fillStyle tint) per spec 8.3.",
+    "strips": {
+     "puff": {
+      "r": [
+       1104,
+       0,
+       924,
+       288
+      ]
+     },
+     "veil": {
+      "r": [
+       1104,
+       290,
+       895,
+       239
+      ]
+     },
+     "drift": {
+      "r": [
+       1104,
+       531,
+       902,
+       264
+      ]
+     }
+    }
+   }
+  }
+ }
+}
