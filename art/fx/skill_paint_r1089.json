@@ -1,0 +1,258 @@
+{
+ "file": "art/fx/skill_paint_r1089.webp",
+ "artmeta": 1,
+ "id": "skill_paint_r1089",
+ "build": "SKC-C-PAINT r1089",
+ "size": [
+  1881,
+  1173
+ ],
+ "css_px_per_atlas_px": 0.3333333333333333,
+ "rects": {
+  "ssr_huangzhong_bow": {
+   "r": [
+    0,
+    0,
+    153,
+    480
+   ],
+   "css": [
+    51.0,
+    160.0
+   ],
+   "fit": "height 480 atlas px, aspect kept, bow top-left (v2 take b, left object)"
+  },
+  "guanyu.glaive_ur": {
+   "r": [
+    155,
+    0,
+    148,
+    448
+   ],
+   "css": [
+    49.3,
+    149.3
+   ],
+   "fit": "448 tall, blade up; pivot = collar (see json)",
+   "pivot_px": [
+    70,
+    444
+   ],
+   "pivot_frac": [
+    0.473,
+    0.9911
+   ]
+  },
+  "ssr_simayi_stare_f4": {
+   "r": [
+    305,
+    0,
+    454,
+    357
+   ],
+   "css": [
+    151.3,
+    119.0
+   ],
+   "fit": "native scale (1 atlas px = 1 sheet px)"
+  },
+  "ssr_simayi_stare_f2": {
+   "r": [
+    761,
+    0,
+    625,
+    305
+   ],
+   "css": [
+    208.3,
+    101.7
+   ],
+   "fit": "native scale (1 atlas px = 1 sheet px)"
+  },
+  "ssr_simayi_stare_f3": {
+   "r": [
+    0,
+    482,
+    710,
+    304
+   ],
+   "css": [
+    236.7,
+    101.3
+   ],
+   "fit": "native scale (1 atlas px = 1 sheet px)"
+  },
+  "ssr_simayi_stare_f1": {
+   "r": [
+    712,
+    482,
+    643,
+    262
+   ],
+   "css": [
+    214.3,
+    87.3
+   ],
+   "fit": "native scale (1 atlas px = 1 sheet px)"
+  },
+  "ssr_huangzhong_arrow_f1": {
+   "r": [
+    1357,
+    482,
+    360,
+    252
+   ],
+   "css": [
+    120.0,
+    84.0
+   ],
+   "fit": "360x252 box, centred"
+  },
+  "ssr_huangzhong_arrow_f2": {
+   "r": [
+    0,
+    788,
+    360,
+    252
+   ],
+   "css": [
+    120.0,
+    84.0
+   ],
+   "fit": "360x252 box, centred (v2 take b, right object, points LEFT)"
+  },
+  "ssr_huangzhong_arrow_f3": {
+   "r": [
+    362,
+    788,
+    360,
+    252
+   ],
+   "css": [
+    120.0,
+    84.0
+   ],
+   "fit": "360x252 box, centred"
+  },
+  "r8_skybolt_f1": {
+   "r": [
+    724,
+    788,
+    104,
+    237
+   ],
+   "css": [
+    34.7,
+    79.0
+   ],
+   "fit": "104x237 box, centred"
+  },
+  "r8_skybolt_f2": {
+   "r": [
+    830,
+    788,
+    104,
+    237
+   ],
+   "css": [
+    34.7,
+    79.0
+   ],
+   "fit": "104x237 box, centred"
+  },
+  "r8_skybolt_f3": {
+   "r": [
+    936,
+    788,
+    104,
+    237
+   ],
+   "css": [
+    34.7,
+    79.0
+   ],
+   "fit": "104x237 box, centred"
+  },
+  "r8_bolt": {
+   "r": [
+    1042,
+    788,
+    240,
+    200
+   ],
+   "css": [
+    80.0,
+    66.7
+   ],
+   "fit": "240x200 box, centred (size not in picks; coder may rescale)"
+  },
+  "r8_net_f1": {
+   "r": [
+    1284,
+    788,
+    197,
+    129
+   ],
+   "css": [
+    65.7,
+    43.0
+   ],
+   "anchor": [
+    98,
+    64
+   ],
+   "fit": "197x129 box, centred"
+  },
+  "r8_net_f2": {
+   "r": [
+    1483,
+    788,
+    197,
+    129
+   ],
+   "css": [
+    65.7,
+    43.0
+   ],
+   "anchor": [
+    98,
+    64
+   ],
+   "fit": "197x129 box, centred"
+  },
+  "r8_net_f3": {
+   "r": [
+    1682,
+    788,
+    197,
+    129
+   ],
+   "css": [
+    65.7,
+    43.0
+   ],
+   "anchor": [
+    98,
+    64
+   ],
+   "fit": "197x129 box, centred"
+  },
+  "r8_net_f4": {
+   "r": [
+    0,
+    1042,
+    197,
+    129
+   ],
+   "css": [
+    65.7,
+    43.0
+   ],
+   "anchor": [
+    98,
+    64
+   ],
+   "fit": "197x129 box, centred"
+  }
+ }
+}
