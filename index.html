@@ -16292,7 +16292,7 @@ function u185Hero(){var sh=document.querySelector('#modal:not([hidden]) #sheet')
      | admin_edit (the owner changed the save: the phone adopts it, then acks) | banned (sync stops).
    - Player name: asked once (S.pname), stored in the save and in profiles.display_name so the owner can find players.
    - Every call is wrapped: no network, CSP or server error can stop the game (house rule: load/draw code never throws). */
-var BUILD='V321';
+var BUILD='V322';
 (function(){
 var SB='https://vsgncllldrzyppdwsjbq.supabase.co',PK='sb_publishable_ldlnj7mtPajOvvBMy4l4vg_8_yWgvHC',CK='bn-cloud-v1';
 var C=null,busy=false,lastTry=0,asked=false;
@@ -57673,7 +57673,7 @@ var URB={on:0,err:0,n:0,hits:0,last:'',dbg:null,hm:[],g1:{},gaps:['Quan Vu: the 
   if(URB.tr){URB.tr.push([Math.round(BT.t),key,Math.round(x),Math.round(y),Math.round(g.cw),Math.round(g.ch),+al.toFixed(2)]);if(URB.tr.length>8000)URB.tr.shift()}
   if(o.lab&&DC){var S=o.labS||DC.A.S||1,G=URB.g1[o.lab]||(URB.g1[o.lab]={w:0,h:0});G.w=Math.max(G.w,Math.round(100*g.cw/S)/100);G.h=Math.max(G.h,Math.round(100*g.ch/S)/100)}
   var src=g.src,r=g.r;if(o.tint&&key.indexOf('tv:')!==0){var tc=tinted(src,r,o.tint,o.ta||.35,key);if(tc){src=tc;r=[0,0,tc.width,tc.height]}}
-  c.save();try{c.globalAlpha=cl(al,0,1);c.globalCompositeOperation=o.cmp||'source-over';c.translate(x,y);if(o.a)c.rotate(o.a);if(o.mx||o.my)c.scale(o.mx?-1:1,o.my?-1:1);if((o.sx||1)!==1||(o.sy||1)!==1)c.scale(o.sx||1,o.sy||1);
+  c.save();try{c.globalAlpha=cl(al,0,1);c.globalCompositeOperation=o.cmp||'source-over';c.translate(x,y);if(o.fy)c.scale(1,-1);if(o.a)c.rotate(o.a);if(o.mx||o.my)c.scale(o.mx?-1:1,o.my?-1:1);if((o.sx||1)!==1||(o.sy||1)!==1)c.scale(o.sx||1,o.sy||1);
    c.drawImage(src,r[0],r[1],r[2],r[3],g.dx,g.dy,g.w,g.h)}finally{c.restore()}return true}
  function wipe(c,key,x,y,sz,al,op,mask){if(!(al>.005))return;var g=geom(key,sz,op);if(!g)return;if(op.fit!=null&&DC)y=fitY(DC,y,g,op.fit);var mx=op.mx?-1:1,sy=op.sy||1,n=Math.max(10,Math.ceil(g.w/5)),drawn=0;
   c.save();try{c.globalCompositeOperation='source-over';c.translate(x,y);c.scale(mx,sy);for(var i=0;i<n;i++){var u0=i/n,u1=(i+1)/n,m=mask(x+mx*(g.dx+(u0+u1)/2*g.w));if(!(m>.01))continue;c.globalAlpha=cl(al*m,0,1);
@@ -57696,10 +57696,27 @@ var URB={on:0,err:0,n:0,hits:0,last:'',dbg:null,hm:[],g1:{},gaps:['Quan Vu: the 
  function track(K){return function(t){if(t<=K[0][0])return K[0][1];for(var i=0;i<K.length-1;i++)if(t<=K[i+1][0])return lerp(K[i][1],K[i+1][1],cl((t-K[i][0])/Math.max(1,K[i+1][0]-K[i][0]),0,1));return K[K.length-1][1]}}
  function legs(P,T){return function(t){var n=P.length-1,k=0;while(k<n-1&&t>T[k+1])k++;var u=cl((t-T[k])/Math.max(1,T[k+1]-T[k]),0,1);return{x:lerp(P[k].x,P[k+1].x,u),y:lerp(P[k].y,P[k+1].y,u),th:Math.atan2(P[k+1].y-P[k].y,P[k+1].x-P[k].x)}}}
  function puff(c,x,y,r,col,a){if(!(a>.005)||!(r>0))return;c.save();try{var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,hexA(col,a));g.addColorStop(1,hexA(col,0));c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}finally{c.restore()}}
+ /* GY-CHOP-UR r4 (art844 fix 1+2): the crack is a DRAWN fissure (r3 stamped a 20 px painted hairline cell, never checked at x1). GYFIS(c,P,prog,al,S,o): jagged polyline through P (squad feet + empty tile centres), dark core .115 S (10 px at S 89), light jade rim .2 S, glint, side branches, dust at every tile centre; o.seam = the bright teal-white line drawn over the troops for the opening frames. The fissure is drawn on layer 'o' (r4 root cause: layer 'g' is the ground pass, which the board dim and light then paint over, so the dark core never read). GYCLK = clip clock (runs through the hit-stop). */
+ window.GYCLK=function(st,t){var n=performance.now();if(st.u0==null||(st.tl!=null&&t<st.tl-30))st.u0=n;st.tl=t;return n-st.u0};
+ window.GYEXT=function(P,S){var a=P[0],b=P[P.length-1];if(P.length<2){return[{x:a.x,y:a.y+.5*S,S:S},{x:a.x,y:a.y-.5*S,S:S}]}var Q=P.slice(),d0=Math.hypot(P[1].x-a.x,P[1].y-a.y)||1,d1=Math.hypot(b.x-P[P.length-2].x,b.y-P[P.length-2].y)||1;Q.unshift({x:a.x-(P[1].x-a.x)/d0*.4*S,y:a.y-(P[1].y-a.y)/d0*.4*S,S:S});Q.push({x:b.x+(b.x-P[P.length-2].x)/d1*.4*S,y:b.y+(b.y-P[P.length-2].y)/d1*.4*S,S:S});return Q};
+ window.GYFIS=function(c,P,prog,al,S,o){o=o||{};if(!(al>.01)||P.length<2)return;var pts=[],k=0,tot=0,i,q,W=(typeof BT!=='undefined'&&BT.W)||390,gX=8+.12*S;
+  for(i=0;i<P.length-1;i++){var a=P[i],b=P[i+1],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,n=Math.max(2,Math.round(d/10)),nx=-dy/d,ny=dx/d;for(var j=(i?1:0);j<=n;j++,k++){var u=j/n,jt=(rnd(k*1.9+3)-.5)*.11*S+Math.sin(k*.9)*.03*S;pts.push({x:cl(a.x+dx*u+nx*jt,gX,W-gX),y:a.y+dy*u+ny*jt,s:0})}}
+  for(i=1;i<pts.length;i++){tot+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);pts[i].s=tot}
+  var lim=tot*cl(prog,0,1),vis=pts.filter(function(p){return p.s<=lim});if(vis.length<2)return;if(window.URB&&URB.tr)URB.tr.push([Math.round(BT.t),o.seam?'fis.seam':'fis.core',Math.round(vis[0].x),Math.round(vis[0].y),vis.length,Math.round(lim),+al.toFixed(2),String(c.globalCompositeOperation),c.canvas&&c.canvas.id,c.canvas&&c.canvas.width,String(c.getTransform&&c.getTransform().a),String(c.globalAlpha)]);
+  function path(){c.beginPath();c.moveTo(vis[0].x,vis[0].y);for(var m=1;m<vis.length;m++)c.lineTo(vis[m].x,vis[m].y)}
+  c.save();try{c.lineCap='round';c.lineJoin='round';
+   if(o.seam){c.globalAlpha=al;c.strokeStyle='#E8FFF4';c.lineWidth=.07*S+2;c.shadowColor='#5AF0B8';c.shadowBlur=.14*S;path();c.stroke()}
+   else{c.globalAlpha=al*.55;c.strokeStyle='#7FE0B0';c.lineWidth=.2*S;path();c.stroke();
+    c.globalAlpha=al*.92;c.strokeStyle='#0A1812';c.lineWidth=.115*S;path();c.stroke();
+    c.globalAlpha=al*.8;c.strokeStyle='#4FB88A';c.lineWidth=2;path();c.stroke();
+    c.strokeStyle='#0A1812';c.lineWidth=.05*S;var bG=8+.04*S;for(q=2;q<vis.length-1;q+=4)for(var br=0;br<2;br++){if(br&&rnd(q*1.3)<.45)continue;var sd=rnd(q*3.1+br)>.5?1:-1,th=Math.atan2(vis[q+1].y-vis[q].y,vis[q+1].x-vis[q].x)+(rnd(q+br*7)*.7+.5)*sd,L=(.24+.2*rnd(q*5+br))*S,p0=vis[q];
+     c.globalAlpha=al*.85;c.beginPath();c.moveTo(p0.x,p0.y);c.lineTo(cl(p0.x+Math.cos(th)*L*.5+(rnd(q)-.5)*.06*S,bG,W-bG),p0.y+Math.sin(th)*L*.5);c.lineTo(cl(p0.x+Math.cos(th)*L,bG,W-bG),p0.y+Math.sin(th)*L);c.stroke()}}
+  }finally{c.restore()}
+  if(o.dust&&!o.seam)P.forEach(function(p,i){var u=cl(o.dust(i),0,1);if(u<=0||u>=1)return;var r=(.4+.5*u)*S;puff(c,cl(p.x,8+r,W-8-r),p.y-.25*S*u,r,'#9CB8A8',.4*(1-u)*al)})};
  function spark(c,x,y,s,a,col){c.save();try{c.fillStyle=hexA(col||'#FFE0A0',a);c.beginPath();for(var i=0;i<8;i++){var an=i/8*Math.PI*2,r=i%2?s*.25:s;c.lineTo(x+Math.cos(an)*r,y+Math.sin(an)*r)}c.closePath();c.fill()}finally{c.restore()}}
  /* a keyed object: pos(t) / key(t) / sz (num or fn) / ang(t) (num or {a,mx}) / al(t) / op / opf(t) / fit */
  function obj(C,o){return piece(o.L||'o',o.t0,o.t1,function(c,t){var p=o.pos(t);if(!p)return;var k=o.key(t),s=typeof o.sz==='function'?o.sz(t):o.sz,a=o.ang?o.ang(t):0,al=o.al?o.al(t):1,op={};if(o.op)for(var z in o.op)op[z]=o.op[z];if(o.opf){var x2=o.opf(t);for(var z2 in x2)op[z2]=x2[z2]}
-   if(o.fit!=null)op.fit=o.fit;if(a&&typeof a==='object'){op.a=a.a;if(a.mx)op.mx=!op.mx}else op.a=a;art(c,k,p.x,p.y,s,al,op)})}
+   if(o.fit!=null)op.fit=o.fit;if(a&&typeof a==='object'){op.a=a.a;if(a.mx)op.mx=!op.mx;if(a.fy)op.fy=!op.fy}else op.a=a;art(c,k,p.x,p.y,s,al,op)})}
  /* a flight a -> b (t0..t1): o.seq one-shot at o.fdur (or looped at 12 fps), o.spin degrees over the flight, o.path = along the path, o.arc (S, up-screen) */
  function fly(C,o){var t0=o.t0,t1=o.t1;if(!(t1>t0))return null;var f=o.f||fpath(o.a,o.b,o.arc||0,C.A.S);
   return obj(C,{L:o.L,t0:t0,t1:o.hold?t1+o.hold:t1,fit:o.fit,pos:function(t){return f(cl((t-t0)/(t1-t0),0,1))},key:o.key||function(t){return o.loop?fk(o.seq,t,t0,1000/o.fdur,o.ph):fkd(o.seq,t,t0,o.fdur||33)},sz:o.sz,
@@ -57722,7 +57739,7 @@ var URB={on:0,err:0,n:0,hits:0,last:'',dbg:null,hm:[],g1:{},gaps:['Quan Vu: the 
    var p=cache[k];if(p===undefined)p=cache[k]=o.pos(te,k)||null;if(p)o.draw(c,p,age/lf,k)}})}
  /* the painted impact on a squad: deep core under (damage only, <= .5 S, .6 main) + the cell at alpha 1; code dust at the feet (damage) */
  function imp(C,q,seq,sz,o){o=o||{};var Sq=q.g.S,op1={labS:Sq};if(o.op)for(var z1 in o.op)op1[z1]=o.op[z1];if(!C.heal&&o.core!==0)add(C,core(C,q.g.x,q.g.y,(o.main?.6:.5)*Sq*.9,C.col,q.h),1);
-  add(C,peak(C,{seq:seq,x:q.g.x+(o.dx||0)*Sq,y:q.g.y+(o.dy||0)*Sq,t0:o.t0||q.h,sz:sz*Sq,fit:o.fit,lab:o.lab,op:op1}),1);if(!C.heal&&o.dust!==0)dust(C,q,o.dcol)}
+  if(!o.nopk)add(C,peak(C,{seq:seq,x:q.g.x+(o.dx||0)*Sq,y:q.g.y+(o.dy||0)*Sq,t0:o.t0||q.h,sz:sz*Sq,fit:o.fit,lab:o.lab,op:op1}),1);if(!C.heal&&o.dust!==0)dust(C,q,o.dcol)}
  /* a ground mark under the squad (L g) from hit + dt to 1600 (fade over its last 25 %) */
  function gm(C,q,k,sz,o){o=o||{};var s2=sp(),t0=(o.t0!=null?o.t0:q.h)+(o.dt!=null?o.dt:150)*s2,t1=DM(C,o.until||1600);if(!(t1>t0+20))return;var x=q.g.x+(o.dx||0)*q.g.S,y=q.g.fy+(o.dy!=null?o.dy:-.05)*q.g.S;
   add(C,piece('g',t0,t1,function(c,t){var u=(t-t0)/(t1-t0),a=(o.a||1)*Math.min(1,(t-t0)/(60*s2))*(u>.75?1-(u-.75)/.25:1);art(c,k,x,y,sz*q.g.S,a,o.op||null)}))}
@@ -57826,50 +57843,85 @@ var URB={on:0,err:0,n:0,hits:0,last:'',dbg:null,hm:[],g1:{},gaps:['Quan Vu: the 
   function P(tt){keep();var n=K.length,T=K.map(function(k){return t(k[0])});if(tt<=T[0])return{x:K[0][1],y:K[0][2]};if(tt>=T[n-1])return{x:K[n-1][1],y:K[n-1][2]};var k=0;while(k<n-2&&tt>T[k+1])k++;
    var u=(tt-T[k])/Math.max(1,T[k+1]-T[k]),a=K[Math.max(0,k-1)],b=K[k],d=K[k+1],e=K[Math.min(n-1,k+2)];return{x:CR(a[1],b[1],d[1],e[1],u),y:CR(a[2],b[2],d[2],e[2],u)}}
   function th(tt){var p=P(tt-10*s2),q=P(tt+10*s2);return Math.atan2(q.y-p.y,q.x-p.x)}
-  /* the wake: jade mist + 2 sparks a beat, left behind on the path */
-  add(C,run(C,{t0:t(160),t1:t(540),every:16,life:220,pos:function(te,k){var p=P(te);return{x:p.x+(rnd(k+5)-.5)*.25*S,y:p.y+(rnd(k+6)-.5)*.25*S}},draw:function(c,p,u){puff(c,p.x,p.y-.15*S*u,(.16+.2*u)*S,'#5AC890',.5*(1-u));if(u<.5)spark(c,p.x,p.y,.07*S,.9*(1-2*u),'#C8FFE0')}}));
+  /* the wake: jade mist + 2 sparks a beat, left behind on the path (clamped to 8 px gutter) */
+  add(C,run(C,{t0:t(160),t1:t(540),every:16,life:220,pos:function(te,k){var p=P(te);return{x:p.x+(rnd(k+5)-.5)*.25*S,y:p.y+(rnd(k+6)-.5)*.25*S}},draw:function(c,p,u){var W=BT.W||390,r=(.16+.2*u)*S;puff(c,cl(p.x,8+r,W-8-r),p.y-.15*S*u,r,'#5AC890',.5*(1-u));if(u<.5)spark(c,cl(p.x,14,W-14),p.y,.07*S,.9*(1-2*u),'#C8FFE0')}}));
   var FB=['o:og|guanyu.coil1_back','o:og|guanyu.coil2_back'];
-  add(C,piece('o',t(144),t(580),function(c,tt){var al=fin(tt,t(144),60)*fade(tt,t(520),t(580));if(!(al>.005))return;var p=P(tt),a=th(tt)+Math.PI/2,k=fk(FB,tt,t(144),11),sz=(1.0+.75*eo((tt-t(144))/Math.max(1,t(330)-t(144))))*S,g=geom(k,sz,{byH:1});if(!g)return;var rr=.5*Math.max(g.cw,g.ch)+.11*S+2;p={x:cl(p.x,rr,Math.max(rr,(BT.W||390)-rr)),y:p.y};   /* SKC-C-PAINT r2 (art743 GY 2): the flying dragon stays inside the board on its entry path */
+  add(C,piece('o',t(144),t(580),function(c,tt){var al=fin(tt,t(144),60)*fade(tt,t(520),t(580));if(!(al>.005))return;var p=P(tt),a=th(tt)+Math.PI/2,k=fk(FB,tt,t(144),11),sz=(1.0+.75*eo((tt-t(144))/Math.max(1,t(330)-t(144))))*S,g=geom(k,sz,{byH:1});if(!g)return;var rr=.5*Math.max(g.cw,g.ch)+.11*S+8;p={x:cl(p.x,rr,Math.max(rr,(BT.W||390)-rr)),y:cl(p.y,TOPY+rr,Math.max(TOPY+rr,(C.fB||BT.H||844)-rr))};   /* G4-GYUR: 8 px gutter on flying dragon */
    var N=14,ph=(tt-t(144))/s2/1000*2*Math.PI*3.2,A=.11*S;c.save();try{c.globalAlpha=al;c.translate(p.x,p.y);c.rotate(a);if(C.m<0)c.scale(-1,1);
     for(var i=0;i<N;i++){var u0=i/N,v=(i+.5)/N,off=A*(.25+.75*v)*Math.sin(v*2*Math.PI*1.1-ph);c.drawImage(g.src,g.r[0],g.r[1]+u0*g.r[3],g.r[2],g.r[3]/N+.6,g.dx+off,g.dy+u0*g.h,g.w,g.h/N+.6)}}finally{c.restore()}
    if(URB.tr)URB.tr.push([Math.round(BT.t),k+'#fly',Math.round(p.x),Math.round(p.y),Math.round(g.cw),Math.round(g.ch),+al.toFixed(2),Math.round(a/DEG)]);
    var G=URB.g1['guanyu.dragonFly']||(URB.g1['guanyu.dragonFly']={w:0,h:0});G.h=Math.max(G.h,Math.round(100*g.ch/S)/100);G.w=Math.max(G.w,Math.round(100*g.cw/S)/100)}));
   C.fly=K.map(function(k){return[k[0],Math.round(k[1]),Math.round(k[2])]})}
- FAM.guanyu=function(C){var s2=sp(),S=C.A.S,W=BT.W||390,U=C.U;function t(ms){return DM(C,ms)}C.col='#7AE0A0';
+ FAM.guanyu=function(C){var s2=sp(),S=C.A.S,W=BT.W||390,U=C.U.slice().sort(function(a,b){return a.h-b.h});function t(ms){return DM(C,ms)}C.col='#7AE0A0';
   tellGlow(C,'#7AE0A0');add(C,sky(C,'#0E2418',.45));
   add(C,dimU(C,'#0A140E',.42,{hole:function(tt){var q=U[0];for(var i=0;i<U.length;i++)if(U[i].h<=tt)q=U[i];return{x:q.g.x,y:q.g.y,r:1.3*S}}}));
-  /* REL-RC-FIX-UR: every angle below is in the caster frame (0 = blade toward the foes: up on A); SA() turns it into the screen angle (D: pi - a, the side-A pose mirrored up / down,
-     so on D the glaive rests blade-down toward our rows, winds out to the same outer edge and chops onto the target); a mirrored piece toggles its mx / my flag (MD) */
-  var D=C.m<0,SA=function(a){return D?Math.PI-a:a},MD=function(f){return D?!f:!!f};
-  /* SKC-B-UR r2: on D the whole impact group (impact, coils, crack, slabs, scar, dim hole, chop angle) is anchored at x=W/2 (same shift for every squad) so it lands with the dragon in the field centre; A unchanged */
-  var Uo0=U[0];   /* r2 (art743 GY 1): the real first target, before the D shift */
-  /* SKC-C-PAINT r3 (art752 GY D 2): the D x-shift of the impact group is gone: impact, crescents, coils, crack, slabs, scar and the dim hole sit on the REAL hit squads (as on A); only the butt (and the dragon) stay at x=W/2 */
-  var base=at(C,'ca',.35,-.9),q0=U[0],e20=D?{x:Uo0.g.x,y:Uo0.g.y}:{x:q0.g.x,y:q0.g.y},bx0=(D&&(base.x=W/2)),aT=Math.atan2(e20.x-base.x,-(e20.y-base.y)*C.m),out=D?0:(base.x<W/2?-1:1)*50*DEG,aE=aT;   /* r3 (art752 GY D 1): D has no wind-up to the far side (it ran the blade off the right edge): vertical, then it leans onto the hit squad only (vertical mirror of A) */
-  [aT-2*Math.PI,aT+2*Math.PI].forEach(function(v){if(Math.abs(v-out)<Math.abs(aE-out))aE=v});
-  function ang(tt){if(tt<t(580))return 2*DEG*Math.sin((tt-t(240))/s2/1000*2*Math.PI*1.5);if(tt<t(640))return lerp(0,out,eo((tt-t(580))/Math.max(1,t(640)-t(580))));if(tt<t(700))return lerp(out,aE,ei((tt-t(640))/Math.max(1,t(700)-t(640))));return aE+2*DEG*Math.sin((tt-t(700))/s2/1000*2*Math.PI*6)*fade(tt,t(700),t(820))}
-  var inner=base.x<W/2,myD=MD(inner),mxG=MD(out>0);C.glaive={aT:Math.round(aT/DEG),out:Math.round(out/DEG),aE:Math.round(aE/DEG),side:D?'D':'A',rest:Math.round(SA(0)/DEG),scr:[Math.round(SA(out)/DEG),Math.round(SA(aE)/DEG)]};
-  /* R2 H3.5: the swept box of the dragon cell (pivot at the butt, every swing angle) stays inside the court: the base MOVES once (never a crop, 520) */
-  var bsh=0;function keep(){if(bsh)return;var g=geom('u:guanyu_dragon_p2',2.4*S,{byW:1,piv:[.03,.75]});if(!g)return;bsh=1;var a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;[0,out,(out+aE)/2,aE].forEach(function(a){var th=SA(a)-Math.PI/2,co=Math.cos(th),si=Math.sin(th);
-    var GLq=UG()?[[0,-.5*S],[3.055*S,-.5*S],[0,.5*S],[3.055*S,.5*S]]:[];   /* the 1.3x glaive (3.055 S long, .33 wide) in the dragon frame: along +x */
-    [[g.dx,g.dy],[g.dx+g.w,g.dy],[g.dx,g.dy+g.h],[g.dx+g.w,g.dy+g.h]].concat(GLq).forEach(function(p){var px=p[0],py=myD?-p[1]:p[1],X=px*co-py*si,Y=px*si+py*co;a0=Math.min(a0,X);a1=Math.max(a1,X);b0=Math.min(b0,Y);b1=Math.max(b1,Y)})});
-   var dx=base.x+a0<8?8-(base.x+a0):base.x+a1>W-8?W-8-(base.x+a1):0,dy=base.y+b0<TOPY?TOPY-(base.y+b0):base.y+b1>C.fB?C.fB-(base.y+b1):0;base.x+=dx;base.y+=dy;C.glaive.shift=[Math.round(dx),Math.round(dy)]}
-  add(C,obj(C,{t0:t(500),t1:t(1150),pos:function(tt){keep();return{x:base.x,y:base.y-(tt>t(1000)?.3*S*(tt-t(1000))/Math.max(1,t(1150)-t(1000)):0)}},key:function(tt){return tt<t(580)?'u:guanyu_dragon_p1':tt<t(690)?'u:guanyu_dragon_p2':'u:guanyu_dragon_p3'},sz:2.4*S,
-   ang:function(tt){return SA(ang(tt))-Math.PI/2},op:{byW:1,piv:[.03,.75],my:myD,lab:'guanyu.glaive'},al:function(tt){return fin(tt,t(500),60)*fade(tt,t(1000),t(1150))*(tt>t(760)?lerp(1,.45,cl((tt-t(760))/Math.max(1,t(860)-t(760)),0,1)):1)}}));
-  /* R2 H3.1: the bare glaive (guanyu.glaive, blade up) on the same butt and angle, OVER the dragon 560-760, so the blade reads at 3 angles through the chop 580-700 */
-  add(C,obj(C,{t0:t(240),t1:t(780),pos:function(){keep();return base},key:function(){return UG()?'r9:guanyu.glaive_ur':'o:og|guanyu.glaive'},sz:function(){return(UG()?1.3:1)*2.35*S},ang:function(tt){return SA(ang(tt))},op:{byH:1,piv:UG()?[.473,.991]:[.5,.985],mx:mxG,lab:'guanyu.blade'},al:function(tt){return fin(tt,t(240),80)*fade(tt,t(740),t(780))}}));
+  /* G4-GYUR (Decisions 778, 788, 791, 794; G4-PAGE4-KEYS.md §A2 + GY-CHOP-UR-CENTRE-KEYS.md):
+     Shared centred-glaive solver SKCCD3.gySolve (pivot x = 195 fixed, 80 deg slash aimed at target lane's front tile, constant L = 232.2 px, D mirrors A with flipY, hold 128 ms + 6 deg recoil/fade 160 ms on GYCLK).
+     All bursts, carry sweep (guanyu.arc), wisps, slabs, scars and puffs moved inward to clear the 8 px gutter on lanes 0/1/2. */
+  var G=window.SKCCD3&&SKCCD3.gySolve?SKCCD3.gySolve(C,{ur:1,DM:t,sp:s2,W:W,TOP:TOPY,fB:C.fB,U:U}):null;
+  var D=C.m<0,GLn=G?G.L:232.2*(W/390),tC=G?G.tHit:t(700),tPostEnd=tC+((G?G.HLD+G.FAD:288)+350)*s2;
+  var pose=G?G.pose:function(){return{x:W/2,y:D?308:390,d:(D?90:-90)*DEG,al:1,hx:W/2,hy:D?308:390,tx:W/2,ty:D?308:390}};
+  var PS={u0:null},postPose=G?function(tt){return G.postPose(tt,PS)}:pose;
+  var base={x:G?G.px:W/2,y:G?G.py:(D?308:390)},inner=C.ca.x<W/2;function keep(){}
+  /* 8 px gutter-safe draw for UR bursts / sweep / slabs / scars / wisps */
+  function art8(c,key,x,y,sz,al,op){op=op||{};var g=geom(key,sz,op);if(!g)return false;
+   var ang=op.a||0,co=Math.abs(Math.cos(ang)),si=Math.abs(Math.sin(ang)),hw=.5*(g.cw*co+g.ch*si),hh=.5*(g.cw*si+g.ch*co);
+   var pt=G?G.clampBox(x,y,hw,hh):{x:cl(x,8+hw,W-8-hw),y:cl(y,TOPY+8+hh,C.fB-8-hh)};
+   var op2={};for(var z in op)op2[z]=op[z];delete op2.fit;return art(c,key,pt.x,pt.y,sz,al,op2)}
+  var PC=pose(tC);
+  C.glaive={side:D?'D':'A',lane:G?G.col:1,pivot:[Math.round(base.x),Math.round(base.y)],arcDeg:80,contactAng:G?+G.contactAng.toFixed(1):(D?90:-90),windAng:G?+G.windAng.toFixed(1):0,
+   pose:[400,480,580,700].map(function(m){var p=pose(t(m));return[m,Math.round(p.d/DEG),Math.round(p.x),Math.round(p.y),Math.round(p.hx),Math.round(p.hy)]}),
+   hitErr:G?G.hitErr:0,tipErr:G?G.tipErr:0,tip:G?+G.contactAng.toFixed(1):(D?90:-90),tgt:G?[Math.round(G.ft.x),Math.round(G.ft.y)]:[0,0],S:Math.round(S),L:Math.round(GLn),k:1,butt:Math.round(PC.y-Math.sin(PC.d)*GLn/3),gripY:Math.round(PC.y)};
+  /* dragon-wound cell (horizontal, blade +x) + bare glaive at fixed centred pivot (195, py); D mirrors A with flipY; z 0 until contact, dragon under burst + glaive OVER burst from tC */
+  function GL(tA,tB,z,part){var post=tA>=tC-1,P=function(tt){return post?postPose(tt):pose(tt)};
+   if(part!=='b')add(C,obj(C,{t0:Math.max(t(500),tA),t1:tB,pos:function(tt){var p=P(tt);return{x:p.x,y:p.y}},key:function(tt){return tt<t(580)?'u:guanyu_dragon_p1':tt<t(690)?'u:guanyu_dragon_p2':'u:guanyu_dragon_p3'},sz:function(){return .786*GLn},
+    ang:function(tt){var p=P(tt);return{a:D?-p.d:p.d,fy:D}},op:{byW:1,piv:[.35,.75],lab:'guanyu.glaive'},al:function(tt){return fin(tt,t(500),60)*P(tt).al}}),z);
+   if(part!=='d')add(C,obj(C,{t0:Math.max(t(240),tA),t1:tB,pos:function(tt){var p=P(tt);return{x:p.x,y:p.y}},key:function(){return UG()?'r9:guanyu.glaive_ur':'o:og|guanyu.glaive'},sz:function(){return GLn},
+    ang:function(tt){var p=P(tt);return{a:(D?-p.d:p.d)+Math.PI/2,fy:D}},op:{byH:1,piv:UG()?[.473,.66]:[15/70,.658],lab:'guanyu.blade'},al:function(tt){return P(tt).al}}),z)}
+  GL(0,tC,0);GL(tC,tPostEnd,0,'d');
   guanyuFly(C,base,keep,inner);
-  add(C,run(C,{t0:t(1000),t1:t(1140),every:20,life:240,pos:function(te,k){var a=SA(ang(te)),d=(.3+rnd(k+2)*1.8)*S;return{x:base.x+Math.sin(a)*d,y:base.y-Math.cos(a)*d}},draw:function(c,p,u){puff(c,p.x,p.y-.4*S*u,(.12+.15*u)*S,'#5AC890',.45*(1-u))}}));
-  /* the swing trail: guanyu.arc at 3 points of the chop (one per frame) */
-  [0,1,2].forEach(function(j){var tj=t(640)+(j+1)/3*(t(700)-t(640));add(C,piece('o',tj,tj+120*s2,function(c,tt){var a=SA(ang(tj)),d=1.4*S,u=(tt-tj)/(120*s2),cx=base.x+Math.sin(a)*d,cy=base.y-Math.cos(a)*d;
-   if(D){var dxT=e20.x-base.x,dyT=e20.y-base.y,dl=Math.max(1,Math.hypot(dxT,dyT)),bk=(1.2-.6*j)*S;cx=e20.x-dxT/dl*bk;cy=e20.y-dyT/dl*bk}   /* r3 (art752 GY D 2): on D the 3 crescents fall on / just before the real hit squad (same anchor as the chop), not 1.4 S from the butt */
-   art(c,'o:og|guanyu.arc',cx,cy,1.6*S,(1-u)*.95,{a:a,mx:mxG})}),1)});
-  U.forEach(function(q,i){var Sq=q.g.S,mn=i===0;imp(C,q,['u:guanyu_impact_f1'],mn?2.0:1.5,{main:mn,lab:mn?'guanyu.impactMain':'guanyu.impact',fit:6});
-   add(C,toss(C,{t0:q.h,x:q.g.x,y:q.g.fy,S:Sq,sz:.22*Sq,p:['o:og|guanyu.slab1','o:og|guanyu.slab2','o:og|guanyu.slab3'],n:3,life:240,seed:i+3}));
-   gm(C,q,'o:og|guanyu.crack',.8,{dt:60,op:{foot:1}});gm(C,q,'o:og|guanyu.scar',1.3,{dt:220,a:.9,op:{foot:1}})});
-  if(U[1])add(C,peak(C,{seq:['u:guanyu_impact_f1'],x:U[1].g.x,y:U[1].g.y,t0:U[1].h+100*s2,sz:1.5*U[1].g.S,amax:.85,fit:6}),1);   /* execute: the burst flares twice */
+  add(C,run(C,{t0:t(1000),t1:t(1140),every:20,life:240,pos:function(te,k){return{x:PC.hx+(rnd(k+2)-.5)*1.2*S,y:PC.hy+(rnd(k+7)-.2)*.7*S}},draw:function(c,p,u){var r=(.12+.15*u)*S;puff(c,cl(p.x,8+r,W-8-r),p.y-.4*S*u,r,'#5AC890',.45*(1-u))}}));
+  /* jade ribbon trail (600-700, w 9, tail 70, fades 90 ms after contact on GYCLK) */
+  if(G){var trSt={u0:null};add(C,piece('o',G.tTr0,tC+400*s2,function(c,tt){G.drawTrail(c,tt,trSt)}),1)}
+  /* per-squad impacts (moved inward to clear 8 px gutter, never shrunk) */
+  U.forEach(function(q,i){var Sq=q.g.S,mn=i===0;
+   if(mn){
+    var SB={u0:null};
+    add(C,piece('o',q.h,q.h+340*s2,function(c,tt){var d=GYCLK(SB,tt),R=[[0,.5,1.4],[32,1,2.0],[64,1,2.0],[96,.6,2.2],[128,.3,2.2],[160,0,2.2]],j=1;
+     if(d>R[R.length-1][0])return;while(j<R.length-1&&d>R[j][0])j++;var u=cl((d-R[j-1][0])/(R[j][0]-R[j-1][0]),0,1);
+     art8(c,'u:guanyu_impact_f1',q.g.x,q.g.y,lerp(R[j-1][2],R[j][2],u)*Sq,lerp(R[j-1][1],R[j][1],u),{lab:'guanyu.impactMain',labS:Sq})}),1);
+   }else{
+    var sB={u0:null,rep:-1};
+    add(C,piece('o',q.h,q.h+ENV*s2+400*s2,function(c,tt){if(sB.u0==null||sB.rep!==BT.rep){sB.u0=CK.u-Math.max(0,tt-q.h);sB.rep=BT.rep}var ag=(CK.u-sB.u0)/s2,al=env(ag);if(!(al>.004))return;
+     art8(c,'u:guanyu_impact_f1',q.g.x,q.g.y,1.5*Sq,al,{lab:'guanyu.impact',labS:Sq})}),1);
+   }
+   add(C,piece('o',q.h,q.h+240*s2,function(c,tt){var dt=(tt-q.h)/s2;for(var j=0;j<3;j++){var sd=(i+3)*31+j*5+1,an=-Math.PI/2+(rnd(sd)-.5)*2.4,v=.07+rnd(sd+1)*.12,
+     x=q.g.x+Math.cos(an)*v*dt*Sq/40,y=q.g.fy-Sq*.08+Math.sin(an)*v*dt*Sq/40+.0016*dt*dt*Sq/60,al=1-cl((dt-132)/108,0,1);
+     art8(c,['o:og|guanyu.slab1','o:og|guanyu.slab2','o:og|guanyu.slab3'][j],x,y,.22*Sq,al,{a:rnd(sd+2)*6+dt*.01})}}),1);
+   add(C,piece('o',q.h,q.h+220*s2,function(c,tt){var u=(tt-q.h)/(220*s2);for(var k=0;k<7;k++){var an=Math.PI*(1.05+.9*k/6)+(rnd(k+q.h)-.5)*.3,d=(.25+.45*eo(u))*Sq,r=(.09+.12*u)*Sq;
+     puff(c,cl(q.g.x+Math.cos(an)*d*1.2,8+r,W-8-r),q.g.fy+Math.sin(an)*d*.35-.05*Sq,r,'#8A6A40',.5*(1-u))}}),1);
+   add(C,piece('g',q.h+220*s2,DM(C,1600),function(c,tt){var t0=q.h+220*s2,t1=DM(C,1600),u=(tt-t0)/Math.max(1,t1-t0),al=.9*Math.min(1,(tt-t0)/(60*s2))*(u>.75?1-(u-.75)/.25:1);
+     art8(c,'o:og|guanyu.scar',q.g.x,q.g.fy-.05*Sq,1.3*Sq,al,{foot:1})}))});
+
+  /* UR crack: runs UNBROKEN from the first affected troop (or front tile if front tile is empty, per art854 §6) to the last affected troop incl. empty slots */
+  (function(){var us=U,P=[],pv=null;
+   if(G&&G.colTiles&&G.colTiles.length&&!G.ft.live){P.push({x:G.ft.x,y:G.ft.fy,S:G.ft.S,t:tC,e:1})}
+   us.forEach(function(q){var sp=q.sp;if(pv&&sp&&pv.sp&&sp.charAt(0)===pv.sp.charAt(0)&&sp.charAt(3)===pv.sp.charAt(3)){var r0=+pv.sp.charAt(1),r1=+sp.charAt(1),st=r1>r0?1:-1;for(var r=r0+st;r!==r1&&Math.abs(r-r0)<4;r+=st){var b=tp(C,sp.charAt(0)+r+'_'+sp.charAt(3));P.push({x:b.x,y:b.fy,S:b.S,t:null,e:1})}}P.push({x:q.g.x,y:q.g.fy,S:q.g.S,t:q.h});pv=q});
+   for(var i=0;i<P.length;i++)if(P[i].t==null){var l=i-1,r=i+1;while(P[r]&&P[r].t==null)r++;P[i].t=lerp(P[l].t,P[r].t,(i-l)/(r-l))}
+   var cells=[],maxGap=0;for(i=0;i<P.length;i++){var a=P[i],b=P[i+1],Sa=a.S;if(!b){cells.push({x:a.x,y:a.y,t:a.t,S:Sa});break}var dd=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(dd/(.42*Sa)));for(var j=0;j<n;j++){var u=j/n;cells.push({x:lerp(a.x,b.x,u),y:lerp(a.y,b.y,u),t:lerp(a.t,b.t,u),S:lerp(a.S,b.S,u)})}}
+   for(i=1;i<cells.length;i++)maxGap=Math.max(maxGap,Math.hypot(cells[i].x-cells[i-1].x,cells[i].y-cells[i-1].y));
+   C.crack={lane:G?G.col:1,n:cells.length,pts:P.length,empty:P.filter(function(p){return p.e}).length,maxGap:Math.round(maxGap),cellW:Math.round(.8*S),first:[Math.round(P[0].x),Math.round(P[0].y)],last:[Math.round(P[P.length-1].x),Math.round(P[P.length-1].y)]};
+   var tA=P[0].t,tZ=DM(C,1600),PX=GYEXT(P.map(function(p){return{x:p.x,y:p.y-.12*p.S,S:p.S}}),S),st={u0:null},HD=96,HO=HD+640,FD=200;C.crack.fissure={w:Math.round(.115*S),hold:HO-HD,fade:FD,ext:PX.length};
+   add(C,piece('o',tA,tZ,function(c,tt){var e=GYCLK(st,tt),al=e<HO?1:1-cl((e-HO)/FD,0,1);GYFIS(c,PX,e/HD,al,S,{dust:function(i){return(e-i*HD/PX.length)/520}})}),0);
+   add(C,piece('o',tA,tZ,function(c,tt){var e=GYCLK(st,tt);if(e>64)return;GYFIS(c,PX,e/40,1-e/64,S,{seam:1})}),1)})();
+  /* execute double-flare + carry sweep (guanyu.arc + guanyu.wisp), all clamped inside 8 px gutter */
+  if(U[1]){var eB={u0:null,rep:-1};add(C,piece('o',U[1].h+100*s2,U[1].h+100*s2+ENV*s2+400*s2,function(c,tt){if(eB.u0==null||eB.rep!==BT.rep){eB.u0=CK.u-Math.max(0,tt-(U[1].h+100*s2));eB.rep=BT.rep}var ag=(CK.u-eB.u0)/s2,al=env(ag)*.85;if(!(al>.004))return;
+   art8(c,'u:guanyu_impact_f1',U[1].g.x,U[1].g.y,1.5*U[1].g.S,al)}),1)}
   if(U.length>=3){var qa=U[1],qb=U[2],ta=qa.h+8*s2,tb2=Math.max(ta+40*s2,qb.h),A0={x:qa.g.x,y:qa.g.y},B0={x:qb.g.x,y:qb.g.y},th=Math.atan2(B0.y-A0.y,B0.x-A0.x);C.carry=[Math.round(ta),Math.round(tb2)];
-   [0,1,2].forEach(function(j){var tj=ta+j/3*(tb2-ta),u=(j+1)/3;add(C,piece('o',tj,tj+110*s2,function(c,tt){var v=(tt-tj)/(110*s2);art(c,'o:og|guanyu.arc',lerp(A0.x,B0.x,u),lerp(A0.y,B0.y,u),(.9+.15*j)*S,(1-v)*.95,{a:th+Math.PI/2,lab:'guanyu.carry'})}),1)});
-   add(C,fly(C,{t0:ta,t1:tb2,a:A0,b:B0,key:function(){return'o:og|guanyu.wisp'},sz:1.2*S,path:1,op:{lab:'guanyu.wisp'}}))}};
+   [0,1,2].forEach(function(j){var tj=ta+j/3*(tb2-ta),u=(j+1)/3;add(C,piece('o',tj,tj+110*s2,function(c,tt){var v=(tt-tj)/(110*s2);art8(c,'o:og|guanyu.arc',lerp(A0.x,B0.x,u),lerp(A0.y,B0.y,u),(.9+.15*j)*S,(1-v)*.95,{a:th+Math.PI/2,lab:'guanyu.carry'})}),1)});
+   add(C,piece('o',ta,tb2,function(c,tt){var u=cl((tt-ta)/Math.max(1,tb2-ta),0,1);art8(c,'o:og|guanyu.wisp',lerp(A0.x,B0.x,u),lerp(A0.y,B0.y,u),1.2*S,fin(tt,ta,20),{a:th,lab:'guanyu.wisp'})}),1)}
+  /* post-contact bare glaive added LAST so it draws OVER the burst (z=1) */
+  GL(tC,tPostEnd,1,'b')};
  /* ===== H4 Hoang Nguyet Anh · Moc Hac Phi Van (heal front row): the wooden crane glides in over our front row, bundles fall glowing into every front squad ===== */
  FAM.huangyueying=function(C){var s2=sp(),S=C.A.S,W=BT.W||390;function t(ms){return DM(C,ms)}C.col='#F2B860';
   tellGlow(C,'#F2B860');add(C,half(C,'#F2C070',.2));
@@ -58297,7 +58349,7 @@ var URB={on:0,err:0,n:0,hits:0,last:'',dbg:null,hm:[],g1:{},gaps:['Quan Vu: the 
     var seen={};HL.forEach(function(e){var q=e.q;if(!seen[q.id]){seen[q.id]=1;return}if(C.noRpt||e.h-q.h<8*sp()||C.skip[q.id+'@'+Math.round(e.h)])return;var t0=e.h,T=140*sp(),col=C.col||'#FFC060',Sq=q.g.S;C.rpt=(C.rpt||0)+1;
      add(C,piece('o',t0,t0+T,function(c,t){var u=(t-t0)/T;spark(c,q.g.x,q.g.y-.1*Sq,.2*Sq*(1+.3*u),1-u*u,col)}),1)});
     C.pcs=C.pcs.map(function(p,i){return{p:p,i:i,k:p.z?(p.hot?5:6):p.dm?0:p.sk?1:p.wx?2:p===C.fp?3:4}}).sort(function(x,y){return x.k-y.k||x.i-y.i}).map(function(x){return x.p});CA.push(C);if(CA.length>4)CA.shift();CUR=C;noCam();
-    URB.lc={gid:gid,key:id,m:m,S0:Math.round(C.S0*10)/10,SA:Math.round(S*10)/10,U:U.map(function(q){return q.sp+'#'+q.id+'@'+Math.round(q.g.x)+','+Math.round(q.g.y)}),V:C.V.length,T0:Math.round(T0),B:B.map(Math.round),h:HL.map(function(e){return Math.round(e.h)}),
+    URB.lc={rh:JSON.stringify(r.hits).slice(0,700),crack:C.crack||null,hq:HL.map(function(e){return e.q.id+"@"+Math.round(e.h)}),gid:gid,key:id,m:m,S0:Math.round(C.S0*10)/10,SA:Math.round(S*10)/10,U:U.map(function(q){return q.sp+'#'+q.id+'@'+Math.round(q.g.x)+','+Math.round(q.g.y)}),V:C.V.length,T0:Math.round(T0),B:B.map(Math.round),h:HL.map(function(e){return Math.round(e.h)}),
      yo:Math.round(C.yo),ye:Math.round(C.ye),npc:C.pcs.length,rpt:C.rpt||0,glaive:C.glaive||null,carry:C.carry||null,throwT:C.throwT||null,chain:C.chain?1:0,front:C.front||null,ram:C.ram||null,rev:C.rev||0};(URB.lcs=URB.lcs||[]).push(URB.lc);if(URB.lcs.length>6)URB.lcs.shift();URB.n++;URB.hits+=HL.length}}catch(e){bad('cast',e)}return r};
  /* ---------- draw ---------- */
  function drawL(c,L){if(!OFF('draw')||!CA.length||BT.skip)return;var t=BT.t;for(var i=CA.length-1;i>=0;i--){var C=CA[i];if(C.rep!==BT.rep||t>C.tEnd){CA.splice(i,1);continue}
@@ -59454,9 +59506,10 @@ var SKCCD2={on:1,err:0,n:0,last:'',lc:null,ok:0,noArea:0};
   /* each hit squad: an ink spiral stain under it from hit + 40 (ground), out 1000-1250; the confused ones (engine flag sf[2]) get a crown growing from hit + 60 */
   var zev=SKCCD2.ev&&SKCCD2.ev.s?SKCCD2.ev.s:null,conf=function(id){var v=zev&&zev[id];return v?!!v[4]:true};   /* the engine marks chaos in the event snapshot (sf[2] = v[4]) only AFTER the cast, so read it from there; no snapshot = crown on every hit squad */
   /* game ms per design ms after the hit (the timeline is stretched by DM, so 60/180 design ms are not 60*s2 / 180*s2 game ms; the old *s2 grew the crown over 360 ms and it faded before it was full) */
+  var cr=[];
   U.forEach(function(q,i){var m0=q.h+40*kk;E.add(C,pcs(E,'g',m0,tG,function(c,t){var a=t<m0+200*kk?(t-m0)/(200*kk):t<tH?1:1-(t-tH)/Math.max(1,tG-tH);zdr(c,'zhugeliang.stain',q.g.x,q.g.y,100,100*62/112,.85*a,{rot:(i%4)*Math.PI/2,tint:null})}));
-   var c0=q.h+60*kk,Sq=q.g.S,cg=180*kk,qI=Math.max(tI,c0+cg+250*Math.max(1,kk)),qJ=qI+(tJ-tI);E.add(C,pcs(E,'o',c0,qJ,function(c,t){if(!conf(q.id))return;var cy=q.g.fy!=null?q.g.fy:q.g.y+.45*Sq,cw=.95*Sq,ch=Math.max(.5,.75*Sq*eo((t-c0)/cg)),ca=t<qI?1:1-(t-qI)/Math.max(1,qJ-qI);zdr(c,'zhugeliang.crown',q.g.x,cy,cw*1.12,ch*1.12,ca,{bot:1,mx:i%2===1,tint:'!#c9a6ff'});zdr(c,'zhugeliang.crown',q.g.x,cy,cw,ch,ca,{bot:1,mx:i%2===1});zdr(c,'zhugeliang.crown',q.g.x,cy,cw,ch,.55*ca,{bot:1,add:1,mx:i%2===1,tint:'!#9d72ff'})}))});
-  SKCCD2.zk={foot:foot,cx:cx,zbY:zbY,fx:fx,tL:tL,v:v,rh:rh,ry:ry,bw:bw};
+   var c0=q.h+60*kk,Sq=q.g.S,cg=180*kk,qI=Math.max(tI,c0+cg+280*Math.max(1,kk)),qJ=qI+Math.max(120*Math.max(1,kk),tJ-tI),cy=D?(q.g.top!=null?q.g.top:q.g.y-.5*Sq):(q.g.fy!=null?q.g.fy:q.g.y+.45*Sq);if(qJ+40*s2>(C.tEnd||0))C.tEnd=qJ+40*s2;cr.push({id:q.id,c0:Math.round(c0),full:Math.round(c0+cg),qI:Math.round(qI),qJ:Math.round(qJ),cy:Math.round(cy),top:Math.round(q.g.top||0),fy:Math.round(q.g.fy||0),S:Math.round(Sq),conf:conf(q.id)?1:0});E.add(C,nl(pcs(E,'o',c0,qJ,function(c,t){if(!conf(q.id))return;var cw=.95*Sq,ch=Math.max(.5,.75*Sq*eo((t-c0)/cg)),ca=t<=qI?1:1-cl((t-qI)/Math.max(1,qJ-qI),0,1);zdr(c,'zhugeliang.crown',q.g.x,cy,cw*1.12,ch*1.12,ca,{bot:1,mx:i%2===1,tint:'!#c9a6ff'});zdr(c,'zhugeliang.crown',q.g.x,cy,cw,ch,ca,{bot:1,mx:i%2===1});zdr(c,'zhugeliang.crown',q.g.x,cy,cw,ch,.55*ca,{bot:1,add:1,mx:i%2===1,tint:'!#9d72ff'})})))});
+  SKCCD2.zk={foot:foot,cx:cx,zbY:zbY,fx:fx,tL:tL,v:v,rh:rh,ry:ry,bw:bw,kk:+kk.toFixed(3),tEnd:Math.round(C.tEnd||0),cr:cr};
   /* the engine shows the chaos status aura (lavender) round every target from the cast start; hold it back until each squad is actually hit */
   SKCCD2.zh={rep:BT.rep,e:tG,h:{}};U.forEach(function(q){SKCCD2.zh.h[q.id]=q.h});
   done(C,{zg:1,rows:nR,tL:Math.round(tL)})}
@@ -59491,8 +59544,8 @@ var SKCCD2={on:1,err:0,n:0,last:'',lc:null,ok:0,noArea:0};
   done(C,{mz:1,tL:Math.round(tL),n:U.length});return true}
  /* Zhuge Liang: the old painted lavender wind-band ('area' of HFX.zhugeliang, battle.js patFx / anchors.js hgLayers) covers the whole enemy field and reads as a halo round every target (art773 fix 1).
     While this cast is the SSR kit (no skin, no UR kit) it is switched off; the cast / chaos marks are untouched. */
- /* Decision 790 A: V320 look in V321; new look returns after V321 (set GCL_NEW=1). */
- var GCL_NEW=0;
+ /* Decision 791 (G4-GCL r7): new Empty Fort look switched back on. */
+ var GCL_NEW=1;
  try{if(GCL_NEW&&typeof patFx==='function'&&typeof hfxPlay==='function'){var _pf=patFx,_hp=hfxPlay,_hl=typeof hgLayers==='function'?hgLayers:null;
   patFx=function(a){var u=a&&a.u,off=SKCCD2.on&&u&&u.gid==='zhugeliang'&&!u.skin&&!u.urK;if(!off)return _pf.apply(this,arguments);SKCCD2.noArea=1;try{return _pf.apply(this,arguments)}finally{SKCCD2.noArea=0}};
   hfxPlay=function(g,k){if(SKCCD2.noArea&&k==='area')return;return _hp.apply(this,arguments)};
@@ -59568,7 +59621,7 @@ var SKCCD3={on:1,err:0,n:0,last:'',lc:null,ok:0,ogok:0};
 (function(){try{
  if(typeof SSRSET==='undefined'||!SSRSET.add||typeof BT==='undefined')return;
  try{if(/[?&]skccd3=0/.test(location.search))SKCCD3.on=0}catch(e){}if(!SKCCD3.on)return;
- var DEG=Math.PI/180,GUT=8;
+ var DEG=Math.PI/180,GUT=9;
  function bad(w,e){SKCCD3.err++;SKCCD3.last=w+': '+String(e&&e.message||e).slice(0,120)}
  function cl(x,a,b){return x<a?a:x>b?b:x}
  function lerp(a,b,u){return a+(b-a)*u}
@@ -59592,9 +59645,11 @@ var SKCCD3={on:1,err:0,n:0,last:'',lc:null,ok:0,ogok:0};
  /* the cell with its 4 rectangle edges faded out over ~3.5 % of the short side (round 2: no cell box shows when a cell fades), cached; null = draw the raw cell */
  function fth(n,R,im){if(FC[n]!==undefined)return FC[n];var cv=null;try{var w=R[2],h=R[3],k=document.createElement('canvas');k.width=w;k.height=h;var x=k.getContext('2d');x.drawImage(im.im,R[0],R[1],w,h,0,0,w,h);x.globalCompositeOperation='destination-out';var f=Math.max(3,Math.round(Math.min(w,h)*.035)),g,sd=[[0,0,f,0,0,0,f,h],[w,0,w-f,0,w-f,0,f,h],[0,0,0,f,0,0,w,f],[0,h,0,h-f,0,h-f,w,f]];
   sd.forEach(function(q){g=x.createLinearGradient(q[0],q[1],q[2],q[3]);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(q[4],q[5],q[6],q[7])});cv=k}catch(e){cv=null}FC[n]=cv;return cv}
- function dr(c,n,x,y,sz,al,o){if(!(al>0)||!(sz>0))return false;o=o||{};var og=OG[n],R=og?og.r:RC[n],im=og?OI:IM;if(!R||im.ok!==1)return false;
-  var s=o.byH?sz/R[3]:o.lg?sz/Math.max(R[2],R[3]):sz/R[2],w=R[2]*s,h=R[3]*s,px=o.piv?o.piv[0]*w:og?og.pv[0]*s:w/2,py=o.piv?o.piv[1]*h:og?og.pv[1]*s:h/2;
-  c.save();try{c.globalAlpha=cl(al,0,1);c.translate(x,y);if(o.a)c.rotate(o.a);if(o.mx)c.scale(-1,1);if(o.kx)c.transform(1,0,o.kx,1,0,0);if(o.sy&&o.sy!==1)c.scale(1,o.sy);if(o.cmp)c.globalCompositeOperation=o.cmp;var fc=o.raw?null:fth(n,R,im);if(fc)c.drawImage(fc,0,0,R[2],R[3],-px,-py,w,h);else c.drawImage(im.im,R[0],R[1],R[2],R[3],-px,-py,w,h)}finally{c.restore()}return true}
+ function dr(c,n,x,y,sz,al,o){if(!(al>0)||!(sz>0))return false;o=o||{};
+  var r9=typeof n==='string'&&n.indexOf('r9:')===0?n.slice(3):null,q9=r9&&window.SKC89&&SKC89.ok===1?SKC89.c[r9]:null;
+  var og=q9?null:OG[n],R=q9?q9.r:og?og.r:RC[n],im=q9?{im:SKC89.im,ok:1}:og?OI:IM;if(!R||im.ok!==1)return false;
+  var s=o.byH?sz/R[3]:o.lg?sz/Math.max(R[2],R[3]):sz/R[2],w=R[2]*s,h=R[3]*s,px=o.piv?o.piv[0]*w:q9?q9.anchor[0]*s:og?og.pv[0]*s:w/2,py=o.piv?o.piv[1]*h:q9?q9.anchor[1]*s:og?og.pv[1]*s:h/2;
+  c.save();try{c.globalAlpha=cl(al,0,1);c.translate(x,y);if(o.fy)c.scale(1,-1);if(o.a)c.rotate(o.a);if(o.mx)c.scale(-1,1);if(o.kx)c.transform(1,0,o.kx,1,0,0);if(o.sy&&o.sy!==1)c.scale(1,o.sy);if(o.cmp)c.globalCompositeOperation=o.cmp;var fc=o.raw?null:fth(n,R,im);if(fc)c.drawImage(fc,0,0,R[2],R[3],-px,-py,w,h);else c.drawImage(im.im,R[0],R[1],R[2],R[3],-px,-py,w,h)}finally{c.restore()}return true}
  function aspect(n){var R=OG[n]?OG[n].r:RC[n];return R[2]/R[3]}
  /* ---------- shared bits ---------- */
  function pcs(E,L,t0,t1,fn){return E.piece(L,t0,t1,function(c,t){try{fn(c,t)}catch(e){bad('draw',e)}})}
@@ -59734,55 +59789,143 @@ var SKCCD3={on:1,err:0,n:0,last:'',lc:null,ok:0,ogok:0};
     dr(c,n,xr,yb,fitH(H,yb,TOP),al,{byH:1,piv:[.5,1]});dr(c,n,xr,yb,fitH(H,yb,TOP),al*.7,{byH:1,piv:[.5,1]})}),1)})(rb)});
   done(C,{xy:1,cols:CL.length,rows:RW.length,cx:Math.round(cxx),tE:Math.round(tE)})}
  /* ================================================================================================================================================ */
- /* Quan Vu SSR: Thanh Long Yen Nguyet (lane). ONE motion for SSR and UR (Decision 778): SKCCD3.gy(C,E,o). The glaive rises upright (blade up) at the lane foot beside the first squad (anchor first squad -0.45 S, 0.55 S toward the caster),
-    winds out, and cleaves along the lane on a real rotation about its base: its angle at each squad's hit time is the bearing of that squad, so the blade edge leads at the target on A and D (painted cell rotated, never mirrored backwards).
-    Jade crescents (guanyu.arc) trail the blade, a jade after-cut (arc + wisp head) runs on from squad to squad, each squad splits (burst alpha 1 for 3 frames, slabs, crack, dust), a cracked scar stays on the ground (layer g).
-    o = {gl: glaive length in S (SSR 2.0), tUp / tWind: design ms the glaive rises / winds out (216 / 440), drag: function(C,E,ctx) called once with {base,ang,L,U} for a dragon (the SSR passes none), col: tint of the pill, dim: [colour, a]} */
- function gy(C,E,o){o=o||{};var s2=E.sp(),A=C.A,U=C.U.slice().sort(function(a,b){return a.h-b.h}),m=C.m,n=U.length,Sm=meanS(U),W=Wd(),TOP=E.TOPY||46,fB=C.fB||(BT.H||844),DM=function(ms){return E.DM(C,ms)},
-   tUp=DM(o.tUp||216),tWind=DM(o.tWind||440),tEnd=DM(1150),q0=U[0],L=(o.gl||2.0)*Sm;
+ /* Quan Vu (SSR + UR): G4-GYUR centred-glaive chop (Decisions 778, 788, 791, 794; docs/art/reviews/G4-PAGE4-KEYS.md §A2 + GY-CHOP-UR-CENTRE-KEYS.md).
+    ONE shared solver gySolve(C,o) for BOTH SSR and UR, A and D, lanes 0/1/2:
+    - Pivot pinned to horizontal screen centre x = W/2 (195 at W=390) on every frame, never moves.
+    - Pivot y fixed per side from lane 1's front tile: UR 104.3 px behind target front row (screen A 390, D 308), SSR 78.6 px = 0.44 L (screen A 364.3, D 333.7).
+    - Constant glaive length (UR 232.2 px, SSR 178.6 px), no foreshortening, no swap. D mirrors A with flipY (scale(1,-1)), never a 180 deg turn.
+    - 80 deg slash aimed at the target lane's front tile (even if empty), ease in; jade ribbon trail; hold (UR 128 ms / SSR 64 ms) then 6 deg recoil + fade (UR 160 ms / SSR 96 ms) on clip clock GYCLK.
+    - Every burst / sweep / slab / scar / dust moved inward to clear the 8 px gutter on lanes 0 and 2. */
+ function gySolve(C,o){o=o||{};var ur=!!o.ur,W=o.W||Wd(),TOP=o.TOP||46,fB=o.fB||C.fB||(BT.H||844),s2=o.sp||2,DM=o.DM,
+   U=(o.U||C.U).slice().sort(function(a,b){return a.h-b.h}),q0=U[0],D=C.m<0,sc=W/390,L=(ur?232.2:178.6)*sc,px=W/2,Sm=meanS(U)||(C.A&&C.A.S)||89*sc;
+  var T=window.bnEtTiles?bnEtTiles():null,tgtSd=D?'A':'D',col=1,colTiles=[],l1Tiles=[];
+  if(T&&T.length){
+   var sideT=T.filter(function(t){return t.sd===tgtSd});
+   var found=null;
+   if(q0){
+    if(q0.sp&&q0.sp.length>=4)col=+q0.sp.charAt(3);
+    else{
+     for(var i=0;i<sideT.length;i++)if(sideT[i].ids&&sideT[i].ids.indexOf(String(q0.id))>=0){found=sideT[i];break}
+     if(!found&&q0.d&&q0.d.u&&q0.d.u.l!=null)col=+q0.d.u.l;
+     else if(!found){var bd=1e9;for(var j=0;j<sideT.length;j++){var dd=Math.hypot(sideT[j].cx-q0.g.x,sideT[j].cy-q0.g.y);if(dd<bd){bd=dd;found=sideT[j]}}}
+     if(found)col=+found.k.split('_')[1];
+    }
+   }
+   col=cl(isNaN(col)?1:col,0,2);
+   colTiles=sideT.filter(function(t){return +t.k.split('_')[1]===col}).sort(function(a,b){return D?a.cy-b.cy:b.cy-a.cy});
+   l1Tiles=sideT.filter(function(t){return +t.k.split('_')[1]===1}).sort(function(a,b){return D?a.cy-b.cy:b.cy-a.cy});
+  }else if(q0){col=q0.g.x<W/2-20?0:q0.g.x>W/2+20?2:1}
+  function tileBody(t){
+   if(!t)return null;
+   for(var i=0;i<U.length;i++)if(t.ids&&t.ids.indexOf(String(U[i].id))>=0)return{x:U[i].g.x,y:U[i].g.y,fy:U[i].g.fy,S:U[i].g.S,live:1};
+   try{if(t.ids&&window.BT&&BT.uds)for(var j=0;j<t.ids.length;j++){var d=BT.uds[t.ids[j]];if(d&&d.trT>0&&!d.dead&&window.skr2G){var g=skr2G(d);if(g)return{x:g.x,y:g.by,fy:g.fy,S:g.S,live:1}}}}catch(e){}
+   return{x:t.cx,y:t.cy-.17*Sm,fy:t.cy+.15*Sm,S:Sm,live:0};
+  }
+  var ft1=l1Tiles.length?tileBody(l1Tiles[0]):{x:px,y:(D?412.3:285.7)*sc,fy:(D?440:312)*sc,S:Sm,live:0};
+  var ft=colTiles.length?tileBody(colTiles[0]):(q0?{x:q0.g.x,y:q0.g.y,fy:q0.g.fy,S:q0.g.S,live:1}:{x:px,y:ft1.y,fy:ft1.fy,S:Sm,live:0});
+  var py=ft1.y+(D?-1:1)*(ur?104.3:78.6)*sc;
+  var contactAng=Math.atan2(ft.y-py,ft.x-px)/DEG;
+  var wSign=(D?-1:1)*(col===2?-1:1),riseAng=D?90:-90,windAng=contactAng+wSign*80,recoilAng=contactAng+wSign*6;
+  var tHit=q0?q0.h:DM(ur?700:540);
+  var KY=ur
+   ?[[DM(240),riseAng,0,0],[DM(400),riseAng,1,2],[DM(480),windAng,1,2],[DM(580),windAng,1,0],[tHit,contactAng,1,1]]
+   :[[DM(216),riseAng,0,0],[DM(340),riseAng,1,2],[DM(395),windAng,1,2],[DM(440),windAng,1,0],[tHit,contactAng,1,1]];
+  var HLD=ur?128:64,FAD=ur?160:96,tTr0=DM(ur?600:460),trW=(ur?9:7)*sc,trTail=(ur?70:60)*s2;
+  function pose(tt){
+   var i=1;while(i<KY.length-1&&tt>KY[i][0])i++;
+   var a=KY[i-1],b=KY[i],u=cl((tt-a[0])/Math.max(1,b[0]-a[0]),0,1),e=b[3]===1?u*u:b[3]===2?1-(1-u)*(1-u):u;
+   var d=lerp(a[1],b[1],e)*DEG,al=cl(lerp(a[2],b[2],e),0,1),co=Math.cos(d),si=Math.sin(d);
+   return{x:px,y:py,d:d,al:al,hx:px+co*L*.62,hy:py+si*L*.62,tx:px+co*L*2/3,ty:py+si*L*2/3};
+  }
+  function postPose(tt,st){
+   var e=window.GYCLK?GYCLK(st,tt):Math.max(0,(tt-tHit)/s2);
+   var u=cl((e-HLD)/FAD,0,1),eo2=1-(1-u)*(1-u),d=lerp(contactAng,recoilAng,eo2)*DEG,co=Math.cos(d),si=Math.sin(d);
+   return{x:px,y:py,d:d,al:1-u,e:e,hx:px+co*L*.62,hy:py+si*L*.62,tx:px+co*L*2/3,ty:py+si*L*2/3};
+  }
+  function drawTrail(c,tt,st){
+   if(tt<tTr0)return;
+   var fa=1;
+   if(tt>tHit){var ag=window.GYCLK?GYCLK(st,tt):Math.max(0,(tt-tHit)/s2);if(ag>=90)return;fa=1-ag/90}
+   var te=Math.min(tt,tHit),ts=Math.max(tTr0,te-trTail);if(!(te>ts))return;
+   var pts=[];for(var k=0;k<=12;k++){var q=pose(ts+(te-ts)*k/12);pts.push([q.hx,q.hy])}
+   c.save();try{
+    var g=c.createLinearGradient(pts[0][0],pts[0][1],pts[12][0],pts[12][1]);
+    g.addColorStop(0,'rgba(155,224,192,0)');g.addColorStop(1,'rgba(155,224,192,'+(0.9*fa).toFixed(3)+')');
+    c.lineCap='round';c.lineJoin='round';c.strokeStyle=g;c.lineWidth=trW;c.beginPath();
+    for(var m=0;m<pts.length;m++)if(m)c.lineTo(pts[m][0],pts[m][1]);else c.moveTo(pts[m][0],pts[m][1]);
+    c.stroke();
+   }finally{c.restore()}
+  }
+  function clampBox(x,y,hw,hh){
+   return{x:2*hw>=W-2*GUT?W/2:cl(x,GUT+hw,W-GUT-hw),y:2*hh>=fB-TOP-2*GUT?(TOP+fB)/2:cl(y,TOP+GUT+hh,fB-GUT-hh)};
+  }
+  var pc=pose(tHit),tipErr=Math.hypot(pc.tx-ft.x,pc.ty-ft.y),
+   proj=(ft.x-px)*Math.cos(pc.d)+(ft.y-py)*Math.sin(pc.d),
+   perp=Math.abs((ft.x-px)*Math.sin(pc.d)-(ft.y-py)*Math.cos(pc.d)),
+   hitErr=col===1?perp:Math.min(tipErr,Math.hypot(pc.hx-ft.x,pc.hy-ft.y));
+  return{D:D,W:W,TOP:TOP,fB:fB,L:L,Sm:Sm,px:px,py:py,col:col,colTiles:colTiles,ft:ft,ft1:ft1,
+   contactAng:contactAng,windAng:windAng,recoilAng:recoilAng,riseAng:riseAng,tHit:tHit,tUp:KY[0][0],tWind:KY[3][0],tTr0:tTr0,HLD:HLD,FAD:FAD,
+   pose:pose,postPose:postPose,drawTrail:drawTrail,clampBox:clampBox,hitErr:+hitErr.toFixed(2),tipErr:+tipErr.toFixed(1),proj:+proj.toFixed(1)};
+ }
+ SKCCD3.gySolve=gySolve;
+ function gy(C,E,o){o=o||{};var s2=E.sp(),A=C.A,U=C.U.slice().sort(function(a,b){return a.h-b.h}),m=C.m,n=U.length,W=Wd(),TOP=E.TOPY||46,fB=C.fB||(BT.H||844),DM=function(ms){return E.DM(C,ms)},
+   tEnd=DM(1150),q0=U[0];
   E.tell(C,o.col||'#7FD8A8',null);
-  /* GY-CHOP-SSR (Decision 778, Huy OK of the GY-CHOP mockup 2026-12-02): ONE overhead chop for A and D in SCREEN angles (tip direction: -90 = tip up, +55 = tip down-right), the glaive turning about its GRIP 1/3 up the shaft, never mirrored (supersedes GY-SSR-FLIP).
-     Rise upright beside the caster (216-340) -> wind BACK 45 deg, tip up-left (340-440) -> ~190 deg arc over the top (440-hit) -> lies across U[0] angled 55 deg down, ~64 ms hold -> lifts and fades by 700. D is the same motion: the blade rises above the enemy caster and comes DOWN onto our squad. Hit clock is q0.h (540/590/640), unchanged. */
-  var GT=.66*L,GB=.33*L,PAD=.25*Sm,tHit=q0.h,tHold=tHit+64*s2,tEnd2=tHit+160*s2,tR1=DM(340),tR0=tUp,tW1=Math.min(DM(440),tHit-40*s2),isg=A.x<W/2?1:-1,mxA=n>1&&U[n-1].g.x<U[0].g.x;
-  /* GY-CHOP-SSR r2 (art813 fix list): the contact pose is SOLVED from the target. At contact the tip points straight down (90 deg), so the head centre (HR down the shaft from the grip) sits on the hit squad centre: grip = squad centre - HR. hitErr is measured after the field clamp and logged (SKCCD3.hit). The whole motion stays in the target's lane: rise/wind-back grip RR = PT .4 L toward the caster (above the river on A, above the enemy caster on D); the head's sideways swing is held to ~70 px by shifting the grip against cos(angle). */
-  var HR=.53*L,dirY=A.y>q0.g.y?1:-1,PT={x:q0.g.x,y:q0.g.y-HR},RR={x:PT.x,y:PT.y+dirY*.4*L};
-  var KY=[[tR0,RR.x,RR.y+.15*L,-90,0,2],[tR1,RR.x,RR.y,-90,1,0],[tW1,RR.x,RR.y,-135,1,2],[tHit,PT.x,PT.y,90,1,1],[tHold,PT.x,PT.y,90,1,0],[tEnd2,PT.x,PT.y-.25*L,70,0,2]];
-  /* the pose at time t, clamped so the WHOLE blade (tip, butt, head width) stays inside the field with an 8 px gutter at every angle: a smooth shift of the grip, never a crop (520) */
-  function pose(t){var i=1;while(i<KY.length-1&&t>KY[i][0])i++;var a=KY[i-1],b=KY[i],u=cl((t-a[0])/Math.max(1,b[0]-a[0]),0,1),e=b[5]===1?u*u:b[5]===2?1-(1-u)*(1-u):u,d=lerp(a[3],b[3],e)*DEG,co=Math.cos(d),si=Math.sin(d),fs=1-.22*Math.abs(co),x=lerp(a[1],b[1],e)-.3*HR*fs*co,y=lerp(a[2],b[2],e),gt=GT*fs,gb=GB*fs,
-   x0=Math.min(x+co*gt,x-co*gb)-PAD,x1=Math.max(x+co*gt,x-co*gb)+PAD,y0=Math.min(y+si*gt,y-si*gb)-PAD,y1=Math.max(y+si*gt,y-si*gb)+PAD;
-   x+=x0<GUT?GUT-x0:x1>W-GUT?W-GUT-x1:0;y+=y0<TOP+GUT?TOP+GUT-y0:y1>fB-GUT?fB-GUT-y1:0;return{x:x,y:y,d:d,fs:fs,al:cl(lerp(a[4],b[4],e),0,1)}}
-  var base=pose(tR1);function ang(t){return pose(t).d+Math.PI/2}
-  var K=KY.map(function(k){return[k[0],k[3]]}),tSw0=tW1,tSw1=tHit,tFd1=tEnd2;
+  var G=gySolve(C,{ur:0,DM:DM,sp:s2,W:W,TOP:TOP,fB:fB,U:U}),L=G.L,Sm=G.Sm,D=G.D,tHit=G.tHit,tUp=G.tUp,tWind=G.tWind,tPostEnd=tHit+(G.HLD+G.FAD+350)*s2,
+   mxA=n>1&&U[n-1].g.x<U[0].g.x;
+  /* gutter-safe draw for SSR bursts/sweep/slabs/scars: moves centre inward so every drawn pixel clears the 8 px gutter (Bold bar) */
+  function dr8(c,nm,x,y,sz,al,op){op=op||{};var og=OG[nm],R=og?og.r:RC[nm];if(!R)return false;
+   var s=op.byH?sz/R[3]:op.lg?sz/Math.max(R[2],R[3]):sz/R[2],w=R[2]*s,h=R[3]*s,
+    ang=op.a||0,co=Math.abs(Math.cos(ang)),si=Math.abs(Math.sin(ang)),hw=.5*(w*co+h*si),hh=.5*(w*si+h*co);
+   var pt=G.clampBox(x,y,hw,hh);return dr(c,nm,pt.x,pt.y,sz,al,op)}
   E.add(C,E.dim(C,{c:o.dim?o.dim[0]:'#10261C',a:o.dim?o.dim[1]:.3,hole:function(){var q=U[0];for(var i=0;i<n;i++)if(U[i].h<=BT.t)q=U[i];return{x:q.g.x,y:q.g.y,r:1.3*Sm}}}));
-  /* the glaive: rises at the lane foot (216-300), a jade glint runs the blade, winds out, cleaves; fades 840-1000 */
-  if(typeof o.drag==='function'){try{o.drag(C,E,{base:base,ang:ang,L:L,U:U,K:K})}catch(e){bad('drag',e)}}
-  /* the trail: a jade crescent per frame (24 design ms) over the forward arc, at the tip of the blade, the last ones finishing on the squad */
-  var TJ=[];for(var tj=tSw0;tj<tSw1;tj+=24*s2)if(pose(tj).d>=30*DEG)TJ.push(tj);TJ.push(tSw1);
-  TJ.forEach(function(tj){var life=(tj===tSw1?240:72)*s2;E.add(C,pcs(E,'o',tj,tj+life,function(c,t){var u=(t-tj)/life,p=pose(tj);dr(c,'ar',p.x+Math.cos(p.d)*HR*p.fs,p.y+Math.sin(p.d)*HR*p.fs+15*u,1.6*Sm,(1-u)*.8,{lg:1,a:p.d+Math.PI/2-14*DEG})}),1)});
-  /* GY-CHOP-SSR r2: the measured landing (head centre vs squad centre after the clamp), tip angle off straight down, head sideways swing */
-  try{var pc=pose(tHit),hx=pc.x+Math.cos(pc.d)*HR*pc.fs,hy=pc.y+Math.sin(pc.d)*HR*pc.fs,mx=0;for(var tt=tR1;tt<=tHit;tt+=8)(function(p){mx=Math.max(mx,Math.abs(p.x+Math.cos(p.d)*HR*p.fs-q0.g.x))})(pose(tt));
-   (SKCCD3.hit=SKCCD3.hit||{})[m>0?'A':'D']={hitErr:+Math.hypot(hx-q0.g.x,hy-q0.g.y).toFixed(2),tipOff:+Math.abs(pc.d/DEG-90).toFixed(1),maxDx:Math.round(mx),L:Math.round(L),gx:Math.round(q0.g.x),W:Math.round(W)};if(!C.glaive)C.glaive={};C.glaive.hitErr=SKCCD3.hit[m>0?'A':'D'].hitErr}catch(e){bad('hit',e)}
- /* each squad's split */
+  /* telemetry: pivot (always 195), lane, contact/wind angles, hitErr */
+  try{(SKCCD3.hit=SKCCD3.hit||{})[m>0?'A':'D']={pivot:[Math.round(G.px),Math.round(G.py)],lane:G.col,arcDeg:80,contactAng:+G.contactAng.toFixed(1),windAng:+G.windAng.toFixed(1),hitErr:G.hitErr,tipErr:G.tipErr,L:Math.round(L),gx:Math.round(G.ft.x),W:Math.round(W)};
+   if(!C.glaive)C.glaive={};C.glaive.hitErr=G.hitErr;C.glaive.pivot=[Math.round(G.px),Math.round(G.py)]}catch(e){bad('hit',e)}
+  /* each squad's split (bursts moved inward to clear the 8 px gutter, never shrunk; sweep guanyu.arc moved inward / clamped) */
   U.forEach(function(q,i){var Sq=q.g.S,th=q.h,big=i===0,last=i===n-1,sz=(big?1.5:1.3)*Sq;
-   E.add(C,pcs(E,'o',th,th+300*s2,function(c,t){var d=(t-th)/s2,al=.8*(d<72?1:1-cl((d-72)/160,0,1));dr(c,'bu',q.g.x,q.g.y,sz,al,{lg:1,a:rnd(i+2)*.3-.15,cmp:'source-over'})}),1);
-   if(last&&n>1)E.add(C,pcs(E,'o',th+100*s2,th+340*s2,function(c,t){var d=(t-th-100*s2)/s2,al=.6*(d<48?1:1-cl((d-48)/130,0,1));dr(c,'bu',q.g.x,q.g.y,sz*1.12,al,{lg:1,a:.2,cmp:'source-over'})}),1);
+   E.add(C,pcs(E,'o',th,th+300*s2,function(c,t){var d=(t-th)/s2,al=.8*(d<72?1:1-cl((d-72)/160,0,1));dr8(c,'bu',q.g.x,q.g.y,sz,al,{lg:1,a:rnd(i+2)*.3-.15,cmp:'source-over'})}),1);
+   if(last&&n>1)E.add(C,pcs(E,'o',th+100*s2,th+340*s2,function(c,t){var d=(t-th-100*s2)/s2,al=.6*(d<48?1:1-cl((d-48)/130,0,1));dr8(c,'bu',q.g.x,q.g.y,sz*1.12,al,{lg:1,a:.2,cmp:'source-over'})}),1);
    if(i>0){var p=U[i-1],t0=p.h;E.add(C,pcs(E,'o',t0,th+60*s2,function(c,t){var u=cl((t-t0)/Math.max(1,th-t0),0,1),x=lerp(p.g.x,q.g.x,u),y=lerp(p.g.y,q.g.y,u),a=Math.atan2(q.g.x-p.g.x,-(q.g.y-p.g.y));
-     dr(c,'ws',x,y,1.2*Sm,.9*(1-cl((t-th)/(60*s2),0,1)),{lg:1,a:a});dr(c,'ar',lerp(p.g.x,q.g.x,eo(u)),lerp(p.g.y,q.g.y,eo(u)),1.1*Sm,.6*(1-u*.5),{lg:1,a:a,mx:mxA})}),1)}
-   for(var j=0;j<3;j++)(function(j){var sx=(rnd(i*3+j)-.5)*1.3*Sq,pk=(.55+.4*rnd(i*3+j+9))*Sq,T=240*s2;E.add(C,pcs(E,'o',th,th+T,function(c,t){var u=(t-th)/T,x=q.g.x+sx*u,y=q.g.fy-.1*Sq-pk*4*u*(1-u),al=1-cl((u-.75)/.25,0,1);dr(c,['s1','s2','s3'][j],x,y,.3*Sq,al,{a:u*(rnd(j+i)<.5?-4:4)})}),1)})(j);
-   E.add(C,pcs(E,'o',th,th+200*s2,function(c,t){var u=(t-th)/(200*s2);for(var k=0;k<3;k++)dust(c,E,q.g.x+(k-1)*.4*Sq,q.g.fy-.1*Sq-u*.3*Sq,.55*Sq*(.8+.4*u),.8*(1-u),'#5A7A68',i*3+k)}),1);
-   E.add(C,pcs(E,'g',th+60*s2,tEnd,function(c,t){var al=.9*E.fin(t,th+60*s2,30)*(1-cl((t-(tEnd-120*s2))/(120*s2),0,1));dr(c,'ck',q.g.x,q.g.fy+.15*Sq,.8*Sq,al,{byH:1,piv:[.5,1]});dr(c,'sc',q.g.x,q.g.fy+.12*Sq,.9*Sq,al*.9,{byH:1,piv:[.5,1]})}))});
-  E.add(C,pcs(E,'o',tUp,tFd1,function(c,t){var p=pose(t),al=E.fin(t,tUp,60)*p.al,a=p.d+Math.PI/2;
-   dr(c,o.cell||'gl',p.x,p.y,L*p.fs,al,{byH:1,piv:o.piv||[OG.gl.pv[0]/OG.gl.r[2],OG.gl.pv[1]/OG.gl.r[3]-1/3],a:a});
-   if(t<tWind){var g=((t-tUp)/s2/220)%1;c.save();try{c.globalAlpha=.85*Math.sin(Math.PI*g)*al;c.fillStyle='#E8FFF0';c.strokeStyle='#2A7050';c.lineWidth=1;c.beginPath();c.arc(p.x+Math.sin(a)*(g-.3)*L*.9,p.y-Math.cos(a)*(g-.3)*L*.9,.05*Sm,0,7);c.fill();c.stroke()}finally{c.restore()}}}),1);
+     dr8(c,'ws',x,y,1.0*Sm,.9*(1-cl((t-th)/(60*s2),0,1)),{lg:1,a:a});dr8(c,'ar',lerp(p.g.x,q.g.x,eo(u)),lerp(p.g.y,q.g.y,eo(u)),1.1*Sm,.6*(1-u*.5),{lg:1,a:a,mx:mxA})}),1)}
+   for(var j=0;j<3;j++)(function(j){var sx=(rnd(i*3+j)-.5)*1.3*Sq,pk=(.55+.4*rnd(i*3+j+9))*Sq,T=240*s2;E.add(C,pcs(E,'o',th,th+T,function(c,t){var u=(t-th)/T,x=q.g.x+sx*u,y=q.g.fy-.1*Sq-pk*4*u*(1-u),al=1-cl((u-.75)/.25,0,1);dr8(c,['s1','s2','s3'][j],x,y,.3*Sq,al,{a:u*(rnd(j+i)<.5?-4:4)})}),1)})(j);
+   E.add(C,pcs(E,'o',th,th+200*s2,function(c,t){var u=(t-th)/(200*s2);for(var k=0;k<3;k++){var dx=q.g.x+(k-1)*.4*Sq,dy=q.g.fy-.1*Sq-u*.3*Sq,dsz=.55*Sq*(.8+.4*u),pt=G.clampBox(dx,dy,dsz*.5,dsz*.5);dust(c,E,pt.x,pt.y,dsz,.8*(1-u),'#5A7A68',i*3+k)}}),1);
+   E.add(C,pcs(E,'g',th+60*s2,tEnd,function(c,t){var al=.9*E.fin(t,th+60*s2,30)*(1-cl((t-(tEnd-120*s2))/(120*s2),0,1));dr8(c,'sc',q.g.x,q.g.fy+.12*Sq,.9*Sq,al*.9,{byH:1,piv:[.5,1]})}))});
+  /* SSR crack: covers the WHOLE affected column incl. empty slots (front tile to back tile from G.colTiles), drawn on layer 'o' via GYFIS */
+  try{var P=[];
+   if(G.colTiles&&G.colTiles.length>=2){
+    P=G.colTiles.map(function(t){
+     var occ=null;for(var z=0;z<U.length;z++)if(t.ids&&t.ids.indexOf(String(U[z].id))>=0){occ=U[z];break}
+     return occ?{x:occ.g.x,y:occ.g.fy,S:occ.g.S,e:0}:{x:t.cx,y:t.cy+.1*Sm,S:Sm,e:1};
+    });
+   }else P=U.map(function(q){return{x:q.g.x,y:q.g.fy,S:q.g.S,e:0}});
+   var PX=window.GYEXT(P,Sm),st={u0:null},HD=96,HO=HD+640,FD=200,tA=tHit;
+   (SKCCD3.crack=SKCCD3.crack||{})[m>0?'A':'D']={lane:G.col,pts:P.length,empty:P.filter(function(p){return p.e}).length,w:Math.round(.115*Sm),hold:HO-HD,fade:FD,first:[Math.round(P[0].x),Math.round(P[0].y)],last:[Math.round(P[P.length-1].x),Math.round(P[P.length-1].y)]};
+   E.add(C,pcs(E,'o',tA,tEnd+400*s2,function(c,t){var e=window.GYCLK(st,t),al=e<HO?1:1-cl((e-HO)/FD,0,1);window.GYFIS(c,PX,e/HD,al,Sm,{dust:function(i){return(e-i*HD/PX.length)/520}})}));
+   E.add(C,pcs(E,'o',tA,tEnd+400*s2,function(c,t){var e=window.GYCLK(st,t);if(e>64)return;window.GYFIS(c,PX,e/40,1-e/64,Sm,{seam:1})}),1)}catch(e){bad('crack',e)}
+  /* jade ribbon trail (460-540, w 7, tail 60, fades 90 ms after contact) */
+  var trSt={u0:null};
+  E.add(C,pcs(E,'o',G.tTr0,tHit+400*s2,function(c,t){G.drawTrail(c,t,trSt)}),1);
+  /* centred glaive: pre-contact 216->tHit, post-contact hold 64 ms + recoil 6 deg + fade 96 ms on GYCLK; drawn OVER burst (z=1, added last); D uses flipY */
+  var postSt={u0:null},ogPiv=[OG.gl.pv[0]/OG.gl.r[2],OG.gl.pv[1]/OG.gl.r[3]-1/3];
+  E.add(C,pcs(E,'o',tUp,tPostEnd,function(c,t){
+   var p=t<tHit?G.pose(t):G.postPose(t,postSt);if(!(p.al>.005))return;
+   var a=(D?-p.d:p.d)+Math.PI/2;
+   var r9k=o.cell&&o.cell.indexOf('r9:')===0?o.cell.slice(3):null;
+   var useR9=!!(r9k&&window.SKC89&&SKC89.ok===1&&SKC89.c[r9k]);
+   var cell=useR9?o.cell:(r9k?'gl':(o.cell||'gl'));
+   var piv=useR9?(o.piv||[.473,.66]):(r9k?ogPiv:(o.piv||ogPiv));
+   dr(c,cell,p.x,p.y,L,p.al,{byH:1,piv:piv,fy:D,a:a,raw:useR9?1:0});
+  }),1);
   once(C,E,q0.h,function(){bump(5,90)});
-  done(C,{gy:1,n:n,L:Math.round(L),side:m>0?'A':'D',pose:[340,440,540,604].map(function(ms){var p=pose(DM(ms));return[ms,Math.round(p.d/DEG),Math.round(p.x),Math.round(p.y)]})})}
+  done(C,{gy:1,n:n,L:Math.round(L),side:D?'D':'A',lane:G.col,pivot:[Math.round(G.px),Math.round(G.py)],pose:[340,395,440,540].map(function(ms){var p=G.pose(DM(ms));return[ms,Math.round(p.d/DEG),Math.round(p.x),Math.round(p.y)]})})}
  SKCCD3.gy=gy;
  /* ---------- register ---------- */
  function wrap(f,w){return function(C,E){try{ld();f(C,E)}catch(e){bad(w,e)}}}
  SSRSET.add('lusu',{fam:0,crest:0,path:['ca'],build:wrap(ls,'ls')});
  SSRSET.add('sunce',{fam:0,crest:0,path:['ca'],build:wrap(sc,'sc')});
  SSRSET.add('xunyu',{fam:0,crest:0,path:['ca'],build:wrap(xy,'xy')});
- SSRSET.add('guanyu',{fam:0,crest:0,path:['ca'],build:wrap(function(C,E){gy(C,E,{gl:2.0})},'gy')});
+ SSRSET.add('guanyu',{fam:0,crest:0,path:['ca'],build:wrap(function(C,E){gy(C,E,{gl:2.0,cell:'r9:guanyu.glaive_ur',piv:[.473,.66]})},'gy')});
 }catch(e){try{SKCCD3.err++;console.error('skccd3_321',e)}catch(x){}}})();
 /* skccd321.js (V321, SKC-CD-B1, coder-junior763; FILES right after ssr739b_305.js). Decision 781 item 5, batch 1 (docs/design/skills/SKC-CD-batch1.json, motion beats Huy OK'd 322b32a4b):
    three SSR skills rebuilt to their beats: Hoang Nguyet Anh (Moc Nguu Luu Ma: one straight ox run, the ram is the first hit, the sheaf fires from the impact), Luu Bi (Nhan Duc Chi Luc:
@@ -59792,7 +59935,7 @@ var SKCCD3={on:1,err:0,n:0,last:'',lc:null,ok:0,ogok:0};
    (fam:0, crest:0, path ['ca'], build(C,E)) after ssr739a / ssr739b; E = SSRB1.env. Nothing in ssrb1 / ssrb2 / urb / ssr739* is edited.
    Paint: art/fx/skill_paint_r1090.webp (techart SKC-CD-PAINT r1090+r1091), the rects below are embedded (docs/art/pipeline/SKC-CD-PAINT-r1090.json), own small loader; no JSON fetch.
    Display only, as the hosts: no save field, no rule, no number, no action name, no Math.random; res.log untouched. No caster glow (Decision 780). Off with ?skccd=0. Never throws; errors count (SKCCD.err). */
-var SKCCD={on:1,err:0,n:0,last:'',lc:null,ok:0,zlOn:0,lubuOn:0}; /* Decision 786 A: Truong Lieu SSR + Lu Bo SSR keep their V320 look in V321 (not registered); set zlOn/lubuOn=1 (or ?skccdzl=1 / ?skccdlubu=1) to switch the r7 code back on for the page-4 redesign */
+var SKCCD={on:1,err:0,n:0,last:'',lc:null,ok:0,zlOn:1,lubuOn:1}; /* V322 G4-ZL + G4-LUBU (Decisions 791, 794 Q1A+Q2A): Truong Lieu SSR ring + Lu Bo SSR run-out fade at wall ON */
 (function(){try{
  if(typeof SSRSET==='undefined'||!SSRSET.add||typeof SSRB1==='undefined'||!SSRB1.env||typeof BT==='undefined')return;
  try{if(/[?&]skccd=0/.test(location.search))SKCCD.on=0}catch(e){}if(!SKCCD.on)return;
@@ -59919,41 +60062,45 @@ var SKCCD={on:1,err:0,n:0,last:'',lc:null,ok:0,zlOn:0,lubuOn:0}; /* Decision 786
    var tl0=q.h+40*s2;E.add(C,nl(E.piece('o',tl0,tEnd,function(c,t){var u=cl((t-tl0)/Math.max(1,tEnd-tl0),0,1),a=.9*(1-cl((u-.6)/.4,0,1));E.art(c,E.fk(['s1:ssr_liubei_lantern_f1','s1:ssr_liubei_lantern_f2'],t,tl0,8,i),q.g.x+Math.sin(u*5+i)*.08*Sq,q.g.fy-.1*Sq-u*.9*Sq,.4*Sq,a)})),1)});
   done(C,{lb:1,tF:Math.round(tF),n:U.length})}
  /* ================================================================================================================================================ */
- /* Truong Lieu: Uy Chan Tieu Dao. His ji is thrown point first up the lane, its crescent blade cuts each squad as it passes, it plants in the last squad's ground with a dust shock ring. */
- function zl(C,E){var s2=E.sp(),U=byH(C),m=C.m,A=C.A,S=A.S,DM=function(ms){return E.DM(C,ms)},Lq=U[U.length-1],Sm=meanS(U),tL=Lq.h,t216=DM(216),t440=Math.min(DM(440),U[0].h-60*s2),tEnd=DM(1150),tFd=DM(1000),W=BT.W||390,
-   side=A.x<W/2?1:-1,Ph={x:A.x+side*.55*S,y:A.y-.45*S*m},Pf={x:A.x,y:A.y-.9*S*m},dx=Lq.g.x-Pf.x,dy=Lq.g.y-Pf.y,dd=Math.hypot(dx,dy)||1,ux=dx/dd,uy=dy/dd,th=Math.atan2(dy,dx),JL=2.3*S;
+ /* Truong Lieu: Uy Chan Tieu Dao (V322 G4-ZL, PLAN-1202 A3, Decision 794 Q1A). His ji is thrown point first up the lane, its crescent blade cuts each squad as it passes, it plants locked (no lean/quiver) with a 2 px translucent blue wall-clamped ring. */
+ function zl(C,E){var s2=E.sp(),U=byH(C),m=C.m,A=C.A,S=A.S,DM=function(ms){return E.DM(C,ms)},Lq=U[U.length-1],tL=Lq.h,t216=DM(216),t440=Math.min(DM(440),U[0].h-60*s2),tEnd=DM(1150),tFd=DM(1030),W=BT.W||390,
+   x0=8,x1=W-8,y0=(C.fT||0)+8,y1=(C.fB||BT.H)-8,side=A.x<W/2?1:-1,Ph={x:A.x+side*.55*S,y:A.y-.45*S*m},Pf={x:A.x,y:A.y-.9*S*m},JL=2.3*S,
+   up0=Lq.g.y<Pf.y,py0=up0?Lq.g.fy:Lq.g.y-.3*Lq.g.S,dx0=Lq.g.x-Pf.x,dy0=py0-Pf.y,dd0=Math.hypot(dx0,dy0)||1,ux0=dx0/dd0,uy0=dy0/dd0,
+   jh=JL*RC.ji1[3]/RC.ji1[2]*1.55,ex=Math.abs(ux0)*JL*.5+Math.abs(uy0)*jh*.5+1,ey=Math.abs(uy0)*JL*.5+Math.abs(ux0)*jh*.5+1,
+   Pp={x:cl(Lq.g.x,x0+ex,x1-ex),y:cl(py0,y0+ey,y1-ey)},dx=Pp.x-Pf.x,dy=Pp.y-Pf.y,dd=Math.hypot(dx,dy)||1,ux=dx/dd,uy=dy/dd,th=Math.atan2(dy,dx),a0=th+Math.PI;
   E.tell(C,'#8090B0',null);E.add(C,E.dim(C,{c:'#2A3040',a:.26}));
-  var dI=U.map(function(q){return Math.min(dd,Math.max(.1,(q.g.x-Pf.x)*ux+(q.g.y-Pf.y)*uy))}),K=[[t440,0]];U.forEach(function(q,i){K.push([Math.max(q.h,K[K.length-1][0]+1),Math.max(dI[i],K[K.length-1][1]+1)])});var TP=keyed(K),dMax=K[K.length-1][1];
+  var dI=U.map(function(q,i){if(i===U.length-1)return dd;return Math.min(Math.max(.1,dd-(U.length-1-i)*2),Math.max(.1,(q.g.x-Pf.x)*ux+(q.g.y-Pf.y)*uy))}),K=[[t440,0]];
+  U.forEach(function(q,i){K.push([Math.max(q.h,K[K.length-1][0]+1),i===U.length-1?dd:Math.max(dI[i],K[K.length-1][1]+1)])});var TP=keyed(K);
   function jp(t){if(t<t440){var u=eo((t-t216)/Math.max(1,t440-t216));return{x:lerp(Ph.x,Pf.x,u)-ux*.25*S*u,y:lerp(Ph.y,Pf.y,u)-uy*.25*S*u}}var d=TP(t);return{x:Pf.x+ux*d,y:Pf.y+uy*d}}
   function jn(w){return JL*RC[w][2]/RC.ji1[2]}
-  /* the ji: rises beside him and draws back 20 degrees (f1, a glint f2), is hurled with its angle locked to the lane (f3 speed frame <-> f1 at 12 fps) */
-  late(C,E,t216,tEnd,function(c,t){if(t>tL){plant(c,t);return}var p=jp(t),n,a=th+Math.PI,al=cl((t-t216)/(60*s2),0,1);if(t<t440){var u=cl((t-t216)/Math.max(1,t440-t216),0,1);a+=28*DEG*side*(1-eo(u))*(u<.85?1:0);n=(t-t216)/s2>110&&u<.75?'ji2':'ji1'}
+  /* A3.3: the ji rises beside him, is hurled point first up the lane, and locks at the plant frame (no lean jump, no quiver) until fade 1030-1150 */
+  function plant(c,t){var al=1-cl((t-tFd)/Math.max(1,tEnd-tFd),0,1);ac(c,'ji1',Pp.x,Pp.y,JL,al,{a:a0,sy:1.55})}
+  late(C,E,t216,tEnd,function(c,t){if(t>=tL){plant(c,t);return}var p=jp(t),n,a=a0,al=cl((t-t216)/(60*s2),0,1);if(t<t440){var u=cl((t-t216)/Math.max(1,t440-t216),0,1);a+=28*DEG*side*(1-eo(u))*(u<.85?1:0);n=(t-t216)/s2>110&&u<.75?'ji2':'ji1'}
     else n=Math.floor((t-t440)/s2/(1000/12))%2?'ji1':'ji3';ac(c,n,p.x,p.y,jn(n),al,{a:a,sy:1.55})});
   /* the straight trench torn open behind it, left on the ground until 1150 */
-  E.add(C,E.piece('g',t440,tEnd,function(c,t){var p=jp(Math.min(t,tL)),fo=1-cl((t-tFd)/Math.max(1,tEnd-tFd),0,1),n=Math.floor(Math.hypot(p.x-Pf.x,p.y-Pf.y)/(.5*S));c.save();try{c.globalAlpha=.85*fo;c.strokeStyle='#241810';c.lineWidth=.14*S;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(Pf.x,Pf.y);var ns=Math.max(2,Math.floor(Math.hypot(p.x-Pf.x,p.y-Pf.y)/(.18*S)));for(var k=1;k<=ns;k++){var f0=k/ns;c.lineTo(lerp(Pf.x,p.x,f0)-uy*(rnd(k+40)-.5)*.14*S,lerp(Pf.y,p.y,f0)+ux*(rnd(k+60)-.5)*.14*S)}c.stroke()}finally{c.restore()}
-    for(var i=0;i<n;i++){var f=(i+.5)/Math.max(1,n),sd=i%2?1:-1,x=lerp(Pf.x,p.x,f)-uy*sd*.22*S,y=lerp(Pf.y,p.y,f)+ux*sd*.22*S;E.art(c,'tv:rim',x,y,.3*S,fo,{a:rnd(i+3)*6})}}));
+  E.add(C,E.piece('g',t440,tEnd,function(c,t){var p=jp(Math.min(t,tL)),fo=1-cl((t-tFd)/Math.max(1,tEnd-tFd),0,1),n=Math.floor(Math.hypot(p.x-Pf.x,p.y-Pf.y)/(.5*S));c.save();try{court(C,c,0);c.globalAlpha=.85*fo;c.strokeStyle='#241810';c.lineWidth=.14*S;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(Pf.x,Pf.y);var ns=Math.max(2,Math.floor(Math.hypot(p.x-Pf.x,p.y-Pf.y)/(.18*S)));for(var k=1;k<=ns;k++){var f0=k/ns;c.lineTo(lerp(Pf.x,p.x,f0)-uy*(rnd(k+40)-.5)*.14*S,lerp(Pf.y,p.y,f0)+ux*(rnd(k+60)-.5)*.14*S)}c.stroke();
+    for(var i=0;i<n;i++){var f=(i+.5)/Math.max(1,n),sd=i%2?1:-1,x=lerp(Pf.x,p.x,f)-uy*sd*.22*S,y=lerp(Pf.y,p.y,f)+ux*sd*.22*S;E.art(c,'tv:rim',x,y,.3*S,fo,{a:rnd(i+3)*6})}}finally{c.restore()}}));
   /* the crescent cut through each squad, alpha 1 for 3 frames, 1.3 S (the middle / big one 1.5 S) */
-  U.forEach(function(q,i){var Sq=q.g.S,big=U.length>1?(i===1):(i===0),sz=(big?1.5:1.3)*Sq;E.add(C,E.piece('o',q.h,q.h+260*s2,function(c,t){var d=(t-q.h)/s2,n=d<48?'sl1':d<120?'sl2':'sl3',al=d<120?1:1-cl((d-120)/90,0,1);ac(c,n,q.g.x,q.g.y,sz,al,{a:th-135*DEG})}),1);
+  U.forEach(function(q,i){var Sq=q.g.S,big=U.length>1?(i===1):(i===0),sz=(big?1.5:1.3)*Sq;E.add(C,E.piece('o',q.h,q.h+260*s2,function(c,t){var d=(t-q.h)/s2,n=d<48?'sl1':d<120?'sl2':'sl3',al=d<120?1:1-cl((d-120)/90,0,1);c.save();try{court(C,c,0);ac(c,n,cx8(q.g.x,sz),q.g.y,sz,al,{a:th-135*DEG})}finally{c.restore()}}),1);
    E.add(C,E.toss(C,{t0:q.h,x:q.g.x,y:q.g.fy,S:Sq,sz:.3*Sq,p:['tv:rim','tv:dust_c'],n:5,life:240,seed:i+31,radial:1}))});
-  /* it plants (r6, art793): the SAME flying sprite (no swap, no flip), blade first into the ground, the butt eases <= 35 degrees back toward the caster over 2 frames about the blade tip, quivers, fades 1000-1150; no stone-plate cell */
-  var pj=jp(tL),tip={x:pj.x+ux*JL/2,y:pj.y+uy*JL/2},a0=th+Math.PI,sg=1;
-  (function(){var best=1e18;[1,-1].forEach(function(z){var b=a0+z*35*DEG,bt={x:tip.x+Math.cos(b)*JL,y:tip.y+Math.sin(b)*JL},d2=Math.abs(bt.x-W/2)*1000+Math.hypot(bt.x-A.x,bt.y-A.y)*.001;if(d2<best){best=d2;sg=z}})})();
-  function plant(c,t){var d=(t-tL)/s2,u=eo(d/32),q=d<72?2*DEG*Math.sin(d/18*Math.PI):0,al=1-cl((t-tFd)/Math.max(1,tEnd-tFd),0,1);ac(c,'ji1',tip.x,tip.y,JL,al,{piv:[0,.5],a:a0+sg*35*DEG*u+q,sy:1.55})}
-  E.add(C,nl(E.piece('o',tL,tL+320*s2,function(c,t){var d=(t-tL)/s2,al=d<48?1:1-cl((d-48)/200,0,1),Sx=Sq0();c.save();try{court(C,c,0);E.art(c,'tv:dust_a',Lq.g.x,Lq.g.fy,1.6*Sx,al*.9,{tint:'#B89868'})}finally{c.restore()}})),1);
-  /* r7: the mockup ring: steel blue #9BC8F0, 0.3 -> 1.6 S in 80 ms, alpha 1 for 2 frames then fades; near a wall the radius shrinks (never clipped) */
-  E.add(C,nl(E.piece('o',tL,tL+200*s2,function(c,t){var d=(t-tL)/s2,Sx=Sq0(),al=d<64?1:1-cl((d-64)/110,0,1),r=lerp(.15,.8,E.eo(cl(d/80,0,1)))*Sx,x=Lq.g.x,W2=BT.W||390,lw=.3*Sx;r=Math.max(2,Math.min(r,x-8-lw/2-1.5,W2-8-x-lw/2-1.5));if(!(al>.01))return;ell(c,x,Lq.g.fy,r,r*.5,lw,'#9BC8F0','#2A4468',al)})),1);
+  /* A3.2 (Decision 794 Q1A): thin 2 px blue line ring (#9BC8F0, alpha 0.55), ground ellipse 8 px below plant, R 0.3 -> 1.8 S linear over 64 ms (640-704), holds at 1.8 S while fading to 0 by 96 ms (736), four quarter-ellipses clamped per wall */
+  E.add(C,nl(E.piece('o',tL,tL+96*s2,function(c,t){var d=(t-tL)/s2;if(d<0||d>=96)return;var rr=lerp(.3,1.8,cl(d/64,0,1))*S,al=.55*(d>64?cl(1-(d-64)/32,0,1):1);if(!(al>.005))return;
+    var cx=Pp.x,cy=cl(Pp.y+8,y0+3,y1-3),lw=2,pad=lw*.5+.5,rR=Math.max(1,Math.min(rr,x1-pad-cx)),rL=Math.max(1,Math.min(rr,cx-(x0+pad))),rU=Math.max(1,Math.min(rr*.5,cy-(y0+pad))),rD=Math.max(1,Math.min(rr*.5,y1-pad-cy)),H=Math.PI*.5;
+    c.save();try{c.strokeStyle=hexA('#9BC8F0',al);c.lineWidth=lw;c.beginPath();c.ellipse(cx,cy,rR,rD,0,0,H);c.ellipse(cx,cy,rL,rD,0,H,Math.PI);c.ellipse(cx,cy,rL,rU,0,Math.PI,Math.PI*1.5);c.ellipse(cx,cy,rR,rU,0,Math.PI*1.5,Math.PI*2);c.closePath();c.stroke()}finally{c.restore()}})),1);
+  /* A3.1 impact dust burst: 1.6 S, alpha 1 for 3 frames (0-72 ms), clamped inside safe box */
+  E.add(C,nl(E.piece('o',tL,tL+220*s2,function(c,t){var d=(t-tL)/s2,al=d<72?1:1-cl((d-72)/140,0,1),Sx=Sq0(),dw=1.6*Sx;c.save();try{court(C,c,0);E.art(c,'tv:dust_a',cx8(Pp.x,dw),cl(Pp.y,y0+dw*.5,y1-dw*.5),dw,al,{tint:'#B89868'})}finally{c.restore()}})),1);
   /* the chip furrow: 8 tv:rim chips 0.25 S in a line 0.5 S wide along the lane at the plant, on the ground until 1150 (no slab) */
-  E.add(C,E.piece('g',tL,tEnd,function(c,t){var fo=1-cl((t-tFd)/Math.max(1,tEnd-tFd),0,1),Sx=Lq.g.S;c.save();try{court(C,c,0);for(var k=0;k<8;k++){var f=(k+.5)/8-.5,sd=k%2?1:-1;E.art(c,'tv:rim',Lq.g.x+ux*f*.5*Sx*2-uy*sd*.12*Sx,Lq.g.fy+uy*f*.5*Sx*2+ux*sd*.12*Sx,.25*Sx,fo*E.fin(t,tL,20),{a:rnd(k+70)*6})}}finally{c.restore()}}));
+  E.add(C,E.piece('g',tL,tEnd,function(c,t){var fo=1-cl((t-tFd)/Math.max(1,tEnd-tFd),0,1),Sx=Lq.g.S;c.save();try{court(C,c,0);for(var k=0;k<8;k++){var f=(k+.5)/8-.5,sd=k%2?1:-1;E.art(c,'tv:rim',Pp.x+ux*f*.5*Sx*2-uy*sd*.12*Sx,Pp.y+uy*f*.5*Sx*2+ux*sd*.12*Sx,.25*Sx,fo*E.fin(t,tL,20),{a:rnd(k+70)*6})}}finally{c.restore()}}));
   once(C,E,tL,function(){if(!BT.reduce){BT.shake=Math.max(BT.shake||0,6);BT.hold=Math.max(BT.hold||0,90)}});
   function Sq0(){return Lq.g.S}
-  E.add(C,E.toss(C,{t0:tL,x:Lq.g.x,y:Lq.g.fy,S:Lq.g.S,sz:.34*Lq.g.S,p:['tv:rim','tv:dust_c'],n:9,life:320,seed:3,radial:1}));
-  E.add(C,E.embers(C,{x:Lq.g.x,y:Lq.g.y,t0:tL+80*s2,t1:tEnd,n:3,S:Lq.g.S,seed:5,c:'#8898B8'}));
-  done(C,{zl:1,tL:Math.round(tL),th:Math.round(th/DEG),n:U.length})}
+  E.add(C,E.toss(C,{t0:tL,x:Pp.x,y:Pp.y,S:Lq.g.S,sz:.34*Lq.g.S,p:['tv:rim','tv:dust_c'],n:9,life:320,seed:3,radial:1}));
+  E.add(C,E.embers(C,{x:Pp.x,y:Pp.y,t0:tL+80*s2,t1:tEnd,n:3,S:Lq.g.S,seed:5,c:'#8898B8'}));
+  done(C,{zl:1,tL:Math.round(tL),th:Math.round(th/DEG),n:U.length,Pp:[Pp.x|0,Pp.y|0],ringLw:2})}
  /* ================================================================================================================================================ */
  /* Lu Bo: Thien Ha Vo Song. Red Hare seen from straight above (r1090 lubu_horse_f1-f5, head up the cell, rotated to the path): appears at the left edge beside him, paws, gallops up the edge, turns along the row, runs over each squad, rears on the last. E = SSRB2.env. */
- function lubu(C,E){var s2=E.sp(),U=byH(C),A=C.A,S=A.S,W=BT.W||390,q0=U[0],Lq=U[U.length-1],S0=q0.g.S,DM=function(ms){return E.DM(C,ms)},tEnd=DM(1150),t216=DM(216),t400=DM(400),yTop=(C.fT||0)+6;
+ function lubu(C,E){var s2=E.sp(),U=byH(C),A=C.A,S=A.S,W=BT.W||390,q0=U[0],Lq=U[U.length-1],S0=q0.g.S,DM=function(ms){return E.DM(C,ms)},tEnd=DM(1150),t216=DM(216),t400=DM(400),yTop=(C.fT||0)+6,yBot=(C.fB||BT.H)-4;
   E.tell(C,'#D02020',null);E.add(C,E.dim(C,{c:'#3A1A1A',a:.26}));
-  var dir=U.length>1?(Lq.g.x>=q0.g.x?1:-1):(q0.g.x<=W/2?1:-1),ex=dir>0?28*W/390:W-28*W/390,yA=A.y,yR=q0.g.y,Lh=1.8*S0,tc=Math.max(t400+20*s2,q0.h-60*s2),HWr=.2*Lh;
+  var dir=U.length>1?(Lq.g.x>=q0.g.x?1:-1):(q0.g.x<=W/2?1:-1),ex=dir>0?28*W/390:W-28*W/390,yA=A.y,yR=q0.g.y,Lh=1.8*S0,tc=Math.max(t400+20*s2,q0.h-60*s2),HWr=.21*Lh;
   /* the route: the edge at the caster's row, up (down) the edge to the first squad's row, then along the row over each squad at its hit time */
   var RO=null,P=[{x:ex,y:yA,t:t400},{x:ex,y:yR,t:tc}],pt0=P[1];P.push({x:q0.g.x,y:q0.g.y,t:Math.max(q0.h,tc+1)});for(var i=1;i<U.length;i++)P.push({x:U[i].g.x,y:U[i].g.y,t:Math.max(U[i].h,P[P.length-1].t+1)});
   /* a row with fewer than three squads: the gallop runs on along the row to the far side, inside the 8 px gutter, at the same pace as a hit row (2 px/ms); the rear is there */
@@ -59970,17 +60117,16 @@ var SKCCD={on:1,err:0,n:0,last:'',lc:null,ok:0,zlOn:0,lubuOn:0}; /* Decision 786
   E.add(C,nl(E.piece('o',t216,t400,function(c,t){ac(c,Math.floor((t-t216)/s2/125)%2?'lh2':'lh1',hx(ex,h0),yA,Lh,E.fin(t,t216,40),{byH:1,a:h0})})),1);
   E.add(C,E.piece('g',t216,t400,function(c,t){E.art(c,'tv:dust_a',ex,yA+.2*S,.9*S,.55*E.fin(t,t216,60),{tint:'#8A4A2A'})}));
   /* the gallop (f1-f4 at 12 fps, real stride, rotated to the path, drawn over the squads); the rear (f5) on the last squad, held 2 frames and gone by 900 inside the court */
-  /* r6 (art807 Huy note + art799): cells f4/f5 are retired (they read as a dying horse). Approach f1,f2,f3,f1; row run f2,f3,f1,f2; end gallop-out f3,f1,f2,f3 from the last squad on along the row (+.3 S per beat), faded inside the court; 12 fps on SCREEN (game ms, not x s2) */
-  var tL=P[P.length-1].t,tF=Math.min(tEnd,Math.max(DM(900),tL+620*s2)),SA=['lh1','lh2','lh3','lh1'],SR=['lh2','lh3','lh1','lh2'],SE=['lh3','lh1','lh2','lh3'],FR=1000/12;
+  /* G4-LUBU A4 (Decisions 791, 794 Q2A, art897): after the last hit (tL), run on in the SAME direction (no flip, no U-turn), slow to the wall (nose at x 8..W-8 by +120 design ms, alpha 1 to +60 then 1->0 over +60..+180), gone by +180 */
+  var tL=P[P.length-1].t,tF=Math.min(tEnd,tL+180*s2),SA=['lh1','lh2','lh3','lh1'],SR=['lh2','lh3','lh1','lh2'],SE=['lh3','lh1','lh2','lh3'],FR=1000/12;
   function hx(x,a){var hw=Math.abs(Math.sin(a))*.5*Lh+Math.abs(Math.cos(a))*HWr+1;return cl(x,8+hw,W-8-hw)}
-  var pe=P[P.length-1],ae=hd(tL),tv={x:Math.cos(ae-Math.PI/2),y:Math.sin(ae-Math.PI/2)};
-  /* r7: the run-out gallops away along the row (never parks, never clamped): alpha 1 until the last 120 ms; the direction with room, the distance sized so it ends inside x 8..W-8 */
-  var rdir=tv.x>=0?1:-1,half=.5*Lh+4,roomF=rdir>0?W-8-half-pe.x:pe.x-8-half,roomB=rdir>0?pe.x-8-half:W-8-half-pe.x;if(roomF<1.2*S0&&roomB>roomF){rdir=-rdir;roomF=roomB;ae=rdir>0?Math.PI/2:-Math.PI/2;tv={x:rdir,y:0}}
-  var runD=Math.max(0,Math.min(roomF,2.6*S0*Math.max(1,(tF-tL)/(620*s2)))),runT=Math.max(1,tF-tL);
+  function hy(y,a){var hh=Math.abs(Math.cos(a))*.5*Lh+Math.abs(Math.sin(a))*HWr+1;return cl(y,yTop+hh,Math.max(yTop+hh,yBot-hh))}
+  var pe=P[P.length-1],ae=dir>0?Math.PI/2:-Math.PI/2,tv={x:dir,y:0},half=.5*Lh,x0=hx(pe.x,ae),xW=dir>0?W-8-half:8+half,runD=Math.max(0,dir>0?xW-x0:x0-xW);
   function pop(t){for(var k=0;k<U.length;k++)if(t>=U[k].h&&t<U[k].h+33)return 1.15;return 1}
   E.add(C,nl(E.piece('o',t400,tF,function(c,t){var p,aa,n,al=1;if(t<=tL){p=pos(t);aa=hd(t);n=t<q0.h?SA[Math.floor((t-t400)/FR)%4]:SR[Math.floor((t-q0.h)/FR)%4]}
-    else{var ex2=runD*cl((t-tL)/runT,0,1);p={x:pe.x+tv.x*ex2,y:pe.y+tv.y*ex2};aa=ae;n=SE[Math.floor((t-tL)/s2/FR)%4];al=1-cl((t-(tF-120*s2))/(120*s2),0,1)}
-    c.save();try{court(C,c,0);ac(c,n,t<=tL?hx(p.x,aa):p.x,Math.max(p.y,yTop+.5*Lh),Lh*pop(t),al,{byH:1,a:aa})}finally{c.restore()}})),1);
+    else{var dt=t-tL,u=cl(dt/(120*s2),0,1),ex2=runD*(1-Math.pow(1-u,1.25));p={x:x0+dir*ex2,y:pe.y};aa=ae;n=SE[Math.floor(dt/FR)%4];al=1-cl((dt-60*s2)/(120*s2),0,1)}
+    var sz=Lh*(t<=tL?pop(t):1),px=t<=tL?hx(p.x,aa):p.x;
+    c.save();try{court(C,c,0);ac(c,n,px,hy(p.y,aa),sz,al,{byH:1,a:aa})}finally{c.restore()}})),1);
   /* the hoofprint furrow stays along the route on the ground until 1150 */
   E.add(C,E.piece('g',t400,tEnd,function(c,t){var fo=1-cl((t-DM(1000))/Math.max(1,tEnd-DM(1000)),0,1),te=Math.min(t,tL),n=Math.max(0,Math.floor((te-t400)/(26*s2)));c.save();try{court(C,c,0);for(var i=0;i<=n;i++){var q=pos(t400+i*26*s2),a=hd(t400+i*26*s2);E.art(c,'tv:rim',q.x+Math.cos(a-Math.PI/2+1.57)*(i%2?1:-1)*.12*S,q.y+.18*S,.34*S,.9*fo,{a:rnd(i)*6,tint:'#3A1A12'})}}finally{c.restore()}}));
   /* each squad: the painted hoof blast f1 1.3 S -> f3 1.4 S -> f2 1.5 S (alpha 1 / 1 / .5), one cell per frame, gone in ~100 ms ON SCREEN (game ms, not x s2); no dust cloud; 7 earth chips; shake 3 */
@@ -59989,10 +60135,10 @@ var SKCCD={on:1,err:0,n:0,last:'',lc:null,ok:0,zlOn:0,lubuOn:0}; /* Decision 786
    E.add(C,E.toss(C,{t0:q.h,x:q.g.x,y:q.g.fy,S:Sq,sz:.25*Sq,p:['tv:rim','tv:dust_c'],n:7,life:200,seed:i+3,radial:1}))});
   /* the empty run-on (A): a 0.6 S dust puff at each empty tile it crosses, so the row still reads as a charge */
   if(RO){var nP=3;for(var k=1;k<=nP;k++)(function(k){var u=k/(nP+1),tp=lerp(RO[3],RO[4],u),xp=lerp(RO[0],RO[1],u);E.add(C,E.piece('o',tp,tp+140*s2,function(c,t){var al=1-cl((t-tp)/(140*s2),0,1);c.save();try{court(C,c,0);E.art(c,'tv:dust_a',xp,RO[2]+.1*S0,.6*S0,al,{tint:'#A0442A',a:rnd(k+9)*6})}finally{c.restore()}}),1)})(k)}
-  /* the hoof crescent (f2) 1.6 S on the GROUND layer under and behind the last squad's hooves (the horse draws over it), alpha 1 for 2 frames, gone by 130 ms on screen, inside the gutter */
-  E.add(C,E.piece('g',tL,tL+130,function(c,t){var d=t-tL,al=d<66?1:1-cl((d-66)/64,0,1),sz=1.6*S0;c.save();try{court(C,c,0);ac(c,'hf2',cx8(pe.x-tv.x*.5*Lh,sz),pe.y-tv.y*.5*Lh+.35*S0,sz,al)}finally{c.restore()}}));
+  /* the hoof crescent (f2) 1.6 S on the GROUND layer under and behind the last squad's hooves (the horse draws over it), alpha 1 for 2 frames, gone by 130 ms on screen, inside the gutter; y mirrors on D (C.m=-1) */
+  E.add(C,E.piece('g',tL,tL+130,function(c,t){var d=t-tL,al=d<66?1:1-cl((d-66)/64,0,1),sz=1.6*S0,cy=cl(pe.y+(C.m||1)*.35*S0,yTop+.3*sz,Math.max(yTop+.3*sz,yBot-.3*sz));c.save();try{court(C,c,0);ac(c,'hf2',cx8(pe.x-dir*.3*S0,sz),cy,sz,al)}finally{c.restore()}}));
   once(C,E,tL,function(){if(!BT.reduce)BT.shake=Math.max(BT.shake||0,5)});
-  done(C,{lubu:1,tL:Math.round(tL),n:U.length,S0:S0,W:W,Lh:Lh,ex:ex,P:P.map(function(p){return[p.x|0,p.y|0,p.t|0]}),U:U.map(function(q){return[q.id,q.g.x|0,q.g.y|0,q.h|0]})})}
+  done(C,{lubu:1,tL:Math.round(tL),tF:Math.round(tF),dir:dir,x0:Math.round(x0),xW:Math.round(xW),n:U.length,S0:S0,W:W,Lh:Lh,ex:ex,P:P.map(function(p){return[p.x|0,p.y|0,p.t|0]}),U:U.map(function(q){return[q.id,q.g.x|0,q.g.y|0,q.h|0]})})}
  /* ================================================================================================================================================ */
  /* Hoa Da: Thanh Nang Thu. One great gold needle drops point first onto our centre squad and strikes; a jade shock ring; six thick jade-gold meridian lines run along the ground to every other squad; each squad flashes gold,
     a small needle stands in front of it, dark sickness smoke is torn up and burns to gold sparks. E = SSRB2.env. */
