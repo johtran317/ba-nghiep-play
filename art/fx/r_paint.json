@@ -6,13 +6,13 @@
  "tint_mask_file": "art/fx/r_paint_tm.webp",
  "size": [
   2048,
-  2626
+  3151
  ],
  "tm_size": [
   2048,
-  2626
+  3151
  ],
- "free_from_y": 2630,
+ "free_from_y": 3155,
  "units": "1 atlas px = 0.5 css: draw every cell at scale 0.5 on a 1x canvas (sizes are baked). Pivot = anchor in rect px. Props face right (0 deg); rotate with the path tangent, mirror for the enemy side (never flip vertically). Straight alpha.",
  "note": "R tier painted kit: R1 Thuong, R7 Muc + Doc (Decision 547 pilot) + R2 Dao, R3 Tho, R4 Tien + Hoa, R5 Thuy, R6 Phong, R8 Loi + Luoi, R9 Y and Hua Chu SR axe (ART-CUTS-B). R limits (u4-hero-complete 3.2): head <= 0.35 S, impact <= 0.8 S, mark <= 0.6 S, S = 70 css. | SK-P2-B2-CUT r1034: atlas grown below y 2048 (cells moved, see p2_b2_r1034).",
  "families": {
@@ -4047,179 +4047,184 @@
   "r8_net_f1": {
    "r": [
     0,
-    2172,
-    197,
-    129
+    2871,
+    289,
+    276
    ],
    "anchor": [
-    98,
-    64
+    144,
+    138
    ],
    "role": "net",
-   "px_per_css": 3.0,
+   "px_per_css": 3,
    "css": [
-    65.67,
-    43.0
+    96.33,
+    92.0
    ],
-   "cut": "SK-P2-B2-CUT r1034",
+   "cut": "SKC-R-VERIFY-CUT",
+   "cwr": 0.875,
    "hi": {
     "r": [
      0,
-     2172,
-     197,
-     129
+     2871,
+     289,
+     276
     ],
     "anchor": [
-     98,
-     64
+     144,
+     138
     ],
-    "px_per_css": 3.0,
+    "px_per_css": 3,
     "css": [
-     65.67,
-     43.0
+     96.33,
+     92.0
     ]
    }
   },
   "r8_net_f2": {
    "r": [
-    201,
-    2172,
-    197,
-    129
+    293,
+    2871,
+    289,
+    276
    ],
    "anchor": [
-    98,
-    64
+    144,
+    138
    ],
    "role": "net",
-   "px_per_css": 3.0,
+   "px_per_css": 3,
    "css": [
-    65.67,
-    43.0
+    96.33,
+    92.0
    ],
-   "cut": "SK-P2-B2-CUT r1034",
+   "cut": "SKC-R-VERIFY-CUT",
+   "cwr": 0.588,
    "hi": {
     "r": [
-     201,
-     2172,
-     197,
-     129
+     293,
+     2871,
+     289,
+     276
     ],
     "anchor": [
-     98,
-     64
+     144,
+     138
     ],
-    "px_per_css": 3.0,
+    "px_per_css": 3,
     "css": [
-     65.67,
-     43.0
+     96.33,
+     92.0
     ]
    }
   },
   "r8_net_f3": {
    "r": [
-    402,
-    2172,
-    197,
-    129
+    586,
+    2871,
+    289,
+    276
    ],
    "anchor": [
-    98,
-    64
+    144,
+    138
    ],
    "role": "net",
-   "px_per_css": 3.0,
+   "px_per_css": 3,
    "css": [
-    65.67,
-    43.0
+    96.33,
+    92.0
    ],
-   "cut": "SK-P2-B2-CUT r1034",
+   "cut": "SKC-R-VERIFY-CUT",
+   "cwr": 0.979,
    "hi": {
     "r": [
-     402,
-     2172,
-     197,
-     129
+     586,
+     2871,
+     289,
+     276
     ],
     "anchor": [
-     98,
-     64
+     144,
+     138
     ],
-    "px_per_css": 3.0,
+    "px_per_css": 3,
     "css": [
-     65.67,
-     43.0
+     96.33,
+     92.0
     ]
    }
   },
   "r8_net_f4": {
    "r": [
-    603,
-    2172,
-    197,
-    129
+    879,
+    2871,
+    289,
+    276
    ],
    "anchor": [
-    98,
-    64
+    144,
+    138
    ],
    "role": "net",
    "px_per_css": 3,
    "css": [
-    65.67,
-    43.0
+    96.33,
+    92.0
    ],
-   "cut": "SK-P2-B2-CUT r1034",
+   "cut": "SKC-R-VERIFY-CUT",
+   "cwr": 0.979,
    "hi": {
     "r": [
-     603,
-     2172,
-     197,
-     129
+     879,
+     2871,
+     289,
+     276
     ],
     "anchor": [
-     98,
-     64
+     144,
+     138
     ],
     "px_per_css": 3,
     "css": [
-     65.67,
-     43.0
+     96.33,
+     92.0
     ]
    }
   },
   "r8_skybolt_f1": {
    "r": [
     0,
-    1785,
-    104,
+    2630,
+    131,
     237
    ],
    "anchor": [
-    52,
+    65,
     118
    ],
    "role": "skybolt",
    "px_per_css": 3,
    "css": [
-    34.67,
+    43.67,
     79.0
    ],
-   "cut": "SK-P2-BOLTCUT",
+   "cut": "SKC-R-VERIFY-CUT",
+   "cwr": 0.687,
    "hi": {
     "r": [
      0,
-     1785,
-     104,
+     2630,
+     131,
      237
     ],
     "anchor": [
-     52,
+     65,
      118
     ],
     "px_per_css": 3,
     "css": [
-     34.67,
+     43.67,
      79.0
     ]
    }
@@ -4298,36 +4303,37 @@
   },
   "r8_skybolt_f2": {
    "r": [
-    1324,
-    2172,
-    104,
+    135,
+    2630,
+    131,
     237
    ],
    "anchor": [
-    52,
+    65,
     118
    ],
-   "role": "bolt",
+   "role": "skybolt",
    "px_per_css": 3,
    "css": [
-    34.67,
+    43.67,
     79.0
    ],
-   "cut": "SK-P2-B2-CUT r1034",
+   "cut": "SKC-R-VERIFY-CUT",
+   "cwr": 0.954,
    "hi": {
     "r": [
-     1324,
-     2172,
-     104,
+     135,
+     2630,
+     131,
      237
     ],
     "anchor": [
-     52,
+     65,
      118
     ],
     "px_per_css": 3,
     "css": [
-     34.67,
+     43.67,
      79.0
     ]
    }
@@ -4426,6 +4432,43 @@
     67.0
    ],
    "cut": "SK-R9-SR-CUT r1035"
+  },
+  "r8_skybolt_f3": {
+   "r": [
+    270,
+    2630,
+    131,
+    237
+   ],
+   "anchor": [
+    65,
+    118
+   ],
+   "role": "skybolt",
+   "px_per_css": 3,
+   "css": [
+    43.67,
+    79.0
+   ],
+   "cut": "SKC-R-VERIFY-CUT",
+   "cwr": 0.573,
+   "hi": {
+    "r": [
+     270,
+     2630,
+     131,
+     237
+    ],
+    "anchor": [
+     65,
+     118
+    ],
+    "px_per_css": 3,
+    "css": [
+     43.67,
+     79.0
+    ]
+   }
   }
  },
  "r1_el": {
@@ -4527,5 +4570,17 @@
    "r8_skybolt_f2"
   ],
   "note": "SK-P2-B2-CUT round 1034 picks (Decision 724): replaces r7_ink_f1-3, r7_splat_f1-3, r8_net_f1-4, r7.dried, r7.gourd, r7.fog1-3, r8.weights1-4 (rot/flip of one stone), r8.netmark, r8.scorch, r8.kick, r8.dust1-2, r8.bolt3; adds r7_trail2_f1-2 and r8_skybolt_f2 (bolt f2 only, Main rule). Old r8_net_f4 alias removed. Rects moved below y 2048; atlas now 2048 x newH. Canvas = old rect size; per-family scale; anchor = cell centre; no tint."
+ },
+ "skc_verify": {
+  "cells": [
+   "r8_skybolt_f1",
+   "r8_skybolt_f2",
+   "r8_skybolt_f3",
+   "r8_net_f1",
+   "r8_net_f2",
+   "r8_net_f3",
+   "r8_net_f4"
+  ],
+  "note": "SKC-R-VERIFY-CUT (r1093 caopi bolt a, r1094 panzhang rope a): 3x masters, css = px/3, normal alpha, no tint. Bolt f1-f3 share one canvas + anchor (centre); top 10 % feathered to alpha 0. r8_net_f1 = coil, f3/f4 = net (shared canvas + anchor, centre), f2 = net squashed to 60 % width. Old rects cleared."
  }
 }

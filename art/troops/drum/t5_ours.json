@@ -1,0 +1,82 @@
+{
+ "file": "troops/drum/t5_ours.webp",
+ "side": "ours",
+ "facing": "back",
+ "size": [
+  644,
+  456
+ ],
+ "scale_from_2048": 0.25,
+ "anchor": [
+  243.0,
+  456.0
+ ],
+ "drop_order": [
+  "back_left",
+  "back_right",
+  "front_left",
+  "front_right"
+ ],
+ "frames": {
+  "base": {
+   "rect": [
+    0,
+    0,
+    486,
+    456
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ]
+  },
+  "back_left": {
+   "rect": [
+    490,
+    0,
+    75,
+    81
+   ],
+   "offset": [
+    2.0,
+    84.2
+   ]
+  },
+  "back_right": {
+   "rect": [
+    569,
+    0,
+    75,
+    81
+   ],
+   "offset": [
+    409.8,
+    84.2
+   ]
+  },
+  "front_left": {
+   "rect": [
+    490,
+    85,
+    72,
+    78
+   ],
+   "offset": [
+    -3.2,
+    154.2
+   ]
+  },
+  "front_right": {
+   "rect": [
+    569,
+    85,
+    71,
+    78
+   ],
+   "offset": [
+    418.5,
+    154.2
+   ]
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "file": "troops/drum/t5_enemy.webp",
+ "side": "enemy",
+ "facing": "front",
+ "size": [
+  635,
+  468
+ ],
+ "scale_from_2048": 0.25,
+ "anchor": [
+  243.0,
+  468.0
+ ],
+ "drop_order": [
+  "back_left",
+  "back_right",
+  "front_left",
+  "front_right"
+ ],
+ "frames": {
+  "base": {
+   "rect": [
+    0,
+    0,
+    486,
+    468
+   ],
+   "offset": [
+    0.0,
+    0.0
+   ]
+  },
+  "back_left": {
+   "rect": [
+    490,
+    0,
+    75,
+    74
+   ],
+   "offset": [
+    1.8,
+    83.8
+   ]
+  },
+  "back_right": {
+   "rect": [
+    569,
+    0,
+    60,
+    74
+   ],
+   "offset": [
+    409.0,
+    83.8
+   ]
+  },
+  "front_left": {
+   "rect": [
+    490,
+    78,
+    67,
+    98
+   ],
+   "offset": [
+    5.8,
+    147.2
+   ]
+  },
+  "front_right": {
+   "rect": [
+    569,
+    78,
+    66,
+    98
+   ],
+   "offset": [
+    413.8,
+    147.2
+   ]
+  }
+ }
+}

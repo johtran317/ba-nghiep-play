@@ -1,0 +1,47 @@
+{
+  "task": "MAGE2-HUY-CUT",
+  "decision": 999,
+  "option": "A (one rune circle + phoenix per squad behind 3x2 T5 mages)",
+  "dragons": {
+    "enemy": {
+      "file": "web/art/troops/strat/t5_dragon_enemy.webp",
+      "size_px": [
+        184,
+        124
+      ],
+      "size_css": [
+        92.0,
+        62.0
+      ],
+      "px_per_css": 2.0,
+      "glow_color": "#BE8CFF",
+      "anchor_from_squad_centre_css": {
+        "center_dx": -4.0,
+        "center_dy": -55.0,
+        "topleft_dx": -50.0,
+        "topleft_dy": -86.0
+      },
+      "magenta_px": 0
+    },
+    "ours": {
+      "file": "web/art/troops/strat/t5_dragon_ours.webp",
+      "size_px": [
+        184,
+        144
+      ],
+      "size_css": [
+        92.0,
+        72.0
+      ],
+      "px_per_css": 2.0,
+      "glow_color": "#BE8CFF",
+      "anchor_from_squad_centre_css": {
+        "center_dx": 4.0,
+        "center_dy": -54.0,
+        "topleft_dx": -42.0,
+        "topleft_dy": -90.0
+      },
+      "magenta_px": 0
+    }
+  }
+}
