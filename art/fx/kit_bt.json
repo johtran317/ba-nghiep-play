@@ -1,630 +1,630 @@
 {
  "artmeta": 1,
  "id": "kit_bt",
- "build": "V301",
+ "build": "RES-E3",
  "file": "art/fx/kit_bt.webp",
  "size": [
-  2048,
-  1536
+  2560,
+  1920
  ],
- "cell": 256,
- "bytes": 551220,
- "note": "BN-ON1t: r151 b (8 troop impacts, peak frame), r152 a (4 types x 3 frame flipbook + ground mark), r153 a (11 compact steel pieces). Every piece is a 256 x 256 cell at HALF of the 512 master cell; the piece centre = the cell centre (flip frames of one row share it, they must not jump). r = the cell rect [x,y,w,h], content = tight bbox of the opaque pixels, atlas px. Pieces are painted at 65-70 % of the cell: scale so content (not the cell) meets the squad cap (r151 0.55 x squad width, r153 0.7 x). Hit flipbook timing: hit_<type>_1 40 ms, _2 80 ms, _3 120 ms, then mark_<type> stays 600 ms (ground-flat ellipse, tint by branch in code). Colours neutral (steel, bone, earth) except r151 branch accents. | CUT-384 r400 (row y=1280): status marks st_drain_thread (256x~75 strip, trimmed 2 px per end, tile it end to end along the line), st_drain_bead (cluster of 6) + st_drain_bead1 (one bead, 128 slot), st_drain_land, st_morale_up, st_morale_down, st_buff_ring (2:1 ground ellipse), st_heal_burst, st_dazed. Black masters clamped to 0 and alpha-keyed with a filled content mask: safe under normal and additive ('lighter') blend. Pieces at 0.72 of the 344x384 master cell, content centred in the 256 slot. | CUT-400b: st_drain_thread recentred in its 128 strip, periodic (12 px wrap blend), content width 244: tile it end to end at 244 px steps.",
+ "cell": 320,
+ "bytes": 754898,
+ "note": "BN-ON1t: r151 b (8 troop impacts, peak frame), r152 a (4 types x 3 frame flipbook + ground mark), r153 a (11 compact steel pieces). Every piece is a 256 x 256 cell at HALF of the 512 master cell; the piece centre = the cell centre (flip frames of one row share it, they must not jump). r = the cell rect [x,y,w,h], content = tight bbox of the opaque pixels, atlas px. Pieces are painted at 65-70 % of the cell: scale so content (not the cell) meets the squad cap (r151 0.55 x squad width, r153 0.7 x). Hit flipbook timing: hit_<type>_1 40 ms, _2 80 ms, _3 120 ms, then mark_<type> stays 600 ms (ground-flat ellipse, tint by branch in code). Colours neutral (steel, bone, earth) except r151 branch accents. | CUT-384 r400 (row y=1280): status marks st_drain_thread (256x~75 strip, trimmed 2 px per end, tile it end to end along the line), st_drain_bead (cluster of 6) + st_drain_bead1 (one bead, 128 slot), st_drain_land, st_morale_up, st_morale_down, st_buff_ring (2:1 ground ellipse), st_heal_burst, st_dazed. Black masters clamped to 0 and alpha-keyed with a filled content mask: safe under normal and additive ('lighter') blend. Pieces at 0.72 of the 344x384 master cell, content centred in the 256 slot. | CUT-400b: st_drain_thread recentred in its 128 strip, periodic (12 px wrap blend), content width 244: tile it end to end at 244 px steps. | RES-E3 r3: atlas rebuilt at x1.25 of the shipped scale (cell 320, rects x1.25) by tools/art/res_e3_bt.py; JS code that hard-codes the old rects must use these (or divide by 1.25).",
  "pieces": {
   "imp_bash": {
    "r": [
     0,
     0,
-    256,
-    256
+    320,
+    320
    ],
    "content": [
-    21,
-    28,
-    220,
-    209
+    26,
+    35,
+    274,
+    261
    ]
   },
   "imp_pierce": {
    "r": [
-    256,
+    320,
     0,
-    256,
-    256
+    320,
+    320
    ],
    "content": [
-    273,
-    27,
-    222,
-    208
+    341,
+    33,
+    278,
+    260
    ]
   },
   "imp_arrows": {
    "r": [
-    512,
+    640,
     0,
-    256,
-    256
+    320,
+    320
    ],
    "content": [
-    527,
-    31,
-    225,
-    199
+    659,
+    38,
+    281,
+    249
    ]
   },
   "imp_lightcav": {
    "r": [
-    768,
+    960,
     0,
-    256,
-    256
+    320,
+    320
    ],
    "content": [
-    784,
-    31,
-    215,
-    199
+    979,
+    39,
+    270,
+    248
    ]
   },
   "imp_heavycav": {
    "r": [
-    1024,
+    1280,
     0,
-    256,
-    256
+    320,
+    320
    ],
    "content": [
-    1045,
-    16,
-    221,
-    204
+    1306,
+    20,
+    276,
+    254
    ]
   },
   "imp_boulder": {
    "r": [
-    1280,
+    1600,
     0,
-    256,
-    256
+    320,
+    320
    ],
    "content": [
-    1297,
-    16,
-    225,
-    205
+    1620,
+    19,
+    282,
+    256
    ]
   },
   "imp_ink": {
    "r": [
-    1536,
+    1920,
     0,
-    256,
-    256
+    320,
+    320
    ],
    "content": [
-    1557,
-    20,
-    215,
-    201
+    1946,
+    24,
+    269,
+    251
    ]
   },
   "imp_drum": {
    "r": [
-    1792,
+    2240,
     0,
-    256,
-    256
+    320,
+    320
    ],
    "content": [
-    1806,
-    17,
-    222,
-    205
+    2257,
+    21,
+    277,
+    256
    ]
   },
   "hit_blade_1": {
    "r": [
     0,
-    256,
-    256,
-    256
+    320,
+    320,
+    320
    ],
    "content": [
-    43,
-    296,
-    175,
-    176
+    53,
+    370,
+    219,
+    219
    ]
   },
   "hit_blade_2": {
    "r": [
-    256,
-    256,
-    256,
-    256
+    320,
+    320,
+    320,
+    320
    ],
    "content": [
-    274,
-    288,
-    206,
-    193
+    342,
+    360,
+    258,
+    241
    ]
   },
   "hit_blade_3": {
    "r": [
-    512,
-    256,
-    256,
-    256
+    640,
+    320,
+    320,
+    320
    ],
    "content": [
-    549,
-    288,
-    194,
-    182
+    686,
+    360,
+    242,
+    227
    ]
   },
   "mark_blade": {
    "r": [
-    768,
-    256,
-    256,
-    256
+    960,
+    320,
+    320,
+    320
    ],
    "content": [
-    795,
-    308,
-    207,
-    169
+    994,
+    385,
+    257,
+    210
    ]
   },
   "hit_pierce_1": {
    "r": [
-    1024,
-    256,
-    256,
-    256
+    1280,
+    320,
+    320,
+    320
    ],
    "content": [
-    1082,
-    305,
-    148,
-    151
+    1352,
+    381,
+    185,
+    189
    ]
   },
   "hit_pierce_2": {
    "r": [
-    1280,
-    256,
-    256,
-    256
+    1600,
+    320,
+    320,
+    320
    ],
    "content": [
-    1321,
-    274,
-    202,
-    196
+    1651,
+    342,
+    253,
+    245
    ]
   },
   "hit_pierce_3": {
    "r": [
-    1536,
-    256,
-    256,
-    256
+    1920,
+    320,
+    320,
+    320
    ],
    "content": [
-    1584,
-    291,
-    178,
-    162
+    1980,
+    364,
+    221,
+    202
    ]
   },
   "mark_pierce": {
    "r": [
-    1792,
-    256,
-    256,
-    256
+    2240,
+    320,
+    320,
+    320
    ],
    "content": [
-    1820,
-    315,
-    206,
-    160
+    2274,
+    394,
+    258,
+    200
    ]
   },
   "hit_blunt_1": {
    "r": [
     0,
-    512,
-    256,
-    256
+    640,
+    320,
+    320
    ],
    "content": [
-    33,
-    546,
-    191,
-    181
+    41,
+    682,
+    238,
+    226
    ]
   },
   "hit_blunt_2": {
    "r": [
-    256,
-    512,
-    256,
-    256
+    320,
+    640,
+    320,
+    320
    ],
    "content": [
-    262,
-    518,
-    244,
-    216
+    327,
+    647,
+    305,
+    270
    ]
   },
   "hit_blunt_3": {
    "r": [
-    512,
-    512,
-    256,
-    256
+    640,
+    640,
+    320,
+    320
    ],
    "content": [
-    559,
-    555,
-    175,
-    157
+    698,
+    693,
+    219,
+    196
    ]
   },
   "mark_blunt": {
    "r": [
-    768,
-    512,
-    256,
-    256
+    960,
+    640,
+    320,
+    320
    ],
    "content": [
-    774,
-    588,
-    234,
-    126
+    967,
+    734,
+    293,
+    158
    ]
   },
   "hit_charge_1": {
    "r": [
-    1024,
-    512,
-    256,
-    256
+    1280,
+    640,
+    320,
+    320
    ],
    "content": [
-    1062,
-    569,
-    191,
-    145
+    1328,
+    710,
+    238,
+    182
    ]
   },
   "hit_charge_2": {
    "r": [
-    1280,
-    512,
-    256,
-    256
+    1600,
+    640,
+    320,
+    320
    ],
    "content": [
-    1286,
-    540,
-    244,
-    185
+    1607,
+    675,
+    305,
+    230
    ]
   },
   "hit_charge_3": {
    "r": [
-    1536,
-    512,
-    256,
-    256
+    1920,
+    640,
+    320,
+    320
    ],
    "content": [
-    1569,
-    552,
-    189,
-    164
+    1960,
+    689,
+    237,
+    205
    ]
   },
   "mark_charge": {
    "r": [
-    1792,
-    512,
-    256,
-    256
+    2240,
+    640,
+    320,
+    320
    ],
    "content": [
-    1805,
-    567,
-    225,
-    161
+    2256,
+    708,
+    281,
+    201
    ]
   },
   "st_cross": {
    "r": [
     0,
-    768,
-    256,
-    256
+    960,
+    320,
+    320
    ],
    "content": [
-    23,
-    781,
-    210,
-    227
+    29,
+    976,
+    261,
+    284
    ]
   },
   "st_crescent": {
    "r": [
-    256,
-    768,
-    256,
-    256
+    320,
+    960,
+    320,
+    320
    ],
    "content": [
-    282,
-    785,
-    203,
-    215
+    353,
+    981,
+    253,
+    268
    ]
   },
   "st_chop": {
    "r": [
-    512,
-    768,
-    256,
-    256
+    640,
+    960,
+    320,
+    320
    ],
    "content": [
-    585,
-    784,
-    111,
-    220
+    730,
+    979,
+    140,
+    275
    ]
   },
   "st_whirl": {
    "r": [
-    768,
-    768,
-    256,
-    256
+    960,
+    960,
+    320,
+    320
    ],
    "content": [
-    790,
-    788,
-    208,
-    213
+    988,
+    985,
+    259,
+    266
    ]
   },
   "st_chips": {
    "r": [
-    1024,
-    768,
-    256,
-    256
+    1280,
+    960,
+    320,
+    320
    ],
    "content": [
-    1059,
-    806,
-    187,
-    179
+    1323,
+    1007,
+    234,
+    223
    ]
   },
   "st_parry": {
    "r": [
-    1280,
-    768,
-    256,
-    256
+    1600,
+    960,
+    320,
+    320
    ],
    "content": [
-    1311,
-    797,
-    195,
-    196
+    1638,
+    995,
+    244,
+    246
    ]
   },
   "st_spear": {
    "r": [
-    1536,
-    768,
-    256,
-    256
+    1920,
+    960,
+    320,
+    320
    ],
    "content": [
-    1554,
-    785,
-    220,
-    220
+    1942,
+    981,
+    275,
+    275
    ]
   },
   "st_shield": {
    "r": [
-    1792,
-    768,
-    256,
-    256
+    2240,
+    960,
+    320,
+    320
    ],
    "content": [
-    1816,
-    788,
-    209,
-    211
+    2269,
+    984,
+    262,
+    264
    ]
   },
   "st_victory": {
    "r": [
     0,
-    1024,
-    256,
-    256
+    1280,
+    320,
+    320
    ],
    "content": [
-    28,
-    1045,
-    198,
-    207
+    34,
+    1306,
+    248,
+    259
    ]
   },
   "st_thrust2": {
    "r": [
-    256,
-    1024,
-    256,
-    256
+    320,
+    1280,
+    320,
+    320
    ],
    "content": [
-    279,
-    1083,
-    212,
-    132
+    348,
+    1353,
+    266,
+    165
    ]
   },
   "st_puff": {
    "r": [
-    512,
-    1024,
-    256,
-    256
+    640,
+    1280,
+    320,
+    320
    ],
    "content": [
-    546,
-    1047,
-    189,
-    195
+    682,
+    1308,
+    237,
+    244
    ]
   },
   "st_drain_land": {
    "r": [
     0,
-    1280,
-    256,
-    256
+    1600,
+    320,
+    320
    ],
    "content": [
-    39,
-    1335,
-    178,
-    145
+    49,
+    1669,
+    222,
+    182
    ]
   },
   "st_drain_bead": {
    "r": [
-    256,
-    1280,
-    256,
-    256
+    320,
+    1600,
+    320,
+    320
    ],
    "content": [
-    305,
-    1325,
-    157,
-    166
+    383,
+    1656,
+    195,
+    207
    ]
   },
   "st_morale_up": {
    "r": [
-    512,
-    1280,
-    256,
-    256
+    640,
+    1600,
+    320,
+    320
    ],
    "content": [
-    561,
-    1318,
-    158,
-    179
+    701,
+    1648,
+    197,
+    223
    ]
   },
   "st_morale_down": {
    "r": [
-    768,
-    1280,
-    256,
-    256
+    960,
+    1600,
+    320,
+    320
    ],
    "content": [
-    841,
-    1300,
-    109,
-    216
+    1052,
+    1625,
+    136,
+    271
    ]
   },
   "st_buff_ring": {
    "r": [
-    1024,
     1280,
-    256,
-    256
+    1600,
+    320,
+    320
    ],
    "content": [
-    1050,
-    1319,
-    203,
-    178
+    1313,
+    1649,
+    254,
+    222
    ]
   },
   "st_heal_burst": {
    "r": [
-    1280,
-    1280,
-    256,
-    256
+    1600,
+    1600,
+    320,
+    320
    ],
    "content": [
-    1312,
-    1311,
-    191,
-    193
+    1641,
+    1639,
+    238,
+    241
    ]
   },
   "st_dazed": {
    "r": [
-    1536,
-    1280,
-    256,
-    256
+    1920,
+    1600,
+    320,
+    320
    ],
    "content": [
-    1568,
-    1349,
-    192,
-    117
+    1960,
+    1687,
+    239,
+    146
    ]
   },
   "st_drain_thread": {
    "r": [
-    1792,
-    1280,
-    256,
-    128
+    2240,
+    1600,
+    320,
+    160
    ],
    "content": [
-    1792,
-    1301,
-    244,
-    86
+    2240,
+    1627,
+    305,
+    106
    ]
   },
   "st_drain_bead1": {
    "r": [
-    1792,
-    1408,
-    128,
-    128
+    2240,
+    1760,
+    160,
+    160
    ],
    "content": [
-    1828,
-    1444,
-    55,
-    55
+    2286,
+    1805,
+    68,
+    69
    ]
   }
  }

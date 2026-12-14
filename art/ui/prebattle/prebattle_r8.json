@@ -1,11 +1,12 @@
 {
  "_note": "BN-331 r8 pre-battle table bake (techart). All px are for dpr 2 = css x 2. See docs/handoffs/techart-bn331-r8.md.",
  "dpr": 2,
+ "res_e3": "RES-E3: plate + plate_rain re-exported at 1080x1920 (native master, 2.77 px per css); css_size unchanged; crowds/tiles still dpr 2",
  "plate": {
   "file": "prebattle_plate_r8.webp",
   "size": [
-   780,
-   1386
+   1080,
+   1920
   ],
   "css_size": [
    390,
@@ -17,8 +18,8 @@
  "plate_rain": {
   "file": "prebattle_plate_r8_rain.webp",
   "size": [
-   780,
-   1386
+   1080,
+   1920
   ],
   "css_size": [
    390,

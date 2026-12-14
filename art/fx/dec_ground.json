@@ -4,18 +4,18 @@
  "build": "V301",
  "file": "art/fx/dec_ground.webp",
  "size": [
-  768,
-  386
+  940,
+  469
  ],
- "bytes": 67726,
+ "bytes": 94504,
  "note": "BN-ON1t3 r194 a, BN-ON1t4 F3 alpha recipe (review_r3): 8 flat earth marks, one per impact. Squashed y x0.58, half of the 512 cell. Outer oval ring cut (hull erode 7 px; trample and crater keep the full hull), plain earth fill is a soft smoothstep with broken noise edge (no oval), marks (dark outline, prints, clods, blades, cracks) full alpha. Draw at w/3 css (widest about 80 css), alpha 0.7 under the crowds (code fades in and out). Names in cell order; dec_charge = cell 8 (wide trample field).",
  "pieces": {
   "dec_hoof": {
    "r": [
-    480,
-    138,
-    230,
-    114
+    582,
+    167,
+    281,
+    140
    ],
    "css": [
     76.7,
@@ -25,9 +25,9 @@
   "dec_skid": {
    "r": [
     0,
-    272,
-    234,
-    114
+    330,
+    285,
+    139
    ],
    "css": [
     78.0,
@@ -36,10 +36,10 @@
   },
   "dec_crater": {
    "r": [
-    238,
-    272,
-    231,
-    101
+    289,
+    330,
+    282,
+    123
    ],
    "css": [
     77.0,
@@ -48,10 +48,10 @@
   },
   "dec_trample": {
    "r": [
-    480,
+    583,
     0,
-    244,
-    130
+    298,
+    159
    ],
    "css": [
     81.3,
@@ -61,9 +61,9 @@
   "dec_arrows": {
    "r": [
     0,
-    138,
-    236,
-    130
+    167,
+    287,
+    159
    ],
    "css": [
     78.7,
@@ -72,10 +72,10 @@
   },
   "dec_shards": {
    "r": [
-    240,
-    138,
-    236,
-    130
+    291,
+    167,
+    287,
+    159
    ],
    "css": [
     78.7,
@@ -84,10 +84,10 @@
   },
   "dec_drag": {
    "r": [
-    240,
+    291,
     0,
-    236,
-    131
+    288,
+    160
    ],
    "css": [
     78.7,
@@ -98,13 +98,14 @@
    "r": [
     0,
     0,
-    236,
-    134
+    287,
+    163
    ],
    "css": [
     78.7,
     44.7
    ]
   }
- }
+ },
+ "res_e3": "RES-E3: re-exported at 0.61 of the 512 cell (was 0.5); css per piece unchanged"
 }

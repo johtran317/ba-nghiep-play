@@ -13,8 +13,8 @@
  "cloth": {
   "file": "banner2_cloth.webp",
   "size": [
-   44,
-   96
+   133,
+   288
   ],
   "css": [
    14.67,
@@ -24,14 +24,14 @@
  "mask": {
   "file": "banner2_mask.webp",
   "size": [
-   44,
-   96
+   133,
+   288
   ],
   "bbox": [
-   12,
-   18,
-   36,
-   76
+   35,
+   55,
+   109,
+   228
   ]
  },
  "emblems": {
@@ -45,8 +45,9 @@
   ]
  },
  "emblem_on_cloth": {
-  "cx": 21.5,
-  "cy": 29.5,
-  "size": 17.2
- }
+  "cx": 66.0,
+  "cy": 89.8,
+  "size": 52.5
+ },
+ "_res_e3": "RES-E3: cloth/mask re-exported at 3 px per css px x 3 (H 288); css fields unchanged; code reads size (btv292 k = B.h/size[1]); mood301 uses naturalWidth/Height as css units (see handoff)"
 }
