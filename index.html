@@ -2066,8 +2066,11 @@ BTL.mo={on:1,imp:560,end:1120,pull:.12,pullMin:4,pullMax:7,pullMs:150,creep:1.5,
    round: the round event wait; roundB: the round banner floor. BTL.mo imp / end and BTL.pup.beatN (the puppet clock after the cue) must agree with cue / wind / travel / hold.
    BTL.mo (above, BN-305): pull / creep / travel / overshoot (overMin css floor) / spring / drift / swOver / hs / kb / flash retuned; lift.ringA 1 (the acting ring stays bright).
    Puppet poses (BTL.pup.mv atk, S3): bigger wind / strike; sqY / sqX: infantry squash at the impact for sqMs, back over sqBack; every hit rec / rot +1. */
-BTL.pace={on:1,cue:200,wind:150,travel:210,hold:560,gap:160,cueDim:.20,cueDimIn:140,cueDimOut:100,actBright:1.10,mark:{on:1,at:120,in:200,from:1.35,line:2,tick:[7,4],ripple:240,rippleK:1.35,out:400,secA:.6,secLine:1.25,stagger:50,col:'#FFF1D0',help:'#CFF5DC',pulse:200},
+BTL.pace={on:1,cue:200,wind:150,travel:210,hold:560,gap:160,fade:160,fadeSkill:250,cueDim:.20,cueDimIn:140,cueDimOut:100,actBright:1.10,mark:{on:1,at:120,in:200,from:1.35,line:2,tick:[7,4],ripple:240,rippleK:1.35,out:400,secA:.6,secLine:1.25,stagger:50,col:'#FFF1D0',help:'#CFF5DC',pulse:200},
  gapSkill:250,gapStun:400,gapDead:400,gapMin:50,round:250,roundB:700};
+/* PACE-1X (Decision 1129, PLAN-PACE-BANNER.md part A): calmer 1x pace (cue / gap / gapSkill, BTL.mo imp / end, ordinary skill banner lead); ?pace1=0 = today's timing. */
+BTL.pace1={on:1,cue:300,gap:460,gapSkill:600,imp:660,end:1220,lead:250};
+try{if(/[?&#]pace1=0(\D|$)/.test((location.search||'')+(location.hash||'')))BTL.pace1.on=0}catch(e){}
 /* BN-310 (Decision 191 A + combined mock OK, art docs/art/bn310-target-markers.md §6 / §8): one calm marker language on the ground. Display only.
    BTL.pace.mark (above): the ivory target ring under each target's feet: in from cue + at (normal; skills: when the ribbon has left) over in ms, scale from -> 1, easeOutCubic; steady (pulse is the
    old path only); at its own hit: ripple (rippleK, ripple ms), ticks out, ring to impA x; out from the last hit + impMs to the last hit + out (gone by 960 on a normal beat). secondary targets: secA, secLine,
@@ -22402,7 +22405,7 @@ var BVFX=1,BVFX2=1;
     so the rest of the beat keeps its own clock (wind, travel, hold) */
  function PCF(){return typeof BTL!=='undefined'&&BTL.pace&&BTL.pace.on?BTL.pace:null}
  async function cueOn(a,tg){var P=PCF();if(!P)return null;var t0=T0,imp=t0+P.cue+P.wind+P.travel,end=imp+P.hold,pt=null;for(var i=0;i<tg.length;i++){if(BT.uds[tg[i].id]&&BT.uds[tg[i].id]!==a){pt=tg[i].id;break}}
-  BT.bvCue={a:a.u.id,tg:pt,t0:t0,imp:imp,end:end,out:end+P.gap,li:BT.li};if(P.cue>0){await WA(P.cue);T0+=P.cue}return P}
+  BT.bvCue={a:a.u.id,tg:pt,t0:t0,imp:imp,end:end,out:end+(P.fade!=null?P.fade:160),li:BT.li};if(P.cue>0){await WA(P.cue);T0+=P.cue}return P}
  function TW(o,k,to,ms){return tween(o,k,to,ms/(BT.pace||1))}
  function cl(x,a,b){return x<a?a:x>b?b:x}
  function ez(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2}
@@ -22755,7 +22758,7 @@ var BVFX=1,BVFX2=1;
  async function beatSkill(a,ev,sp){var P3=fx3P(),T=P3?P3.T:TK,W1=P3?P3.W1:T*.25,TR=P3?P3.TR:T*.15,IM=P3?P3.IM:T*.4,FD=P3?P3.FD:T*.2,el=sp.el,k=sp.kit[0],ks=sp.kit[1],pat=ev.pat||'single',tg=tgMain(ev),sA=S(a),bA=body(a);
   SHK=4;try{(BT.bvfxSk=BT.bvfxSk||[]).push({li:BT.li,fx:a.u.tact&&a.u.tact.fx||a.u.look||null,el:el,k:k,ks:ks,c:!!sp.ksC});if(BT.bvfxSk.length>300)BT.bvfxSk.shift()}catch(e){}   /* BN-221: trace for the check (element, main, support, on caster) */
   /* wind-up: name over the caster (btv292 spec §4), squad lifts, gather piece grows at the caster */
-  try{var B=BT.bvBeat;if(B)B.sk={txt:ev.name||'',t0:BT.t,dur:Math.max(600,500*(BT.speed||1))}}catch(e){}
+  try{var B=BT.bvBeat;if(B&&!(B.skL&&B.sk))B.sk={txt:ev.name||'',t0:BT.t,dur:Math.max(600,500*(BT.speed||1))}}catch(e){}
   a.sw=1;var oy0=a.oy||0;if(!BT.reduce)TW(a,'oy',oy0-4,W1*.6);
   /* SKILL-R2-A (brief §2-§7): a hero skill cast with its round-2 tier (fx301 P.r2): the tell is fx301c's (R dust kick, SR flare, SSR lit ring); the R / SR kit (K2) is drawn by skr2Cast (bt367k.js) per target,
      the SSR body pieces by fx301c; numbers per target: 'all' within 60 ms (front row first, P2d), row / lane / cross / rear 60 ms apart, repeat hits on one target 180 ms */
@@ -22809,7 +22812,7 @@ var BVFX=1,BVFX2=1;
     The beat returns at the end of the impact (W1 + TR + IM): the aftermath (FD) plays on in sk5.js while btRun starts the next event (fx301 skips its linger gate after a sk5 cast). ---------- */
  async function beatSk5(a,ev,sp,E5,P3){var W1=P3.W1,TR=P3.TR,IM=P3.IM,FD=P3.FD,tg=tgMain(ev),pat=ev.pat||'single',sA=S(a),ti=W1+TR,sig=!!sp.sig,B=BT.bvBeat;
   SHK=sig?6:4;a.sw=1;var oy0=a.oy||0;
-  try{if(B){if(sig){B.sig=1;B.cutEnd=P3.t0+P3.cutMs}else B.sk={txt:ev.name||'',t0:BT.t,dur:Math.max(600,500*(BT.speed||1))}}}catch(e){}
+  try{if(B){if(sig){B.sig=1;B.cutEnd=P3.t0+P3.cutMs}else if(!(B.skL&&B.sk))B.sk={txt:ev.name||'',t0:BT.t,dur:Math.max(600,500*(BT.speed||1))}}}catch(e){}
   if(sig&&P3.tier>=3){BT.sigCut=a.u.gid||'sig';try{if(!(P3.cutOwn&&!P3.cutPlay))cutIn(a,ev.name,Math.max(1,Math.min(P3.cutMs,T0+P3.IP-200*(P3.sps||1)-P3.t0)),P3.t0)}catch(e){}}   /* SK5-CUT-SKIP2: the band starts at the fx.cut.in event (P3.t0) and is gone >= 200 real ms before the impact. SK5-CUT-SKIP: no cut-in band on a cast that does not fit (fx301 fx3Calc cutPlay) */
   if(!BT.reduce)TW(a,'oy',oy0+(a.u.side==='A'?-4:4),Math.max(60,W1*.6));
   var ord=travelOrder(a,tg,pat),C5=null;try{C5=window.sk5Cast?sk5Cast(a,ev,sp,E5,P3,T0,ord,{body:body,feet:feet,S:S,XD:XD,half:half,fieldTop:fieldTop,fxBot:fxBot}):null}catch(e){C5=null;BT.bvfxErr=(BT.bvfxErr||0)+1}
@@ -23027,7 +23030,12 @@ var BVFX=1,BVFX2=1;
     try{if(ev.steal&&!(window.bnPrc&&bnPrc.owns(ev))){var sf=BT.uds[ev.steal.from],st2=ev.steal.to?BT.uds[ev.steal.to]:null;if(sf)floatTxt(sf,'−'+ev.steal.v+' sĩ khí','#c58cff');if(st2)floatTxt(st2,'+'+ev.steal.v+' sĩ khí','#ffd970')}
      (ev.tg||[]).forEach(function(x){if(x.refl){var d=BT.uds[x.id];if(d)floatTxt(d,'Phản kỹ −'+x.d,'#ff8a5a')}})}catch(e){}
     BT.focus={id:ev.a,t0:BT.t};
-    if(k==='tactic'){var sp=spec(a,ev);row.k=sp.sig?'sig':'skill';var E5=null;try{E5=FXV3&&window.sk5Want?sk5Want(a,ev,sp):null}catch(x){E5=null}   /* SK5-ENGINE: ?sk5=1 + a skill5 entry = the sk5 player (sk5.js); anything else = the old path, unchanged */
+    if(k==='tactic'){var sp=spec(a,ev);row.k=sp.sig?'sig':'skill';
+     /* PACE-1X (Decision 1129): at 1x, ordinary non-sig skills (not SSR/UR; enemy skills without a hero count as ordinary) show their banner 250 ms before sk5Want / fx3Begin. */
+     var p1L=PCF()&&typeof BTL!=='undefined'&&BTL.pace1&&BTL.pace1.on&&(BT.bvP1!=null?!!BT.bvP1:(BT.speed||1)===1)&&!(typeof location!=='undefined'&&/[?&#]pace1=0(\D|$)/.test((location.search||'')+(location.hash||'')));
+     var p1G=a.u&&a.u.gid&&typeof GENS!=='undefined'?GENS[a.u.gid]:null,p1R=p1G?String(p1G.r||p1G.rar||''):'';
+     if(p1L&&!sp.sig&&!/SSR|UR/.test(p1R)&&BT.bvBeat&&!BT.skip&&!BT.abort){BT.bvBeat.sk={txt:ev.name||'',t0:BT.t,dur:900};BT.bvBeat.skL=1;await W(BTL.pace1.lead||250);if(BT.skip||BT.abort)return;T0=BT.t}
+     var E5=null;try{E5=FXV3&&window.sk5Want?sk5Want(a,ev,sp):null}catch(x){E5=null}   /* SK5-ENGINE: ?sk5=1 + a skill5 entry = the sk5 player (sk5.js); anything else = the old path, unchanged */
      if(FXV3){await fx3Begin(a,ev,sp,k,E5);T0=BT.t;clr()}var P5=E5?fx3P():null;if(P5&&P5.sk5&&P5.ev===ev){row.k5=P5.sk5;row.t5=P5.sk5t;row.gw=P5.gw;await beatSk5(a,ev,sp,E5,P5)}else if(sp.sig)await beatSig(a,ev,sp);else await beatSkill(a,ev,sp)}
     else if(k==='support'){row.k='support';if(FXV3){await fx3Begin(a,ev,null,k);T0=BT.t;clr()}await beatSupport(a,ev)}
     else{row.k=k==='strategy'?'strategy':'atk';if(FXV3){await fx3Begin(a,ev,null,k);T0=BT.t;clr()}await beatNormal(a,ev)}}
@@ -24483,7 +24491,17 @@ function bvB7(){return !!(typeof BT!=='undefined'&&BT.bv&&BVB6&&BVB6C&&BVB7)}
    else L.forEach(function(d){if(T336()&&e.kind==='tactic'&&Math.abs(d.bn367dm||0)>=10)return;/* BN-367f2: the morale cloth plays instead */fl(d,tx,'#FFE27A',12,{pc:moIc(),al:.6,tag:'mo'})})})})}
 
  /* ---------- beats ---------- */
- var _paBV=playAct;playAct=async function(ev){if(!on()||BT.skip)return _paBV.apply(this,arguments);
+ /* PACE-1X (Decision 1129): capture original 5 timings once, pick 1x vs base at the start of every turn (including _paBV turns); mid-turn speed changes take effect next turn. */
+ var P1B=null;
+ function pace1On(){try{var X=typeof BTL!=='undefined'&&BTL.pace1;if(!X||!X.on)return false;if(typeof location!=='undefined'&&/[?&#]pace1=0(\D|$)/.test((location.search||'')+(location.hash||'')))return false;return true}catch(e){return !!(typeof BTL!=='undefined'&&BTL.pace1&&BTL.pace1.on)}}
+ function pacePick(){try{var P=typeof BTL!=='undefined'&&BTL.pace,M=typeof BTL!=='undefined'&&BTL.mo;if(!P||!M)return;
+  if(!P1B)P1B={cue:P.cue,gap:P.gap,gapSkill:P.gapSkill,imp:M.imp,end:M.end};
+  var o=!!(P.on&&pace1On()&&((typeof BT!=='undefined'&&BT&&BT.speed)||1)===1),X=BTL.pace1;
+  P.cue=o?X.cue:P1B.cue;P.gap=o?X.gap:P1B.gap;P.gapSkill=o?X.gapSkill:P1B.gapSkill;
+  M.imp=o?X.imp:P1B.imp;M.end=o?X.end:P1B.end;
+  if(typeof BT!=='undefined'&&BT)BT.bvP1=o?1:0}catch(e){}}
+ try{if(typeof BTL!=='undefined'&&BTL.pace&&BTL.mo)P1B={cue:BTL.pace.cue,gap:BTL.pace.gap,gapSkill:BTL.pace.gapSkill,imp:BTL.mo.imp,end:BTL.mo.end}}catch(e){}
+ var _paBV=playAct;playAct=async function(ev){pacePick();if(!on()||BT.skip)return _paBV.apply(this,arguments);
   var B=null;try{
    if(BT.bvRB&&BT.t-BT.bvRB.t0<BT.bvRB.dur)await W8(Math.max(0,BT.bvRB.dur-(BT.t-BT.bvRB.t0)));
    B={ev:ev,a:ev.a,t0:BT.t,tl:0,impT:0,fadeT:0,stun:ev.kind==='stun',dead:ev.kind==='dead',li:BT.li};BT.bvBeat=B;BT.bvCur=ev.a;
@@ -24500,10 +24518,40 @@ function bvB7(){return !!(typeof BT!=='undefined'&&BT.bv&&BVB6&&BVB6C&&BVB7)}
   return r};
  /* BN-305 (Decision 188 A): BTL.pace when on. gapW: gap game ms after a normal / support beat, gapSkill after a skill (stun / fallen beats wait inside bvfx292), never under gapMin real ms */
  function PCB(){return typeof BTL!=='undefined'&&BTL.pace&&BTL.pace.on?BTL.pace:null}
+ /* PACE-1X-NUM (Decision 1129, PLAN-PACE-BANNER A6): latest fade-out time (birth + life as in bt336b.js:136-158) of this turn's damage/heal numbers at 1x */
+ function numEnd1x(li){try{
+  var best=0,t3=T336(),nb=t3&&(typeof window.bt336NumBoldOn==='function'?window.bt336NumBoldOn():true);
+  var ctrLbl=typeof TX_BV!=='undefined'&&TX_BV&&TX_BV.counter?TX_BV.counter:(typeof T!=='undefined'&&T&&T.counter?T.counter:'');
+  for(var i=0;i<FL.length;i++){
+   var f=FL[i];if(!f||f.n36dead)continue;
+   if(li!=null&&f.tagLi!=null&&f.tagLi!==li&&f.li!==li)continue;
+   var k=f.n36k;
+   if(k===undefined){
+    var tx=String(f.txt||'');k=0;
+    if(/^[−-][\d.]+$/.test(tx)){
+     var isCrit=!!(f.crit||(typeof T!=='undefined'&&T&&T.crit&&f.sub===T.crit));
+     var isCtr=nb&&!isCrit&&!!(f.sub&&((ctrLbl&&f.sub===ctrLbl)||/^Phản(?:\s+đòn)?$/i.test(f.sub)));
+     if(isCrit)k=2;else if(isCtr)k=1;else if(!f.sub)k=1}
+    else if(/^\+[\d.]+$/.test(tx)&&!(f.ic>=0)&&!f.pc)k=3}
+   if(k<1||k>3)continue;
+   var end;
+   if(f.n36life>0)end=f.t0+f.n36life;
+   else if(f.n36k!==undefined)end=f.t0+(f.n36nb?900:(600+(f.n36s||0)));
+   else end=f.t0+(t3?(nb?900:600):(f.dur||900))+(f.n36s||0);
+   if(end>best)best=end}
+  return best}catch(e){return 0}}
  function gapW(ev){var P=PCB(),k=ev&&ev.kind;if(!P||BT.skip||BT.abort||!ev||k==='dead'||k==='stun')return null;var g=k==='tactic'?P.gapSkill:P.gap;g=Math.max(g||0,(P.gapMin||0)*(BT.speed||1));if(!(g>0))return null;
-  var C=BT.bvCue;if(C&&C.li===BT.li){C.out=C.end+g;g=Math.max(0,C.out-BT.t)}return W8(g)}   /* from the beat's own end, so frame lag at 3x does not add up */
+  var fd=k==='tactic'?(P.fadeSkill!=null?P.fadeSkill:250):(P.fade!=null?P.fade:160);fd=Math.max(fd,(P.gapMin||0)*(BT.speed||1));
+  var C=BT.bvCue,baseEnd=BT.t+g;if(C&&C.li===BT.li){C.out=C.end+fd;baseEnd=C.end+g;g=Math.max(0,baseEnd-BT.t)}
+  var p1=!!(BT.bvP1&&pace1On()&&(BT.speed||1)===1),li=BT.li,w=W8(g);
+  if(!p1)return w;
+  return Promise.resolve(w).then(function(){
+   if(BT.skip||BT.abort||!BT.bvP1||!pace1On()||(BT.speed||1)!==1)return;
+   var endT=numEnd1x(li);if(!(endT>0))return;
+   var now=Math.max(BT.t,baseEnd),ex=Math.min(endT,baseEnd+300)-now;
+   if(ex>0)return W8(ex)})}   /* from the beat's own end, so frame lag at 3x does not add up; dim light ends at C.end+fd; at 1x wait at most +300 ms for this turn's damage/heal numbers to finish */
  /* boss / t5 beats and rounds go through btRun inline: catch them in applySnap's caller via the log index */
- var _brBV=btRun;btRun=function(res){if(on()){BT.bvL=null;BT.bvShown=-1;BT.bvRound=null}return _brBV.apply(this,arguments)};
+ var _brBV=btRun;btRun=function(res){if(on()){pacePick();BT.bvL=null;BT.bvShown=-1;BT.bvRound=null}return _brBV.apply(this,arguments)};
  function roundTick(){try{var L=BT.log,i=BT.li;if((!L||i==null)&&BT.rep&&BT.rep.res&&BT.rep.res.log&&!(BT.bvOrd&&BT.bvOrd.length)){L=BT.rep.res.log;i=0;for(var j3=0;j3<L.length&&L[j3].k!=='act';j3++){if(L[j3].k==='round'&&L[j3].ord){BT.bvOrd=L[j3].ord.filter(function(id){return BT.uds[id]});break}}return}
   if(!L||i==null)return;
   /* BN-253 (S3): the newest round event at or before the current log index. A realm-master or boss floor starts with a 'boss' event, so the round event (no wait of its own) was passed between two frames and the strip order never filled; now it is picked up one frame later */
@@ -24520,7 +24568,7 @@ function bvB7(){return !!(typeof BT!=='undefined'&&BT.bv&&BVB6&&BVB6C&&BVB7)}
   var sig=!!BT.sigCut,cs=typeof CUT242!=='undefined'?CUT242:null,el=document.getElementById('battle');
   try{if(cs!=null)CUT242=0;if(el)el.classList.toggle('bvns',!sig)}catch(e){}
   var p;try{p=_ciBV.apply(this,arguments)}finally{try{if(cs!=null)CUT242=cs}catch(e){}}
-  try{if(!sig){BT.cam=null;var B=BT.bvBeat;if(B)B.sk={txt:name,t0:BT.t,dur:Math.max(600,500*(BT.speed||1))}}else if(BT.bvBeat)BT.bvBeat.sig=1}catch(e){}
+  try{if(!sig){BT.cam=null;var B=BT.bvBeat;if(B&&!(B.skL&&B.sk))B.sk={txt:name,t0:BT.t,dur:Math.max(600,500*(BT.speed||1))}}else if(BT.bvBeat)BT.bvBeat.sig=1}catch(e){}
   return p};
  /* spotlight: every other squad at 80 % during a beat (targets stay full) */
  var _dsBV=drawSquad;drawSquad=function(c,d,col,dir){if(on()){var B=BT.bvBeat;if(B&&!B.stun&&B.a!==d.u.id&&!(B.ev.tg||[]).some(function(x){return x.id===d.u.id}))c.globalAlpha*=.8}return _dsBV.apply(this,arguments)};
@@ -25247,7 +25295,7 @@ function bvB7(){return !!(typeof BT!=='undefined'&&BT.bv&&BVB6&&BVB6C&&BVB7)}
     c.globalAlpha=e*.6;c.lineWidth=1.2;c.beginPath();c.ellipse(p.x,p.y,w/2*BTL.ringInner,h/2*BTL.ringInner,0,0,6.3);c.stroke();c.restore();return}
    if(R)c.drawImage(R,p.x-w/2,p.y-h/2,w,h);if(!R){c.strokeStyle='#E8C46E';c.lineWidth=3;c.beginPath();c.ellipse(p.x,p.y,w/2-2,h/2-2,0,0,6.3);c.stroke()}c.restore();return}
   c.save();c.globalAlpha=e;if(R)c.drawImage(R,p.x-48,p.y-20,96,40);else{c.strokeStyle='#E8C46E';c.lineWidth=3;c.beginPath();c.ellipse(p.x,p.y,46,18,0,0,6.3);c.stroke()}c.restore()}
- /* BN-305 cue (BTL.pace, BT.bvCue from bvfx292): 0..1 from the beat start (in over cueDimIn) to the end of its gap (out over cueDimOut) */
+ /* BN-305 cue (BTL.pace, BT.bvCue from bvfx292): 0..1 from the beat start (in over cueDimIn) to C.out (out over cueDimOut, ending fade / fadeSkill ms after beat end) */
  function cueK(P,C){if(!P||!C||BT.skip)return 0;var t=BT.t;if(t<C.t0||t>C.out)return 0;return Math.max(0,Math.min(1,(t-C.t0)/Math.max(1,P.cueDimIn),(C.out-t)/Math.max(1,P.cueDimOut)))}
  /* the dim: cueDim black over the board and every squad except the acting squad and its primary target (two holes, their bracket boxes; one hole when they touch),
     then actBright: a soft warm light over the acting squad. Drawn first in the overlay: over the squads, under markers, plates, pills and numbers */
@@ -25280,7 +25328,7 @@ function bvB7(){return !!(typeof BT!=='undefined'&&BT.bv&&BVB6&&BVB6C&&BVB7)}
  /* gold actor ring: in over act.inMs from the beat start (scale from -> 1, easeOutCubic), out over the gap after the beat (easeInQuad) */
  function act310(c,K,sp){var B=BT.bvBeat,pv=0;if(!B||B.stun||B.dead){B=BT.bvPrev;pv=1;if(!B||B.stun||B.dead||!B.fadeT)return}if(BT.skip)return;
   var d=BT.uds[B.a];if(!d||d.trT<=0)return;var A=K.act,t=BT.t,ui=e3o((t-B.t0)/Math.max(1,A.inMs)),al=ui;
-  if(pv){var P=PCB(),om=(P&&P.gap)||160,uo=(t-B.fadeT)/om;if(uo>=1)return;al*=1-e2i(uo)}
+  if(pv){var P=PCB(),om=(P&&(P.fade!=null?P.fade:P.gap))||160,uo=(t-B.fadeT)/om;if(uo>=1)return;al*=1-e2i(uo)}
   if(!(al>0))return;mkA310(d.u.id,al);var f=ft310(d),s=A.from+(1-A.from)*ui,rx0=rx310(f,A.rx*f.w),rx=rx0*s;if(sp){mk2Spr(c,d,f.x,f.y,rx,al,'act');return}var ry=ryCap310(d,f,rx0,Math.max(A.ryMin,A.ryK*f.w))*s;
   c.save();c.strokeStyle=A.col;c.fillStyle=A.col;
   c.globalAlpha=al*A.glowA;c.lineWidth=A.glow;c.shadowColor=A.col;c.shadowBlur=A.blur;ell310(c,f.x,f.y,rx+1,ry+1);c.stroke();c.shadowBlur=0;c.shadowColor='transparent';
@@ -31481,7 +31529,7 @@ function bnHeroImg(d){try{var im=d&&d.img,u=d&&d.u,g=u&&(u.gid||u.look);function
   g.globalCompositeOperation='destination-in';g.save();g.translate(w/2,h/2);g.scale(1,P.ry/P.rx);var q=g.createRadialGradient(0,0,0,0,0,P.rx*res);q.addColorStop(0,'rgba(0,0,0,1)');q.addColorStop(Math.max(0,1-P.feather),'rgba(0,0,0,1)');q.addColorStop(1,'rgba(0,0,0,0)');
   g.fillStyle=q;g.fillRect(-w,-h*P.rx/P.ry,2*w,2*h*P.rx/P.ry);g.restore();g.globalCompositeOperation='source-over';PO.key=key;PO.cv=o;PO.raw=raw;return o}
  function poolK(P){var B=BT.bvBeat,pv=0;if(!B||B.stun||B.dead){B=BT.bvPrev;pv=1;if(!B||B.stun||B.dead||!B.fadeT)return null}var a=BT.uds[B.a];if(!a||a.trT<=0)return null;
-  var k=e3o((BT.t-B.t0)/Math.max(1,P.inMs));if(pv){var PC=BTL.pace&&BTL.pace.on?BTL.pace:null,om=PC?(B.ev&&B.ev.kind==='tactic'?PC.gapSkill:PC.gap):P.outMs,u=(BT.t-B.fadeT)/Math.max(1,om||P.outMs);if(u>=1)return null;k*=1-e2i(u)}
+  var k=e3o((BT.t-B.t0)/Math.max(1,P.inMs));if(pv){var PC=BTL.pace&&BTL.pace.on?BTL.pace:null,om=PC?(B.ev&&B.ev.kind==='tactic'?(PC.fadeSkill!=null?PC.fadeSkill:PC.gapSkill):(PC.fade!=null?PC.fade:PC.gap)):P.outMs,u=(BT.t-B.fadeT)/Math.max(1,om||P.outMs);if(u>=1)return null;k*=1-e2i(u)}
   return k>0?{k:k,B:B,a:a}:null}
  function pool(c,g){var P=g.pool;if(!P||BT.skip||!BT.bg313raw)return;var o=poolK(P);if(!o)return;var A=cen(o.a),t=prim(o.B,o.a),T=t?cen(t):A,cx=(A.x+T.x)/2,cy=(A.y+T.y)/2,O=poolCv(cx,cy,P);if(!O)return;
   BT.g313P={x:cx,y:cy,k:o.k};c.save();c.globalAlpha=o.k;c.drawImage(O,cx-P.rx,cy-P.ry,2*P.rx,2*P.ry);c.globalCompositeOperation='lighter';c.globalAlpha=o.k*Math.max(0,P.bri-1);c.drawImage(O,cx-P.rx,cy-P.ry,2*P.rx,2*P.ry);
@@ -33337,6 +33385,9 @@ var BT336={sw:0,err:0,dirty:0,cfg:null};
  var QH='';try{QH=(location.search||'')+(location.hash||'')}catch(e){}
  var RIB=!/[?&#]rib=0(\D|$)/.test(QH);   /* BANNER-BUILD (Decision 1123 A): painted skill ribbon + element-coloured diamond plate; ?rib=0 = old rounded plate + chips */
  BT336.rib=RIB;
+ var RIBP=!/[?&#]ribp=0(\D|$)/.test(QH);   /* BANNER-FEET (Decision 1130, PLAN-PACE-BANNER part B): skill ribbon at caster's feet beside its badge on both sides; ?ribp=0 = previous place */
+ BT336.ribp=RIBP;
+ var LITE_Q=/[?&#]lite=1(?=[&#]|$)/.test(QH);
  var STB=!/[?&#]stb=0(\D|$)/.test(QH);   /* START-ROUND-BANNER (Decision 1125 A): painted red start banner + skill-ribbon HIỆP banner; ?stb=0 = old three banners */
  BT336.stb=STB;
  var PLATE_PIN=null;try{var mp=/[?&#]plate=([a-z0-9_]+)(?:[&#]|$)/i.exec(QH);if(mp)PLATE_PIN=mp[1]}catch(e){}   /* FIELD-LOOK L3: dev pin ?plate=<key> loads any plate from plates.json / PLATES (display only) */
@@ -34112,7 +34163,47 @@ var EDG={e:{t:63,h:85,b:318,w0:155,w1:169.7},o:{t:354,h:94,b:636,w0:176,w1:199}}
  BT336.drawRoundBanner=function(c,tx,y,a,k,sub,subCol){try{var im=stImg();if(!im||!(BT.W>0))return false;var W=BT.W,dpr=BT.dpr||1,e=stHiepCache(im,W,dpr,tx,sub,subCol);c.save();c.setTransform(dpr,0,0,dpr,0,0);c.globalAlpha=Math.max(0,Math.min(1,a));c.translate(W/2,y);if(k!=null&&k<1){c.beginPath();c.rect(-e.ax,-e.ay,e.cw*Math.max(0,k),e.ch);c.clip()}c.drawImage(e.cv,-e.ax,-e.ay,e.cw,e.ch);c.restore();return true}catch(x){fail('stbR',x);return false}};
  function pillFs(rar){return rar==='SSR'?22:CFG.PILL.fs}
  function pillD(B){return R2A3?900:Math.min(900,B.sk.dur)}   /* item 4: sk.dur is 600 on R/SR (a 400 ms hold, a faint ghost by +560): the plate holds to 900 */
- function pillBox(c,d,parts,rar){var PL=CFG.PILL,g=geo(),W=BT.W,T=d&&d.t336,P=T&&T.P;if(!P)return null;var fs=R2A3?pillFs(rar):PL.fs;c.font='700 '+fs+'px '+RFONT;var tw=0;parts.forEach(function(q){tw+=c.measureText(q[0]).width});
+ function stripLim(){var H=BT.H||0,lim=H>0?H-4:1e9,Q=BT.bvRib318Q;
+  if(Q&&Q.length){for(var i=0;i<Q.length;i++){var q=Q[i];if(q&&q.y>H*.5){var t=q.y-(q.r||20)-1;if(t<lim)lim=t}}}
+  else{var R=BT.bvStripR;if(R&&R.length){for(var j=0;j<R.length;j++){var s=R[j];if(s&&s.y>H*.5){var t2=s.y-(s.r||22);if(t2<lim)lim=t2}}}}
+  try{var h3=typeof BTL!=='undefined'&&BTL&&BTL.hud317,r8=h3&&h3.r8,qh=h3&&h3.q;
+   if(r8&&r8.on&&r8.row2!=null&&r8.row2>H*.5){var dA=(qh&&qh.dA)||40,t3=r8.row2-dA/2-1;if(t3<lim)lim=t3}}catch(e){}
+  return lim-2}
+ function pillBox(c,d,parts,rar){var PL=CFG.PILL,g=geo(),W=BT.W,T=d&&d.t336,P=T&&T.P;if(!P)return null;
+  if(RIB&&RIBP){
+   var O=window.bvOff(d),txt=parts.map(function(q){return q[0]}).join(''),rfs=15*(rar==='SSR'?1.25:1),o=elOf(d,txt),sb=T.sb;
+   c.font='800 13px '+RFONT;var dh=rfs*2.95,dw=Math.max(dh,c.measureText(o.tag).width+23),L=dw*.5,pad=dw*.5+5,rtw=0,tail=0;
+   function msP(){c.font='800 '+rfs+'px '+RFONT;rtw=c.measureText(txt).width;tail=rfs*2.1}msP();
+   var totP=function(){return L+pad+rtw+tail*.55},mx=W-4;
+   if(totP()>mx-4&&rtw+tail*.55>1){rfs=Math.max(13,rfs*(mx-4-L-pad)/(rtw+tail*.55));msP()}
+   var wT=totP(),fit=!sb||(sb[2]+2+wT<=mx),x0=sb?(fit?sb[2]+2:Math.max(4,mx-wT)):Math.max(4,Math.min(mx-wT,P.x+O.x-wT*.5));
+   var rx=x0+L,rw=pad+rtw+tail,rh0=rfs*2.5,rH=rh0+rw*.074,topOff=Math.min(-rH*.5,rw*.028-dh*.5-2),botOff=Math.max(rH*.5,rw*.028+dh*.5+2);
+   var relTop=1e9,relBot=-1e9;
+   if(sb&&!fit){
+    var dcx=x0+dw*.5,dcy0=rw*.028;
+    if(sb[2]>x0-2&&sb[0]<x0+dw+2){
+     var xd=Math.max(sb[0],Math.min(sb[2],dcx)),dx=Math.abs(xd-dcx);
+     if(dx<=dw*.5+2){var hd=dh*.5*(1-Math.min(1,dx/(dw*.5)))+2;relTop=Math.min(relTop,dcy0-hd);relBot=Math.max(relBot,dcy0+hd)}
+     var oa=dw*.4,ob=dh*.4,on=dh*.15;
+     if(dx<=oa+2){var ho=(dx<=oa-on?ob:Math.max(0,ob-(dx-(oa-on))))+2;relTop=Math.min(relTop,dcy0-ho);relBot=Math.max(relBot,dcy0+ho)}}
+    if(sb[2]>rx+rw*.04&&sb[0]<rx+rw){
+     var xr=Math.min(sb[2],rx+rw),xl=Math.max(sb[0],rx+rw*.04),ur=(xr-rx)/rw,ul=(xl-rx)/rw,rcx=rx+rw*.5;
+     var yImg=-rH*.5+Math.max(.007,.258-.263*ur)*rH,yFb=-(xr-rcx)*.0742-rh0*.38;
+     relTop=Math.min(relTop,yImg,yFb);
+     var yImgB=-rH*.5+Math.min(.995,.995-.263*ul)*rH,yFbB=-(xl-rcx)*.0742+rh0*.38;
+     relBot=Math.max(relBot,yImgB,yFbB)}}
+   var cy=(P.fy!=null?P.fy:P.tile.cy+P.tile.h/2)+O.y+12;
+   if(sb&&!fit&&relTop<1e8&&cy+relBot>sb[1]-2)cy=Math.max(cy,sb[3]+2-relTop);
+   var lim=stripLim();
+   if(cy+botOff>lim){
+    if(fit||!sb)cy=lim-botOff;
+    else{var c2=relBot>-1e8?sb[1]-2-relBot:sb[1]-2-rh0*.38;cy=Math.min(c2,lim-botOff)}}
+   if(cy+topOff<26)cy=26-topOff;
+   var bx0=Math.max(0,x0-2),bx1=Math.min(W,Math.max(rx+rw,x0+dw+2)),by0=cy+topOff,ry=cy-rH*.5;
+   var R5={x:bx0,y:by0,w:Math.max(1,bx1-bx0),h:botOff-topOff};
+   R5.rib={x0:x0,rx:rx,ry:ry,w:rw,h:rH,H:rh0,cy:cy,cx:rx+rw*.5,dw:dw,dh:dh,fs:rfs,pad:pad,t:txt,o:o,sbOk:!!sb};
+   return R5}
+  var fs=R2A3?pillFs(rar):PL.fs;c.font='700 '+fs+'px '+RFONT;var tw=0;parts.forEach(function(q){tw+=c.measureText(q[0]).width});
   var h=Math.round(fs*1.35)+2*PL.py,w=Math.min(W-2*PL.edge,PL.px+PL.dot+6+tw+PL.px),t=P.tile,O=window.bvOff(d),ci=T.cur&&(T.cur.pinfo||T.cur.info),ct=ci?P.fy+O.y+(ci.bt0!=null?ci.bt0:ci.bt):t.cy-t.h/2,top=Math.min(ct,t.cy-t.h/2),y=top-PL.gap-(R2A3?20:0)-h,x=t.cx+O.x-w/2;   /* R2-A3-1B: ours gets +20 css so the skill-tag chips (16 + 4 gap) fit under the plate without touching the squad */
   if(R2A3&&d.u&&d.u.side==='D'&&P.fy!=null)y=P.fy+O.y+6;   /* item 3: the enemy plate sits below its squad's feet, in the road, not over its back row */
   x=Math.max(PL.edge,Math.min(W-PL.edge-w,x));if(y<26)y=26;if(d.u&&d.u.gid==='huangfusong'&&T.cb&&y+h>T.cb[1]&&y<T.cb[3]&&x<T.cb[2]+4)x=Math.min(W-PL.edge-w,T.cb[2]+4);   /* U4-RC-FIX F-4: the enemy plate sat at the left edge under the caster's badge (round plate) and covered the first letter of 'Dạ Hỏa Phá Doanh': clear of the badge by 4 css */
@@ -34145,14 +34236,14 @@ var EDG={e:{t:63,h:85,b:318,w0:155,w1:169.7},o:{t:354,h:94,b:636,w0:176,w1:199}}
    if(pTop<1e8&&pBot>sb[1]-2){var nd=sb[3]+2-pTop;if(nd>0){var sdy=Math.min(36,nd);R5.y+=sdy;cy+=sdy;ry+=sdy;if(nd<=36)sbOk=true}else sbOk=true}else sbOk=true}
   R5.rib={x0:x0,rx:rx,ry:ry,w:rw,h:rH,H:rh0,cy:cy,cx:rx+rw*.5,dw:dw,dh:dh,fs:rfs,pad:pad,t:txt,o:o,sbOk:sbOk};return R5}
  function brCol(d){try{return CFG.BRC[d.u.br]||null}catch(e){return null}}
- var _pCf={k:'',m:1},_ribSt={t:-1,rep:-1,al:1,rise:0};
- function pillDraw(c,d,parts,e,D,rar){var PL=CFG.PILL;if(e<0||e>D)return null;var R=pillBox(c,d,parts,rar);if(!R)return null;var fs=R2A3?pillFs(rar):PL.fs,rim=R2A3&&rar&&PRIM[rar]||PL.rim,red=BT.reduce,ei=red?1:Math.min(1,e/PL.inMs),eo=Math.min(1,(D-e)/PL.outMs),ea=red?1:1-(1-Math.min(1,e/PL.aMs))*(1-Math.min(1,e/PL.aMs)),al=ea*eo,sc=red?1:(R2A3&&rar==='SSR'?1.25-.25*(1-(1-ei)*(1-ei)):.9+.1*(1-(1-ei)*(1-ei))),rise=red?0:PL.rise*(1-eo);try{if(window.capFade5){var cf=capFade5(R,al),pk=(BT.rep||0)+'|'+(d&&d.id||0)+'|'+Math.round(BT.t-e);if(_pCf.k!==pk){_pCf.k=pk;_pCf.m=1}if(cf<_pCf.m)_pCf.m=cf;al*=_pCf.m}}catch(x){}   /* U4-ART-CALLS C-1 + RB1 r2 item 9: monotonic capFade5 latch so a faded pill never pops back in */if(al<=0){if(RIB&&c===BT.cx)_ribSt={t:BT.t,rep:BT.rep,al:0,rise:rise};return R}
+ var _pCf={k:'',m:1},_ribSt={t:-1,rep:-1,al:1,rise:0},_ribFrm=0,_ribDF=-1;
+ function pillDraw(c,d,parts,e,D,rar){var PL=CFG.PILL;if(e<0||e>D)return null;if(RIB&&RIBP&&bt336KeEnd()>=0)return null;var R=pillBox(c,d,parts,rar);if(!R)return null;var fs=R2A3?pillFs(rar):PL.fs,rim=R2A3&&rar&&PRIM[rar]||PL.rim,red=BT.reduce||(RIB&&RIBP&&LITE_Q),ei=red?1:Math.min(1,e/PL.inMs),eo=Math.min(1,(D-e)/PL.outMs),ea=red?1:1-(1-Math.min(1,e/PL.aMs))*(1-Math.min(1,e/PL.aMs)),al=ea*eo,sc=red?1:(R2A3&&rar==='SSR'?1.25-.25*(1-(1-ei)*(1-ei)):.9+.1*(1-(1-ei)*(1-ei))),rise=red?0:PL.rise*(1-eo);try{if(window.capFade5){var cf=capFade5(R,al),pk=(BT.rep||0)+'|'+(d&&d.id||0)+'|'+Math.round(BT.t-e);if(_pCf.k!==pk){_pCf.k=pk;_pCf.m=1}if(cf<_pCf.m)_pCf.m=cf;al*=_pCf.m}}catch(x){}   /* U4-ART-CALLS C-1 + RB1 r2 item 9: monotonic capFade5 latch so a faded pill never pops back in */if(al<=0){if(RIB&&c===BT.cx)_ribSt={t:BT.t,rep:BT.rep,al:0,rise:rise};return R}
   var x=R.x,y=R.y-rise,w=R.w,h=R.h,cx=x+w/2,cy=y+h/2;
   BT.list.forEach(function(q){var sb=q.t336&&q.t336.sb,cb=q.t336&&q.t336.cb;if(!sb||q.trT<=0)return;
    if(RIB&&R.rib&&R.rib.sbOk&&q===d)return;
    if(cb){var iw=Math.min(x+w,cb[2])-Math.max(x,cb[0]),ih=Math.min(y+h,cb[3])-Math.max(y,cb[1]);if(iw>0&&ih>0&&iw*ih>=CFG.STDB.pillCov*(cb[2]-cb[0])*(cb[3]-cb[1]))q.t336.plqT=BT.t;return}   /* BN-336f3: the .35 fade only when the pill covers >= 25 % of the cloth */
    if(x+w+4>sb[0]&&x-4<sb[2]&&y+h+4>sb[1]&&y-4<sb[3])q.t336.plqT=BT.t});
-  if(RIB&&R.rib){if(c===BT.cx)_ribSt={t:BT.t,rep:BT.rep,al:al,rise:rise};
+  if(RIB&&R.rib){if(RIBP&&c===BT.cx&&_ribDF===_ribFrm)return R;if(c===BT.cx){_ribSt={t:BT.t,rep:BT.rep,al:al,rise:rise};if(RIBP)_ribDF=_ribFrm}
    var rb=R.rib,rcy=rb.cy-rise,ry=rb.ry-rise,rx=rb.rx,rw=rb.w,rH=rb.h,H=rb.H,rfs=rb.fs,pad=rb.pad,k=red?1:1-Math.pow(1-Math.min(1,e/140),3);
    c.save();try{c.globalAlpha=al;if(sc!==1){c.translate(cx,cy);c.scale(sc,sc);c.translate(-cx,-cy)}
     c.save();c.beginPath();c.rect(rx-2,rcy-2*H,(rw+4)*k,4*H);c.clip();
@@ -34168,8 +34259,8 @@ var EDG={e:{t:63,h:85,b:318,w0:155,w1:169.7},o:{t:354,h:94,b:636,w0:176,w1:199}}
   c.font='700 '+fs+'px '+RFONT;c.textAlign='left';c.textBaseline='middle';var tx=x+PL.px+PL.dot+6,mw=x+w-PL.px;
   parts.forEach(function(q){if(tx>=mw)return;c.fillStyle=q[1];c.fillText(q[0],tx,cy+.5,Math.max(1,mw-tx));tx+=c.measureText(q[0]).width});c.restore();return R}
  BT336.pill=function(c,d,parts,e,D,rar){try{return pillDraw(c,d,parts,e,D,rar)}catch(x){fail('pill',x);return null}};
- BT336.plq=function(){try{var B=BT.bvBeat;if(!B||!B.sk||BT.skip||!BT.cx)return null;if(window.bt336NoPill&&window.bt336NoPill())return null;var e=BT.t-B.sk.t0,D=pillD(B),a=BT.uds[B.a];if(!a||e<0||e>D)return null;var c=BT.cx;c.save();try{var R=pillBox(c,a,[[String(B.sk.txt||''),'#f0e4cd']],rarOf(a));if(RIB&&R&&R.rib){var PL=CFG.PILL,red=BT.reduce,eo=Math.min(1,(D-e)/PL.outMs),ea=red?1:1-(1-Math.min(1,e/PL.aMs))*(1-Math.min(1,e/PL.aMs)),al=ea*eo,rs=red?0:PL.rise*(1-eo);if(_ribSt.t===BT.t&&_ribSt.rep===BT.rep){al=_ribSt.al;rs=_ribSt.rise}else{try{if(window.capFade5){var cf=capFade5(R,null),pk=(BT.rep||0)+'|'+(a&&a.id||0)+'|'+Math.round(BT.t-e);al*=_pCf.k===pk?Math.min(cf,_pCf.m):cf}}catch(x){}}R.rib.al=al;R.rib.y=R.rib.ry-rs}return R}finally{c.restore()}}catch(x){return null}};   /* BN-367h fix 2: the skill-name pill's box this frame (numbers keep 12 css clear) */
- function plaque(c){var B=BT.bvBeat;if(!B||!B.sk||BT.skip)return;try{if(window.bt336NoPill&&window.bt336NoPill())return}catch(x){}   /* SKILL-R1 (art skill-grade P1c): no second title while a UR cast's name ribbon shows (ur369.js) */var e=BT.t-B.sk.t0,D=pillD(B),a=BT.uds[B.a];if(!a)return;
+ BT336.plq=function(){try{var B=BT.bvBeat;if(!B||!B.sk||BT.skip||!BT.cx)return null;if(window.bt336NoPill&&window.bt336NoPill())return null;if(RIB&&RIBP&&bt336KeEnd()>=0)return null;var e=BT.t-B.sk.t0,D=pillD(B),a=BT.uds[B.a];if(!a||e<0||e>D)return null;var c=BT.cx;c.save();try{var R=pillBox(c,a,[[String(B.sk.txt||''),'#f0e4cd']],rarOf(a));if(RIB&&R&&R.rib){var PL=CFG.PILL,red=BT.reduce||(RIB&&RIBP&&LITE_Q),eo=Math.min(1,(D-e)/PL.outMs),ea=red?1:1-(1-Math.min(1,e/PL.aMs))*(1-Math.min(1,e/PL.aMs)),al=ea*eo,rs=red?0:PL.rise*(1-eo);if(_ribSt.t===BT.t&&_ribSt.rep===BT.rep){al=_ribSt.al;rs=_ribSt.rise}else{try{if(window.capFade5){var cf=capFade5(R,null),pk=(BT.rep||0)+'|'+(a&&a.id||0)+'|'+Math.round(BT.t-e);al*=_pCf.k===pk?Math.min(cf,_pCf.m):cf}}catch(x){}}R.rib.al=al;R.rib.y=R.rib.ry-rs}return R}finally{c.restore()}}catch(x){return null}};   /* BN-367h fix 2: the skill-name pill's box this frame (numbers keep 12 css clear) */
+ function plaque(c){var B=BT.bvBeat;if(!B||!B.sk||BT.skip)return;try{if(window.bt336NoPill&&window.bt336NoPill())return}catch(x){}if(RIB&&RIBP&&bt336KeEnd()>=0)return;   /* SKILL-R1 (art skill-grade P1c): no second title while a UR cast's name ribbon shows (ur369.js) */var e=BT.t-B.sk.t0,D=pillD(B),a=BT.uds[B.a];if(!a)return;
   pillDraw(c,a,[[String(B.sk.txt||''),'#f0e4cd']],e,D,rarOf(a))}
  /* ---------------- FX pieces on the table: ground pieces squashed + capped, per-cast variation ---------------- */
   function sqW(x,y,lim){var best=null,bd=1e9;BT.list.forEach(function(d){var P=d.t336&&d.t336.P;if(!P||d.trT<=0)return;var q=Math.hypot(P.x-x,P.fy-34-y);if(q<bd){bd=q;best=P}});return best&&bd<(lim||.9)*best.sw+30?best.sw:0}
@@ -34221,7 +34312,7 @@ var EDG={e:{t:63,h:85,b:318,w0:155,w1:169.7},o:{t:354,h:94,b:636,w0:176,w1:199}}
  window.bt336CapS=function(q,v){try{if(!on())return v;var d=q&&BT.uds[q.id],P=d&&d.t336&&d.t336.P;return P?Math.min(v,.5*P.sw):v}catch(e){return v}};
  window.bt336NumAnchor=function(d){try{var T=d.t336,P=T&&T.P,b=T&&T.cur;if(!P||!b)return null;var O=window.bvOff(d),ci=b.pinfo||b.info;return{x:P.x+O.x+.42*P.sw,y:P.fy+O.y+ci.bt-4}}catch(e){return null}};
  /* ---------------- camera: fixed; the signature pushes in 4 % toward the actor ---------------- */
- var _bd=btDraw;btDraw=function(dt){if(on()){try{BT336.cam=null;var I2=bi();if(I2&&I2.B.sig&&I2.a.t336&&I2.a.t336.P){var SG=SIG&&SIG.beat===I2.B?SIG:null,tE=SG?SG.t0+LD()+DU():1e9,e=BT.reduce?0:Math.min(1,(BT.t-I2.B.t0)/250)*(1-Math.max(0,Math.min(1,(BT.t-tE)/250)))*I2.k,z=1+CFG.PUSH*e;   /* in 250 ms, back in 250 ms after the band */if(z>1.0005){BT336.cam={z:z,x:I2.a.t336.P.x,y:I2.a.t336.P.fy}}}}catch(x){fail('cam',x)}}
+ var _bd=btDraw;btDraw=function(dt){_ribFrm++;if(on()){try{BT336.cam=null;var I2=bi();if(I2&&I2.B.sig&&I2.a.t336&&I2.a.t336.P){var SG=SIG&&SIG.beat===I2.B?SIG:null,tE=SG?SG.t0+LD()+DU():1e9,e=BT.reduce?0:Math.min(1,(BT.t-I2.B.t0)/250)*(1-Math.max(0,Math.min(1,(BT.t-tE)/250)))*I2.k,z=1+CFG.PUSH*e;   /* in 250 ms, back in 250 ms after the band */if(z>1.0005){BT336.cam={z:z,x:I2.a.t336.P.x,y:I2.a.t336.P.fy}}}}catch(x){fail('cam',x)}}
   var r0=_bd.apply(this,arguments);if(on()){try{drawBand(BT.cx)}catch(x){fail('band',x)}}return r0};
  /* FX data for the table: no cut-in wash / grade / vignette of FXV3 (the table dim is ours, neutral), crit hit-stop 80 ms (display only); restored when the switch is off */
  var FX0=null;
