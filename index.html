@@ -38932,7 +38932,8 @@ var BT368={sw:0,err:0,last:"",dc:0,dcMax:0,rec:null,cfg:null,whl:[]};
  if(/[?&]bt368=0(\D|$)/.test(Q))return;
  var ATKBL=null;try{var _ab=/[?&]atkbl=([0-9]+(?:\.[0-9]+)?)(?:&|#|$)/.exec(Q);if(_ab){var _abv=+_ab[1];if(isFinite(_abv)&&_abv>=0)ATKBL=_abv}}catch(e){}   /* TATK-SMOOTH (Decision 1082): ?atkbl=<ms> overrides attack-picture blend length (0 = hard cut) */
  var ATKP=false;try{if(/[?&]atkp=1(?:&|#|$)/.test(Q))ATKP=true}catch(e){}   /* TATK-PUNCH-PILOT (Decision 1116 A): ?atkp=1 enables T5 lightcav punch motion (default OFF) */
- BT368.sw=1;BT368.atkBl=ATKBL;BT368.atkp=ATKP;
+ var NOCROSS=true;try{if(/[?&]nocross=0(?:&|#|$)/.test(Q))NOCROSS=false}catch(e){}   /* ATK-NO-CROSS (Decision 1131 A): melee normal attacks stay on their own bank (default ON; ?nocross=0 = off) */
+ BT368.sw=1;BT368.atkBl=ATKBL;BT368.atkp=ATKP;BT368.nocross=NOCROSS;
  var X=BT336.X,PI=Math.PI,PI2=PI*2,DEG=PI/180,TR='art/troops/';
  function fail(w,e){BT368.err++;BT368.last=w+': '+(e&&e.message||e)}
  function on(){return !!(BT368.sw&&BT368.err<12&&BT362.sw&&BT362.err<12&&X.on())}
@@ -38999,6 +39000,7 @@ var BT368={sw:0,err:0,last:"",dc:0,dcMax:0,rec:null,cfg:null,whl:[]};
   MELEE:{shield:1,pike:1,lightcav:1,heavycav:1,beast:1,tiger:1},
   BACK:{part:15,partMs:150,home:.35,k:.70,jumpD:24,touch:4,rb:.85,hold2:60,sq:.6,sqGap:6,sqMs:120,body:6,smr:[.35,.15],dst:[6,40,.35],tr:220,tE:[.33,0,.2,1],hold:60,ret:280,rE:[.65,0,.35,1],soft:[.45,0,.55,1],gap:6,edge:8,ov:.10,jump:17,fol:1,lag:12,m:4,fb:.95,dust:.35},   /* BN-368e R2: travel 220 (.33,0,.2,1), hold 60, return 280 (.65,0,.35,1); lateral = the front friend's footprint ellipse edge + gap 6 css, board edge - 8; footprint overlap <= 10 %; a drive or return that would move > jump css a frame at 1x is lengthened (soft ease) out of the creep / the beat's tail; home: the under-layer stays at .5, dust .35 on departure */   /* BN-368d 284 A: beside, never over: the side step rides the wind-up, the drive runs up an open lane; m = css kept off a friend's tile; fb = a reach under 95 % of 0.7 x the distance is a listed fallback */   /* 284 A: rows 2-3 melee wheel out on an arc to the open flank (lat x the column width, held through the strike so it lands beside the friends in front), strike at 70 % of the way, wheel back (~330 ms off the tile) */
   MULTI:.6,                                                              /* C10: a multi-target normal lunges 60 % of the reach toward the middle target; pieces 60 ms apart per target */
+  NOCROSS:{step:{shield:20,pike:22,heavycav:26,beast:26,tiger:26},delta:0,min:6,pullMax:16,exCap:.4},   /* ATK-NO-CROSS (Decision 1131 A): peak step (css x ss) on own bank; delta tunes all 3 steps together (+6/-6) */
   FX:{k:.7,pre:16,peak:48,end:200,stag:60},                               /* C5: contact pieces at 0.7 x today's crescent, start contact - 16, peak + 48, gone + 200 */
   HS:{base:90,fast:45},                                                   /* C6: hit-stop (crits keep 120 / 60, bvfx292) */
   SGHIT:{hs:40,hsFast:28,shk:2,shkMs:140,shkPer:56},                      /* THIT-H1 + THIT-W1-FIX r2 + THIT-FLIP-ON (Decision 1110 A, 1111): siege (all tiers) HIT mark (on by default, ?hitp=0 off) — 1-frame hit-stop (<=60 ms) + 2 css px cart shake (wheel dust dropped) */
@@ -39290,6 +39292,10 @@ var BT368={sw:0,err:0,last:"",dc:0,dcMax:0,rec:null,cfg:null,whl:[]};
  function fhV(v,vFh,fh,fb){return v>0?v:(vFh>0?vFh*fh:(v!=null?v:fb))}
  function clsOf(d){var G=geomOf(d),ty=X.tyOf(d.u);if(G&&/^tiger/.test(G.K))return'tiger';if(G&&/^beast/.test(G.K))return'beast';if(ty==='elephant')return'beast';return ty}
  function mount(c){return c==='lightcav'||c==='heavycav'||c==='beast'||c==='tiger'}
+ /* ATK-NO-CROSS (Decision 1131 A): melee normal attacks stay on their own bank (?nocross=0 = off) */
+ function ncOn(c){return !!(NOCROSS&&CFG.NOCROSS&&CFG.NOCROSS.step[c]!=null)}
+ function ncRoom(a){try{if(typeof BTL==='undefined'||!BTL||!BTL.field2||!BTL.field2.fb||!BTL.field2.fb.band)return null;var F=BTL.field2.fb,g=X.geo(),our=a.u.side==='A',bd=g.Y(F.band[our?1:0]+(F.dy||0)),b=a.bvB||(a.t336&&a.t336.s362&&a.t336.s362.b),oy=a.t336&&a.t336.P?a.t336.P.fy:(a.bv0?a.bv0[1]:null);if(!b||!b.L||oy==null)return null;var m=our?1e9:-1e9;b.L.forEach(function(l){if(l.tag==='R'||l.tag==='B')(l.items||[]).forEach(function(it){var y=oy+it.y;m=our?Math.min(m,y):Math.max(m,y)})});return Math.abs(m)<1e8?(our?m-bd:bd-m):null}catch(e){return null}}
+ function ncCap(pf,a,ss,c,row,multi){var NC=CFG.NOCROSS,s=ss||1,st=(NC.step[c]||20)+(NC.delta||0);if(multi)st*=CFG.MULTI;var st0=st,rm=row===0?ncRoom(a):null;if(row===0&&rm!=null)st=Math.min(st,rm/s);st=Math.max(NC.min/s,st);if(st<st0&&pf.pull!=null)pf.pull=Math.min(NC.pullMax,pf.pull+(st0-st));var ex=(pf.ov||0)+(pf.thr||0);if(ex>st*NC.exCap){var k=st*NC.exCap/ex;pf.ov=(pf.ov||0)*k;pf.thr=(pf.thr||0)*k;ex=st*NC.exCap}pf.reach=st-ex;pf.arc=0;pf.lat=0}
  /* ---------------- the beat plan (C1, C2 / 284 A, C10, C11) ---------------- */
  var PLC=null;   /* the plan of the beat on now */
  function curPlan(){var B=BT.bvBeat;if(!B||B.stun||B.dead||BT.skip)return null;if(B.p368===undefined){var P=null;try{P=mkPlan(B)}catch(e){P=null;fail('plan',e)}B.p368=P}if(B.p368&&!B.p368.tl)timeP(B.p368);return B.p368}
@@ -39298,7 +39304,7 @@ var BT368={sw:0,err:0,last:"",dc:0,dcMax:0,rec:null,cfg:null,whl:[]};
  function mkPlan(B){if(!B.ev||(B.ev.kind!=='normal'&&!(window.BNHITL&&BNHITL.isNorm&&BNHITL.isNorm(B))))return null;var a=BT.uds[B.a];if(!a||!a.t336||!a.t336.P||a.trT<=0)return null;
   var tg=[];(B.ev.tg||[]).forEach(function(x){if(!x||x.ctr)return;var d=BT.uds[x.id];if(d&&d!==a&&d.t336&&d.t336.P&&tg.indexOf(d)<0)tg.push(d)});if(!tg.length)return null;
   var c=clsOf(a),ml=!!CFG.MELEE[c],aim=tg[0],multi=tg.length>1&&ml;if(multi){var s=tg.slice().sort(function(p,q){return p.t336.P.x-q.t336.P.x});aim=s[(s.length-1)>>1]}
-  var A=a.t336.P,T=aim.t336.P,dx=T.x-A.x,dy=T.fy-A.fy,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,g=X.geo(),ss=g.ss||1,row=(a.u.r|0),back=row>0&&ml;
+  var A=a.t336.P,T=aim.t336.P,dx=T.x-A.x,dy=T.fy-A.fy,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,g=X.geo(),ss=g.ss||1,row=(a.u.r|0),back=row>0&&ml&&!ncOn(c);
   var Ga=geomOf(a),tf=tfxG(Ga),useTfx=!!(tf&&tf.atk&&c!=='beast'&&(c!=='tiger'||(Ga&&Ga.ty==='lightcav'&&Ga.tier>=4)));
   var B0=useTfx?tf.atk:(CFG.ATK[c]||CFG.ATK.shield),pf={};for(var k in B0){var v0=B0[k];pf[k]=Array.isArray(v0)?v0.slice():v0}
   var dSt=dmgSt(Ga,a),dAtk=dSt&&dSt.atk,dNF=dmgNF(Ga,a),dAm=1,dReachS=null;
@@ -39334,8 +39340,9 @@ var BT368={sw:0,err:0,last:"",dc:0,dcMax:0,rec:null,cfg:null,whl:[]};
   if(multi&&!back){pf.reach*=CFG.MULTI;pf.ov*=CFG.MULTI}
   var after=Math.max(60,END0()-TC0()-(pf.hold||0)-(pf.rec?pf.recMs:0));if(pf.ret>after)pf.ret=after;
   if(ml&&!back&&pf.w+pf.tr>TC0())pf.w=Math.max(80,TC0()-pf.tr);   /* BN-368e R1: the wind-up never starts before the cue (beast 320 + 260 > 560): it is shortened instead of jumping in */
-  if(ml&&!back&&!dNF&&!ip8&&CFG.Z368.fr){try{r22(a,aim,A,T,pf,ss)}catch(e){fail('r22',e)}}   /* BN-368z R22 */
+  if(ml&&!back&&!dNF&&!ip8&&CFG.Z368.fr&&!ncOn(c)){try{r22(a,aim,A,T,pf,ss)}catch(e){fail('r22',e)}}   /* BN-368z R22 */
   if(dAtk&&typeof dAtk==='object'){if(dAtk.reach!=null&&dAtk.reachFh==null)pf.reach=Math.max(0,+dAtk.reach);else if(dAtk.reachFh>0)pf.reach=dAtk.reachFh*fh;else if(dReachS!=null&&pf.reach!=null)pf.reach*=dReachS;if(dAtk.lat!=null)pf.lat=Math.max(0,+dAtk.lat);else if(dAtk.latScale!=null&&pf.lat!=null)pf.lat*=Math.max(0,+dAtk.latScale);else if(dReachS!=null&&pf.lat!=null)pf.lat*=dReachS}   /* TDMG-HOOK (V323): scale pf.reach / pf.lat AFTER r22() / wheel() */
+  if(ml&&ncOn(c)&&!dNF&&!ip8)ncCap(pf,a,ss,c,row,multi);   /* ATK-NO-CROSS (Decision 1131 A): stay on own bank */
   var fl=(!!{pike:1,lightcav:1,heavycav:1,strategist:1,tiger:1}[c]&&a.u.side!=='A'&&T.x<A.x-4*ss)||(c==='drum'&&a.u.side!=='A'&&T.x>A.x+4*ss)||(CFG.Z368.bs&&(c==='lightcav'||c==='heavycav')&&a.u.side==='A'&&T.x<A.x-4*ss);   /* BN-368z R23: our cav back strike (runs up-right) too */   /* BN-368x: + the cav strike, strategist cast and tiger pounce cells (painted running right); the drum's front cells face down-left */   /* BN-368e R11: the enemy front strike points right: mirror it for a target on the left */
   var rm=RM(),p5=!!(ATKP&&ip8&&!rm&&!dNF&&Ga&&Ga.ty==='lightcav'&&(Ga.tier|0)===5);
   var P={k2:typeof K2!=='undefined'?K2:null,u2:typeof U2!=='undefined'?U2:null,B:B,b0:B.t0!=null?B.t0:BT.t,fl:fl,a:a,c:c,ml:ml,tg:tg,aim:aim,multi:multi,back:back,wh:WH,ux:ux,uy:uy,nx:nx*sd,ny:ny*sd,L:L,ss:ss,pf:pf,t0:1e12,tc:1e12,end:1e12,rm:rm,dmgNoFire:dNF,inPlace:ip8,punch:p5,pReach:p5?punchReach(A,T,L,ux,uy,ss,a):0,fr:null,vol:null,id:hid(a.u)};
@@ -39357,7 +39364,7 @@ var BT368={sw:0,err:0,last:"",dc:0,dcMax:0,rec:null,cfg:null,whl:[]};
  function wsOf(P){var A=P.pf;if(P.ml&&!P.back&&!P.rm&&!P.inPlace&&P.b0!=null){var L2=CFG.LEAD2,tcX=P.tc<1e11?P.tc:P.b0+L2.cue+TC0(),ws=P.b0+L2.w0-P.tc,W=tcX-A.tr-(P.b0+L2.w0);if(W>=80)return[ws,W,1]}return[-(A.tr+A.w),A.w,0]}   /* before the cue lands, the contact is estimated at b0 + 256 + cue -> contact */
  function relOf(P,tau){var a=P.as;if(!a||tau<a.t)return 0;return E(EIO)(cl((tau-a.t)/a.d,0,1))}
  /* the creep (css, >= 0, backward along the dash) at battle time ta: from b0 + 60 at .004 css/ms, at most 4 css, released over the action start */
- function crpOf(P,ta){var L=CFG.LEAD,u=ta-P.b0-L.cr0;if(u<=0||P.rm||P.inPlace||wsOf(P)[2])return 0;var v=Math.min(L.crMax,L.crV*u);return v*(1-relOf(P,ta-P.tc))}
+ function crpOf(P,ta){var L=CFG.LEAD,u=ta-P.b0-L.cr0;if(u<=0||P.rm||P.inPlace||(P.ml&&ncOn(P.c))||wsOf(P)[2])return 0;var v=Math.min(L.crMax,L.crV*u);return v*(1-relOf(P,ta-P.tc))}
  /* BN-368d 284 A: the back-row path. Candidates: stay in the lane, or side-step one lane pitch (the next tile's centre) left / right; then the drive goes toward the target
     or straight up the lane. A path is legal while the squad's foot point stays BACK.m css off every living friend's tile (the side step too, and on the board).
     The longest legal drive up to 0.7 x the distance wins (ties: no side step, then the target's side); a path cut short is a listed fallback (BT368.wh) */
@@ -39450,7 +39457,7 @@ var BT368={sw:0,err:0,last:"",dc:0,dcMax:0,rec:null,cfg:null,whl:[]};
    else if(tau<H0){l=A.lat;f=A.reach}
    else{var pb=(tau-H0)/A.ret;if(pb<1){f=A.reach*(1-E(A.rE||EIO)(cl(pb/(A.rb||CFG.BACK.rb),0,1)));l=A.lat*(1-E(A.rE||EIO)(cl((pb-(A.lb||.5))/(1-(A.lb||.5)),0,1)))}}
    CV.f=f;CV.l=l;CV.h=0;return CV}
-  if(P.ml){var WS=wsOf(P),W=WS[1],Tr=A.tr,ws=WS[0],top=A.reach+(A.ov||0),L2=CFG.LEAD2,stp=WS[2]?L2.step*E(EOUT)(cl((tau+P.tc-P.b0)/L2.stepMs,0,1)):0;   /* BN-368f R1b + TP85-PAR-K2B M2: 4-beat wind-up -> strike -> hold -> recoil -> return */
+  if(P.ml){var WS=wsOf(P),W=WS[1],Tr=A.tr,ws=WS[0],top=A.reach+(A.ov||0),L2=CFG.LEAD2,stp=WS[2]&&!ncOn(c)?L2.step*E(EOUT)(cl((tau+P.tc-P.b0)/L2.stepMs,0,1)):0;   /* BN-368f R1b + TP85-PAR-K2B M2: 4-beat wind-up -> strike -> hold -> recoil -> return */
    if(tau<ws)f=-stp;
    else if(tau<-Tr)f=-(stp+(A.pull-stp)*E(WS[2]?L2.wE:A.wE)((tau-ws)/W));
    else if(tau<0){var p=(tau+Tr)/Tr,e=E(A.tE)(p);f=-A.pull+(top+A.pull)*e;if(A.arc)l=A.arc*Math.sin(PI*p);if(A.hop)h=A.hop*4*p*(1-p)}
@@ -39502,7 +39509,7 @@ var BT368={sw:0,err:0,last:"",dc:0,dcMax:0,rec:null,cfg:null,whl:[]};
   if(P.punch){var tP=teOf(P,t),tauP=tP-P.tc,fP=punchFwd(P,tauP),lP=punchLat(P,tauP);out[0]=fP*P.ux+lP;out[1]=fP*P.uy;LH=0;return out}
   if(P.inPlace||(P.c==='strategist'&&window.BNHITL&&BNHITL.isNorm&&BNHITL.isNorm(P.B))){out[0]=0;out[1]=0;LH=0;return out}
   var t0=t;t=teOf(P,t);var A=P.pf,s1=sgT1(P),lg=(!s1&&fi>0)?(A.lag||0)*fi:0;if(lg&&A.lz){lg*=cl(Math.abs(t-P.tc)/(A.tr||1),0,1)}var v=curve(P,t-P.tc-lg),k=(!s1&&fi>0&&!P.rm?(A.fol==null?1:A.fol):1)*P.ss,f=v.f-(s1?0:crpOf(P,t0-lg));
-  var pq=pXY(P,f);out[0]=(pq[0]+v.l*P.nx)*k;out[1]=(pq[1]+v.l*P.ny)*k-v.h*P.ss;LH=v.h*P.ss;if(W375&&BT368.wOff){try{BT368.wOff(P,t0,fi,out)}catch(e){fail('wOff',e)}}return out}   /* TROOP-WOW: wow375.js adds its tier motion (screen px) */
+  var pq=pXY(P,f);out[0]=(pq[0]+v.l*P.nx)*k;out[1]=(pq[1]+v.l*P.ny)*k-v.h*P.ss;LH=v.h*P.ss;if(W375&&BT368.wOff&&!(P.ml&&ncOn(P.c))){try{BT368.wOff(P,t0,fi,out)}catch(e){fail('wOff',e)}}return out}   /* TROOP-WOW: wow375.js adds its tier motion (screen px); skipped under NOCROSS so peak matches rule 2-3 */
  var LH=0;   /* BN-368e R6: the lift of the last offAt (the tiger's shadow stays on the floor) */
  var O2=[0,0];
  /* ---------------- archer volley (C4), strategist orb / siege stone (C1) ---------------- */
