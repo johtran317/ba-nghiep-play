@@ -27,18 +27,7 @@
     ],
     "pick": "art1812 F7 (r1150_fstd_farmland_g6_r2_a_patch)",
     "mid_luma_final": 112.73,
-    "bytes": 45714,
-    "apron": "plates_look2_aprons.webp",
-    "apron_size": [
-     780,
-     302
-    ],
-    "apron_rect": [
-     0,
-     0,
-     780,
-     302
-    ]
+    "bytes": 45714
    }
   },
   "river": {
@@ -61,24 +50,13 @@
    "rain_mid_luma": 106.3,
    "look2": {
     "file": "plate_river_look2.webp",
-    "apron": "plates_look2_aprons.webp",
     "size": [
      780,
      1386
     ],
-    "apron_size": [
-     780,
-     302
-    ],
     "pick": "art1796 F7 (r1148_fstd_river_g6a_r2_a_patch)",
     "mid_luma_final": 108.85,
-    "bytes": 43012,
-    "apron_rect": [
-     0,
-     604,
-     780,
-     302
-    ]
+    "bytes": 43012
    }
   },
   "flood": {
@@ -117,17 +95,6 @@
      0,
      780,
      1386
-    ],
-    "apron": "plates_look2_aprons.webp",
-    "apron_rect": [
-     0,
-     1812,
-     780,
-     302
-    ],
-    "apron_size": [
-     780,
-     302
     ],
     "pick": "r1157_fstd_flood_g6_r2_a (r3 patch)",
     "mid_luma_final": 109.27,
@@ -171,17 +138,6 @@
      780,
      1386
     ],
-    "apron": "plates_look2_aprons.webp",
-    "apron_rect": [
-     0,
-     3322,
-     780,
-     302
-    ],
-    "apron_size": [
-     780,
-     302
-    ],
     "pick": "r1154_fstd_pinehills_g6_b (r3 patch)",
     "mid_luma_final": 111.51,
     "rain_mid_luma": 97.28
@@ -223,17 +179,6 @@
      2772,
      780,
      1386
-    ],
-    "apron": "plates_look2_aprons.webp",
-    "apron_rect": [
-     0,
-     3624,
-     780,
-     302
-    ],
-    "apron_size": [
-     780,
-     302
     ],
     "pick": "r1163_fstd_bamboo_g6_a (fb_r2)",
     "mid_luma_final": 114.17,
@@ -277,17 +222,6 @@
      780,
      1386
     ],
-    "apron": "plates_look2_aprons.webp",
-    "apron_rect": [
-     0,
-     3020,
-     780,
-     302
-    ],
-    "apron_size": [
-     780,
-     302
-    ],
     "pick": "r1154_fstd_burned_g6_a (r4 patch)",
     "mid_luma_final": 102.78,
     "rain_mid_luma": 89.85
@@ -319,23 +253,12 @@
      780,
      1386
     ],
-    "apron": "plates_look2_aprons.webp",
     "size": [
      780,
      1386
     ],
-    "apron_size": [
-     780,
-     302
-    ],
     "pick": "FIELD-WAVE2-R1260 (v7 b)",
     "mid_luma_final": 115.26,
-    "apron_rect": [
-     0,
-     2718,
-     780,
-     302
-    ],
     "rain": "plates_f9b_look2_rain.webp",
     "rain_rect": [
      780,
@@ -372,23 +295,12 @@
      780,
      1386
     ],
-    "apron": "plates_look2_aprons.webp",
     "size": [
      780,
      1386
     ],
-    "apron_size": [
-     780,
-     302
-    ],
     "pick": "FIELD-WAVE2-R1260 (v7 a)",
     "mid_luma_final": 125.29,
-    "apron_rect": [
-     0,
-     2416,
-     780,
-     302
-    ],
     "rain": "plates_f9b_look2_rain.webp",
     "rain_rect": [
      0,
@@ -425,18 +337,7 @@
     ],
     "pick": "art1814 F7 (r1150_fstd_desert_g6_r2_a_patch)",
     "mid_luma_final": 119.75,
-    "bytes": 57840,
-    "apron": "plates_look2_aprons.webp",
-    "apron_rect": [
-     0,
-     1208,
-     780,
-     302
-    ],
-    "apron_size": [
-     780,
-     302
-    ]
+    "bytes": 57840
    }
   },
   "snow": {
@@ -459,24 +360,13 @@
    "rain_mid_luma": 121.2,
    "look2": {
     "file": "plate_snow_look2.webp",
-    "apron": "plates_look2_aprons.webp",
     "size": [
      780,
      1386
     ],
-    "apron_size": [
-     780,
-     302
-    ],
     "pick": "art1809 F7 (r1150_fstd_snow_g6_r2_a_patch)",
     "mid_luma_final": 125.5,
-    "bytes": 51762,
-    "apron_rect": [
-     0,
-     906,
-     780,
-     302
-    ]
+    "bytes": 51762
    }
   },
   "bosscamp": {
@@ -516,17 +406,6 @@
      780,
      1386
     ],
-    "apron": "plates_look2_aprons.webp",
-    "apron_rect": [
-     0,
-     3926,
-     780,
-     302
-    ],
-    "apron_size": [
-     780,
-     302
-    ],
     "pick": "r1162_fstd_bosscamp_g6_a (fb_r2)",
     "mid_luma_final": 108.92,
     "rain_mid_luma": 94.94
@@ -552,24 +431,13 @@
    "rain_mid_luma": 90.4,
    "look2": {
     "file": "plate_fortress_look2.webp",
-    "apron": "plates_look2_aprons.webp",
     "size": [
      780,
      1386
     ],
-    "apron_size": [
-     780,
-     302
-    ],
     "pick": "art1691 F6 (r1121_fstd_fortB_a_r2)",
     "mid_luma_final": 121.0,
-    "bytes": 104072,
-    "apron_rect": [
-     0,
-     302,
-     780,
-     302
-    ]
+    "bytes": 104072
    }
   },
   "palace": {
@@ -608,17 +476,6 @@
      0,
      780,
      1386
-    ],
-    "apron": "plates_look2_aprons.webp",
-    "apron_rect": [
-     0,
-     1510,
-     780,
-     302
-    ],
-    "apron_size": [
-     780,
-     302
     ],
     "pick": "r1154_fstd_palace_g6_b (r3 patch)",
     "mid_luma_final": 116.21,
@@ -661,17 +518,6 @@
      0,
      780,
      1386
-    ],
-    "apron": "plates_look2_aprons.webp",
-    "apron_rect": [
-     0,
-     2114,
-     780,
-     302
-    ],
-    "apron_size": [
-     780,
-     302
     ],
     "pick": "r1154_fstd_terrace_g6_b (r3 patch)",
     "mid_luma_final": 111.74,
